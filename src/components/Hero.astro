@@ -1,5 +1,9 @@
 ---
+import { messages } from '../i18n';
 import huddle from '../assets/images/hero-huddle.webp';
+
+const t = messages(Astro.currentLocale);
+
 ---
 
 <section class="hero relative grid place-items-center bg-black text-white">
@@ -7,33 +11,82 @@ import huddle from '../assets/images/hero-huddle.webp';
         <span class="sr-only">Club Futsal Altafulla</span>
         <svg aria-hidden="true" viewBox="0 0 684 228" class="w-full">
             <defs>
-                <path id="hero-a" fill-rule="evenodd" clip-rule="evenodd"
-                    d="M0 217 26 57H72L94 217H62L59 186H38L33 217ZM40 157H57L49 95Z" />
-                <clipPath id="hero-name">
+                <path
+                    id="hero-a"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M0 217 26 57H72L94 217H62L59 186H38L33 217ZM40 157H57L49 95Z"
+                />
+                <image
+                    id="hero-photo"
+                    href={huddle.src}
+                    width="684"
+                    height="342"
+                    y="-3"
+                />
+                <clipPath id="letter-0">
                     <use href="#hero-a" x="16" />
+                </clipPath>
+                <clipPath id="letter-1">
                     <path d="M110 57H140V179H171V217H111Z" />
+                </clipPath>
+                <clipPath id="letter-2">
                     <path d="M155 57H232V88H208V217H177V88H155Z" />
+                </clipPath>
+                <clipPath id="letter-3">
                     <use href="#hero-a" x="218" />
+                </clipPath>
+                <clipPath id="letter-4">
                     <path d="M311 57H372V89H342V119H371V152H342V217H312Z" />
+                </clipPath>
+                <clipPath id="letter-5">
                     <path d="M376 57H406V170Q406 182 414 182T423 170V57H453V183Q453 221 414 221Q376 221 376 183Z" />
+                </clipPath>
+                <clipPath id="letter-6">
                     <path d="M459 57H489V178H517V217H459Z" />
+                </clipPath>
+                <clipPath id="letter-7">
                     <path d="M521 57H551V178H578L577 217H522Z" />
+                </clipPath>
+                <clipPath id="letter-8">
                     <use href="#hero-a" x="577" />
                 </clipPath>
             </defs>
-            <text x="342" y="25" text-anchor="middle" fill="#ffed00">CLUB FUTSAL</text>
-            <image href={huddle.src} width="684" height="342" y="-3" clip-path="url(#hero-name)" />
+            <text x="342" y="25" text-anchor="middle" fill="#ffed00">
+                CLUB FUTSAL
+            </text>
+            {Array.from('ALTAFULLA', (_, index) => (
+                <g clip-path={`url(#letter-${index})`}>
+                    <use class="hero-slice" href="#hero-photo" />
+                </g>
+            ))}
         </svg>
     </h1>
-    <a href="#calendari" class="absolute bottom-[4%] grid justify-items-center gap-1.5 text-sm">
-        Desplaça’t
-        <svg aria-hidden="true" class="size-6 text-[#ffed00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <a
+        href="#calendari"
+        class="absolute bottom-[4%] grid justify-items-center gap-1.5 text-sm"
+    >
+        {t.scroll}
+        <svg
+            aria-hidden="true"
+            class="size-6 text-[#ffed00]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
             <path d="M12 2V22M4 13L12 22L20 13" />
         </svg>
     </a>
 </section>
 
 <style>
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        .hero-slice {
+            opacity: 0;
+        }
+    }
+
     .hero {
         height: 100svh;
         min-height: 53vw;

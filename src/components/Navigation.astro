@@ -1,154 +1,115 @@
 ---
+import LanguageSelector from './LanguageSelector.astro';
+import { messages, localeCode } from '../i18n';
+import RollingButton from './RollingButton.astro';
 import { teams } from '../data/teams';
 import crest from '../assets/crest.svg?url';
 
+const t = messages(Astro.currentLocale);
+const locale = localeCode(Astro.currentLocale);
+
 const groups = [
     {
-        title: 'Equips',
-        links: teams.map(({ name, id }) => [name, id]),
+        title: 'teams',
+        links: teams.map(({ name, id }) => [name[locale], id]),
     },
     {
-        title: 'Competició',
+        title: 'competition',
         links: [
-            ['Calendari', 'calendari'],
-            ['Resultats', 'resultats'],
-            ['Classificació', 'classificacio'],
+            [t.calendar, 'calendari'],
+            [t.results, 'resultats'],
+            [t.standings, 'classificacio'],
         ],
     },
     {
-        title: 'El club',
+        title: 'club',
         links: [
-            ['Qui som', 'qui-som'],
-            ['Instal·lacions', 'installacions'],
-            ['Valors', 'valors'],
+            [t.about, 'qui-som'],
+            [t.facilities, 'installacions'],
+            [t.values, 'qui-som'],
         ],
     },
-];
+] as const;
 const items = [
-    'Inici',
-    'Equips',
-    'Competició',
-    'Actualitat',
-    'El club',
-    'Patrocinadors',
-];
+    'home',
+    'teams',
+    'competition',
+    'news',
+    'club',
+    'sponsors',
+] as const;
+const targets: Record<string, string> = {
+    home: 'inici',
+    news: 'actualitat',
+    sponsors: 'patrocinadors',
+};
 ---
 
 <div id="navigation" class="fixed inset-0 z-50 pointer-events-none">
     <div class="shade fixed inset-0 bg-black/60"></div>
     <header class="fixed flex items-center justify-between">
-        <a class="pointer-events-auto" href="#inici" aria-label="Inici">
+        <a class="pointer-events-auto" href="#inici" aria-label={t.home}>
             <img src={crest} alt="" class="aspect-square" />
         </a>
         <div class="controls flex pointer-events-auto">
-            <a href="#calendari">Calendari</a>
+            <RollingButton href="#calendari" label={t.calendar} />
             <button aria-expanded="false" aria-controls="drawer">
-                Menú
+                <span class="menu-label">{t.menu}</span>
+                <span class="close-label">{t.close}</span>
             </button>
         </div>
     </header>
-    <div id="drawer" class="fixed right-0 inset-y-0 flex flex-col" inert>
-        <nav aria-label="Navegació principal" class="my-auto overflow-y-auto">
+    <div
+        data-lenis-prevent
+        id="drawer"
+        class="fixed right-0 inset-y-0 flex flex-col"
+        inert
+    >
+        <nav aria-label={t.navigation} class="my-auto overflow-y-auto">
+            <span class="menu-marker" aria-hidden="true" hidden></span>
             <div id="primary">
                 {items.map((title) =>
                     groups.some((group) => group.title === title) ? (
                         <button data-group={title}>
-                            {title}
-                            <svg
-                                aria-hidden="true"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                            >
-                                <path d="M4 20L20 4M4 4H20V20" />
-                            </svg>
+                            {t[title]}
+                            <span class="arrow" aria-hidden="true">
+                                {[0, 1].map(() => (
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    >
+                                        <path d="M4 20L20 4M4 4H20V20" />
+                                    </svg>
+                                ))}
+                            </span>
                         </button>
                     ) : (
-                        <a href={`#${title.toLowerCase()}`}>{title}</a>
+                        <a href={`#${targets[title]}`}>{t[title]}</a>
                     )
                 )}
             </div>
             {groups.map(({ title, links }) => (
                 <div data-panel={title} hidden>
-                    <button class="back">← Menú</button>
+                    <button class="back">
+                        <span aria-hidden="true">←</span>
+                        {t.menu}
+                    </button>
                     {links.map(([label, id]) => (
                         <a href={`#${id}`}>{label}</a>
                     ))}
                 </div>
             ))}
         </nav>
+        <LanguageSelector />
         <footer class="flex justify-between">
-            <a href="#resultats">Resultats</a>
-            <a href="#classificacio">Classificació</a>
-            <a href="#contacte">Contacte</a>
+            <a href="#resultats">{t.results}</a>
+            <a href="#classificacio">{t.standings}</a>
+            <a href="#contacte">{t.contact}</a>
         </footer>
     </div>
 </div>
-
-<script>
-    const root = document.querySelector<HTMLElement>('#navigation')!;
-    const drawer = root.querySelector<HTMLElement>('#drawer')!;
-    const toggle = root.querySelector<HTMLButtonElement>('[aria-controls]')!;
-    const primary = drawer.querySelector<HTMLElement>('#primary')!;
-    const panels = drawer.querySelectorAll<HTMLElement>('[data-panel]');
-    const main = document.querySelector('main')!;
-
-    function showGroup(group?: string) {
-        primary.hidden = !!group;
-        panels.forEach(
-            (panel) => (panel.hidden = panel.dataset.panel !== group)
-        );
-        drawer.querySelector('nav')!.scrollTop = 0;
-    }
-
-    function setOpen(open: boolean) {
-        root.classList.toggle('open', open);
-        main.inert = open;
-        drawer.inert = !open;
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = open ? 'Tanca' : 'Menú';
-        showGroup();
-        toggle.focus({ preventScroll: true });
-    }
-
-    toggle.onclick = () => setOpen(drawer.inert);
-    root.querySelector<HTMLElement>('.shade')!.onclick = () => setOpen(false);
-    root.querySelectorAll('a').forEach(
-        (link) =>
-            (link.onclick = (event) => {
-                if (!drawer.inert) setOpen(false);
-                const target = document.getElementById(link.hash.slice(1));
-                if (target instanceof HTMLDialogElement) {
-                    event.preventDefault();
-                    target.showModal();
-                }
-            })
-    );
-    primary.querySelectorAll('button').forEach((button) => {
-        button.onclick = () => {
-            showGroup(button.dataset.group);
-            drawer
-                .querySelector<HTMLButtonElement>(
-                    '[data-panel]:not([hidden]) button'
-                )!
-                .focus();
-        };
-    });
-    panels.forEach((panel) => {
-        panel.querySelector('button')!.onclick = () => {
-            showGroup();
-            primary
-                .querySelector<HTMLButtonElement>(
-                    `[data-group="${panel.dataset.panel}"]`
-                )!
-                .focus();
-        };
-    });
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !drawer.inert) setOpen(false);
-    });
-</script>
 
 <style>
     :global(html:has(#navigation.open)) {
@@ -187,6 +148,10 @@ const items = [
     .open .controls a {
         background: var(--ink);
         color: var(--yellow);
+    }
+    [aria-expanded='true'] .menu-label,
+    [aria-expanded='false'] .close-label {
+        display: none;
     }
     .controls button {
         --size: 24px;
@@ -227,9 +192,12 @@ const items = [
         padding: clamp(116px, 11vw, 200px) 4vw 4vh 5vw;
     }
     nav {
-        padding: 16px 0 42px;
+        /* Leave room for the marker inside the scrollable drawer. */
+        margin-left: -3vw;
+        padding: 10px 0 20px 3vw;
     }
     nav :is(a, button) {
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -240,8 +208,55 @@ const items = [
         text-transform: uppercase;
         outline-offset: -2px;
     }
-    svg {
+    .menu-marker {
+        /* Align with the visible capitals in Barlow Condensed. */
+        top: calc(50% - 0.5cap + 0.03em);
+        position: absolute;
+        right: calc(100% + 0.12em);
+        width: 0.1em;
+        height: 1cap;
+        background: currentColor;
+        pointer-events: none;
+    }
+    .arrow {
+        position: relative;
+        flex: none;
         width: 0.43em;
+        aspect-ratio: 1;
+        overflow: hidden;
+    }
+    .arrow svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: translate3d(0, 0, 0);
+    }
+    .arrow svg + svg {
+        transform: translate3d(-100%, 100%, 0);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .arrow svg {
+            transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        button:is(:hover, :focus-visible) .arrow svg:first-child {
+            transform: translate3d(100%, -100%, 0);
+        }
+        button:is(:hover, :focus-visible) .arrow svg:last-child {
+            transform: translate3d(0, 0, 0);
+        }
+        .controls button[aria-expanded='false']::before,
+        .controls button[aria-expanded='false']::after {
+            transition: transform 0.25s ease;
+        }
+        .controls
+            button[aria-expanded='false']:is(:hover, :focus-visible)::before {
+            transform: translateY(-2.5px);
+        }
+        .controls
+            button[aria-expanded='false']:is(:hover, :focus-visible)::after {
+            transform: translateY(2.5px);
+        }
     }
     footer,
     nav .back {
@@ -250,15 +265,14 @@ const items = [
             sans-serif;
     }
     nav .back {
+        justify-content: flex-start;
+        gap: 0.3em;
         font-size: 18px;
         margin-bottom: 35px;
     }
     footer {
         border-top: 1px solid #14141466;
         padding-top: 22px;
-    }
-    footer a:hover {
-        text-decoration: underline;
     }
     @media (max-width: 720px) {
         #drawer {

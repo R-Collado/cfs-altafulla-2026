@@ -1,0 +1,258 @@
+---
+import { messages, localeCode } from '../i18n';
+import RollingButton from './RollingButton.astro';
+import crest from '../assets/crest.svg?url';
+import { notices } from '../data/notices';
+import { teams } from '../data/teams';
+import PreviewDialog from './PreviewDialog.astro';
+
+const t = messages(Astro.currentLocale);
+const locale = localeCode(Astro.currentLocale);
+
+
+const instagram = 'https://www.instagram.com/cfsaltafulla/';
+---
+
+<footer>
+    <div class="columns">
+        <div class="brand flex items-center gap-4 uppercase">
+            <img src={crest} alt="" width="55" height="55" />
+            <strong>
+                Club Futsal
+                <br />
+                Altafulla
+            </strong>
+        </div>
+        <nav aria-label={t.teams}>
+            <h2>{t.teams}</h2>
+            {teams.map(({ id, name }) => (
+                <button aria-haspopup="dialog" aria-controls={id}>
+                    {name[locale]}
+                </button>
+            ))}
+        </nav>
+        <nav aria-label={t.competition}>
+            <h2>{t.competition}</h2>
+            <a href="#calendari">{t.calendar}</a>
+            <a href="#resultats">{t.results}</a>
+            <button aria-haspopup="dialog" aria-controls="classificacio">
+                {t.standings}
+            </button>
+        </nav>
+        <nav aria-label={t.club}>
+            <h2>{t.club}</h2>
+            <button aria-haspopup="dialog" aria-controls="qui-som">
+                {t.about}
+            </button>
+            <a href="#actualitat">{t.news}</a>
+            <button aria-haspopup="dialog" aria-controls="installacions">
+                {t.facilities}
+            </button>
+        </nav>
+        <nav aria-label={t.connect}>
+            <h2>{t.connect}</h2>
+            <button aria-haspopup="dialog" aria-controls="contacte">
+                {t.contact}
+            </button>
+            <RollingButton
+                label={t.sponsor}
+                aria-haspopup="dialog"
+                aria-controls="patrocini"
+            />
+            <a href={instagram} target="_blank" rel="noopener noreferrer">
+                <svg
+                    aria-hidden="true"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                >
+                    <rect x="2" y="2" width="20" height="20" rx="6" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="18" cy="6" r=".5" />
+                </svg>
+                Instagram
+            </a>
+        </nav>
+        <a
+            href="#inici"
+            class="up grid place-items-center"
+            aria-label={t.top}
+        >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <path d="M12 22V2M3 11L12 2L21 11" />
+            </svg>
+        </a>
+    </div>
+    <div class="bottom flex flex-wrap justify-between gap-4">
+        <span>© {new Date().getFullYear()} Club Futsal Altafulla</span>
+        <nav class="flex flex-wrap" aria-label={t.legal}>
+            {notices.map(({ id, title }) => (
+                <button aria-haspopup="dialog" aria-controls={id}>
+                    {title[locale]}
+                </button>
+            ))}
+        </nav>
+    </div>
+</footer>
+
+<PreviewDialog id="patrocini" title={t.sponsor}>
+    <p>
+        {t.support}{' '}
+        <a href={instagram}>@cfsaltafulla</a> {t.supportDetails}
+    </p>
+</PreviewDialog>
+<PreviewDialog id="contacte" title={t.contact}>
+    <p>
+        {t.contactInfo}{' '}
+        <a href={instagram}>@cfsaltafulla</a>.
+    </p>
+</PreviewDialog>
+<PreviewDialog id="installacions" title={t.facilities}>
+    <p>{t.venue}.</p>
+</PreviewDialog>
+<PreviewDialog id="classificacio" title={t.standings}>
+    <p>{t.pending}</p>
+</PreviewDialog>
+{notices.map(({ id, title, text }) => (
+    <PreviewDialog id={id} title={title[locale]}>
+        <strong>{t.draft}</strong>
+        <p class="mt-3">{text[locale]}</p>
+    </PreviewDialog>
+))}
+
+<style>
+    footer {
+        padding: clamp(40px, 4.4vw, 82px) 4vw clamp(24px, 2.1vw, 48px);
+        color: #faf9f5;
+        background: #141414;
+        font:
+            600 clamp(16px, 1.15vw, 22px)/1.45 'Manrope Variable',
+            sans-serif;
+    }
+
+    .columns {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.1fr 1.2fr 1.4fr auto;
+        gap: 2vw;
+        align-items: start;
+    }
+
+    img {
+        width: clamp(55px, 5vw, 110px);
+    }
+
+    .brand strong {
+        font:
+            700 clamp(23px, 2.1vw, 42px)/0.98 'Barlow Condensed',
+            sans-serif;
+    }
+
+    h2 {
+        color: #ffed00;
+        text-transform: uppercase;
+        letter-spacing: 0.065em;
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .columns nav :is(a, button) {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-align: left;
+        min-height: 38px;
+    }
+
+    button {
+        cursor: pointer;
+    }
+    nav :is(a, button):hover {
+        color: #ffed00;
+    }
+    p a {
+        text-decoration: underline;
+    }
+
+    svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+    }
+
+    .up {
+        width: 52px;
+        height: 52px;
+        border: 1px solid #555;
+    }
+
+    .up:hover {
+        background: #ffed00;
+        color: #090909;
+    }
+
+    .bottom {
+        margin-top: clamp(36px, 4vw, 72px);
+        padding-top: 24px;
+        border-top: 1px solid #444;
+        color: #e0e0de;
+        font-size: 14px;
+    }
+
+    .bottom nav {
+        gap: 12px 22px;
+    }
+
+    @media (max-width: 930px) {
+        .columns {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px 12px;
+        }
+
+        .brand {
+            grid-column: 1 / -2;
+        }
+
+        .up {
+            grid-area: 1 / -2;
+            justify-self: end;
+        }
+    }
+
+    @media (max-width: 690px) {
+        footer {
+            padding-inline: 5vw;
+            font-size: 15px;
+        }
+
+        .columns {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .brand {
+            gap: 9px;
+        }
+        .brand strong {
+            font-size: 19px;
+        }
+        .up,
+        img {
+            width: 46px;
+            height: 46px;
+        }
+        h2 {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .columns nav :is(a, button) {
+            min-height: 42px;
+        }
+        .bottom {
+            flex-direction: column-reverse;
+        }
+        .bottom nav {
+            gap: 8px 18px;
+        }
+        .bottom button {
+            min-height: 40px;
+        }
+    }
+</style>

@@ -1,0 +1,58 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { languages, messages } from '../i18n';
+
+const locale = Astro.currentLocale;
+const { language } = messages(locale);
+---
+
+<div
+    class="languages flex shrink-0 items-center justify-between"
+    role="group"
+    aria-label={language}
+>
+    <span>{language}</span>
+    <div class="flex gap-1">
+        {Object.entries(languages).map(([code, name]) => (
+            <a
+                href={getRelativeLocaleUrl(code)}
+                lang={code}
+                hreflang={code}
+                aria-label={name}
+                aria-current={code === locale ? 'page' : undefined}
+            >
+                {code.toUpperCase()}
+            </a>
+        ))}
+    </div>
+</div>
+
+<style>
+    .languages {
+        margin-bottom: 18px;
+        font:
+            600 clamp(14px, 1.16vw, 24px) 'Manrope Variable',
+            sans-serif;
+    }
+
+    a {
+        display: grid;
+        place-items: center;
+        width: clamp(44px, 3.4vw, 64px);
+        aspect-ratio: 1;
+        font:
+            700 clamp(18px, 1.45vw, 28px) 'Barlow Condensed',
+            sans-serif;
+    }
+
+    a[aria-current] {
+        background: var(--ink);
+        color: var(--yellow);
+    }
+
+    a:hover,
+    a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
+</style>

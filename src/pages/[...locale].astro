@@ -3,8 +3,16 @@ import Club from '../components/Club.astro';
 import Fixtures from '../components/Fixtures.astro';
 import Hero from '../components/Hero.astro';
 import News from '../components/News.astro';
+import Sponsors from '../components/Sponsors.astro';
 import Teams from '../components/Teams.astro';
 import Layout from '../layouts/Layout.astro';
+import { languages } from '../i18n';
+
+export function getStaticPaths() {
+    return Object.keys(languages).map((code) => ({
+        params: { locale: code === 'ca' ? undefined : code },
+    }));
+}
 ---
 
 <Layout>
@@ -13,4 +21,5 @@ import Layout from '../layouts/Layout.astro';
     <Teams />
     <News />
     <Club />
+    <Sponsors />
 </Layout>

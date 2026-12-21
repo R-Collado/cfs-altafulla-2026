@@ -1,17 +1,27 @@
 ---
+import { messages, localeCode } from '../i18n';
+import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
 import PreviewDialog from './PreviewDialog.astro';
 import { teams } from '../data/teams';
+
+const t = messages(Astro.currentLocale);
+const locale = localeCode(Astro.currentLocale);
+
 ---
 
 <section id="equips" aria-labelledby="teams-title">
     <header class="flex items-center justify-between gap-4">
         <h2 id="teams-title" class="uppercase">
-            Els nostres equips
+            {t.ourTeams}
         </h2>
-        <a class="section-action shrink-0" href="#actualitat">
-            Actualitat <span aria-hidden="true">→</span>
-        </a>
+        <RollingButton
+            label={t.news}
+            class="section-action shrink-0"
+            href="#actualitat"
+        >
+            <span aria-hidden="true">→</span>
+        </RollingButton>
     </header>
     <ul class="border-b">
         {teams.map(({ id, name, photo }, index) => (
@@ -32,7 +42,7 @@ import { teams } from '../data/teams';
                     <span class="number font-mono" aria-hidden="true">
                         {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span class="name uppercase">{name}</span>
+                    <span class="name uppercase">{name[locale]}</span>
                     <svg
                         class="ml-auto"
                         aria-hidden="true"
@@ -44,8 +54,8 @@ import { teams } from '../data/teams';
                         <path d="M4 20L20 4M4 4H20V20" />
                     </svg>
                 </button>
-                <PreviewDialog id={id} title={name} photo={photo}>
-                    <p>Club Futsal Altafulla · Pavelló Municipal</p>
+                <PreviewDialog id={id} title={name[locale]} photo={photo}>
+                    <p>{t.teamVenue}</p>
                 </PreviewDialog>
             </li>
         ))}

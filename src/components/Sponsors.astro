@@ -1,0 +1,130 @@
+---
+import { messages } from '../i18n';
+import RollingButton from './RollingButton.astro';
+
+const t = messages(Astro.currentLocale);
+
+const sponsors = [
+    'Riera',
+    'Costa Daurada',
+    'Altafulla',
+    'Quadrat',
+    'El Bruixot',
+    'Longplay',
+    'ALTAFÍSIC',
+    'Givova',
+];
+---
+
+<section id="patrocinadors" aria-labelledby="sponsors-title">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+        <h2 id="sponsors-title" class="uppercase">
+            {t.sponsors}
+        </h2>
+        <RollingButton
+            label={t.sponsor}
+            class="section-action items-center"
+            aria-haspopup="dialog"
+            aria-controls="patrocini"
+        >
+            <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <path d="M4 20L20 4M4 4H20V20" />
+            </svg>
+        </RollingButton>
+    </header>
+    <ul class="grid grid-cols-2 text-center md:grid-cols-4">
+        {sponsors.map((name) => (
+            <li>{name}</li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    section {
+        padding: max(36px, 4vw) 0;
+        background: #090909;
+        color: #f8f6ed;
+        font-family: 'Manrope Variable', sans-serif;
+        scroll-margin-top: clamp(100px, 11vw, 200px);
+    }
+
+    header {
+        margin: 0 4vw max(26px, 3vw);
+    }
+
+    h2 {
+        font:
+            700 6vw/0.98 'Barlow Condensed',
+            sans-serif;
+        letter-spacing: -0.03em;
+    }
+
+    .section-action {
+        height: 52px;
+        padding: 0 22px;
+        gap: 22px;
+        color: #090909;
+        background: #ffed00;
+    }
+
+    .section-action:is(:hover, :focus-visible) {
+        background: #faf9ef;
+    }
+
+    ul {
+        border-bottom: 1px solid #2c2c2c;
+    }
+
+    li {
+        display: grid;
+        place-items: center;
+        border-top: 1px solid #2c2c2c;
+        padding: max(18px, 2.5vw) 0;
+        font-size: clamp(18px, 2.4vw, 48px);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+    }
+
+    li:nth-child(even) {
+        font:
+            italic 700 clamp(18px, 2.7vw, 50px)/1 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+    }
+
+    li:nth-child(3n) {
+        font-family: Georgia, serif;
+        font-weight: 400;
+    }
+
+    @media (max-width: 690px) {
+        header {
+            margin-inline: 5vw;
+        }
+
+        h2 {
+            font-size: 11vw;
+        }
+
+        .section-action {
+            height: 46px;
+        }
+
+        li {
+            border: none;
+            padding: 15px 0;
+        }
+
+        ul {
+            border-top: 1px solid #2c2c2c;
+        }
+    }
+</style>

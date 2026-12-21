@@ -1,25 +1,29 @@
 ---
+import { messages } from '../i18n';
 import crest from '../assets/crest.svg?url';
+
+const t = messages(Astro.currentLocale);
+
 ---
 
-<section id="calendari" aria-label="Partits">
+<section id="calendari" aria-label={t.matches}>
     <article class="poster relative isolate overflow-hidden bg-[#ffed00] text-[#111]">
         <img src={crest} alt="" class="absolute -z-10 grayscale mix-blend-multiply" />
         <div class="flex justify-between border-b font-bold">
-            <h2>PRÒXIM PARTIT</h2>
-            <span>Tercera Catalana · J06</span>
+            <h2>{t.next}</h2>
+            <span>{t.league}</span>
         </div>
         <div class="details flex items-center justify-between">
             <p class="display uppercase">CFS Altafulla<br />vs El Morell FS</p>
             <div class="schedule text-right">
-                <p>Diumenge, 29 de setembre</p>
+                <p>{t.date}</p>
                 <time class="display block" datetime="16:15">16:15</time>
-                <p>Pavelló Municipal d’Altafulla</p>
+                <p>{t.venue}</p>
             </div>
         </div>
     </article>
     <article id="resultats" class="grid items-center bg-[#151515] text-white">
-        <h2 class="font-bold">ÚLTIM PARTIT　/　J05</h2>
+        <h2 class="font-bold">{t.last}</h2>
         <span class="text-right">CFS Altafulla</span>
         <strong class="display text-[#ffed00]">5–0</strong>
         <span>FS Torredembarra</span>
@@ -62,6 +66,7 @@ import crest from '../assets/crest.svg?url';
         letter-spacing: -0.04em;
     }
     #resultats {
+        scroll-margin-top: clamp(100px, 11vw, 200px);
         grid-template-columns: 24% 1fr auto 1fr 14%;
         padding: 2vw 4vw;
         gap: 2vw;

@@ -1,0 +1,77 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+    label: string;
+} & (
+    | (HTMLAttributes<'a'> & { href: string })
+    | (HTMLAttributes<'button'> & { href?: never })
+);
+
+const { label, ...attributes } = Astro.props;
+const Tag = attributes.href ? 'a' : 'button';
+---
+
+<Tag {...attributes}>
+    <slot name="before" />
+    <span class="rolling-label">
+        <span class="original">{label}</span>
+        <span class="wave" aria-hidden="true">
+            {Array.from(label, (character, i) => (
+                <span
+                    class="character"
+                    data-copy={character}
+                    style={`--index: ${i}`}
+                >
+                    {character}
+                </span>
+            ))}
+        </span>
+    </span>
+    <slot />
+</Tag>
+
+<style>
+    .rolling-label {
+        position: relative;
+        display: inline-block;
+        white-space: pre;
+        max-width: 100%;
+    }
+
+    .wave {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        /* Keep the unsplit label in the accessibility tree and let it size the control. */
+        .original {
+            clip-path: inset(50%);
+            display: block;
+        }
+
+        .wave {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .character {
+            position: relative;
+            transition: transform 0.33s ease calc(var(--index) * 0.013s);
+        }
+
+        .character::after {
+            content: attr(data-copy);
+            position: absolute;
+            top: 100%;
+            left: 0;
+        }
+
+        :is(a, button):is(:hover, :focus-visible) .character {
+            transform: translateY(-100%);
+        }
+    }
+</style>

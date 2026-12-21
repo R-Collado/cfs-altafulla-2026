@@ -1,13 +1,21 @@
 ---
+import { messages, localeCode } from '../i18n';
+import RollingButton from './RollingButton.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import { stories } from '../data/news';
 
-const monthFormat = new Intl.DateTimeFormat('ca', {
+const t = messages(Astro.currentLocale);
+const locale = localeCode(Astro.currentLocale);
+
+
+const monthFormat = new Intl.DateTimeFormat(locale, {
     month: 'short',
     timeZone: 'UTC',
 });
 const news = stories.map((story) => ({
     ...story,
+    title: story.title[locale],
+    category: story.category[locale],
     day: story.date.slice(3),
     month: monthFormat.format(new Date(`2000-${story.date}`)),
 }));
@@ -16,15 +24,16 @@ const news = stories.map((story) => ({
 <section id="actualitat" aria-labelledby="news-title">
     <header>
         <h2 id="news-title" class="uppercase">
-            Actualitat
+            {t.news}
         </h2>
-        <button
+        <RollingButton
+            label={t.allNews}
             class="section-action"
             aria-haspopup="dialog"
             aria-controls="news-archive"
         >
-            Totes les notícies <span aria-hidden="true">→</span>
-        </button>
+            <span aria-hidden="true">→</span>
+        </RollingButton>
     </header>
     <ul class="divide-y divide-[#888] border-y border-[#888]">
         {news.map(({ id, title, category, date, day, month }) => (
@@ -63,7 +72,7 @@ const news = stories.map((story) => ({
     </ul>
 </section>
 
-<PreviewDialog id="news-archive" title="Actualitat">
+<PreviewDialog id="news-archive" title={t.news}>
     {news.map(({ id, title }) => (
         <button
             class="w-full cursor-pointer border-t py-4 text-left text-xl font-bold hover:underline"

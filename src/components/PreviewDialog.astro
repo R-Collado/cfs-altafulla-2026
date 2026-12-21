@@ -1,6 +1,11 @@
 ---
+import { messages } from '../i18n';
+import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+
+const t = messages(Astro.currentLocale);
+
 
 interface Props {
     id: string;
@@ -12,6 +17,7 @@ const { id, title, photo } = Astro.props;
 ---
 
 <dialog
+    data-lenis-prevent
     id={id}
     aria-labelledby={id + '-title'}
     class="m-auto p-6 backdrop:bg-black/65"
@@ -22,25 +28,11 @@ const { id, title, photo } = Astro.props;
     </h3>
     <slot />
     <form method="dialog" class="mt-5">
-        <button class="section-action">
-            Tanca <span aria-hidden="true">×</span>
-        </button>
+        <RollingButton label={t.close} class="section-action">
+            <span aria-hidden="true">×</span>
+        </RollingButton>
     </form>
 </dialog>
-
-<script>
-    const triggers = document.querySelectorAll<HTMLButtonElement>(
-        'button[aria-haspopup="dialog"][aria-controls]'
-    );
-    for (const trigger of triggers) {
-        const dialog = document.getElementById(
-            trigger.getAttribute('aria-controls')!
-        );
-        if (dialog instanceof HTMLDialogElement) {
-            trigger.addEventListener('click', () => dialog.showModal());
-        }
-    }
-</script>
 
 <style>
     dialog {
