@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import dusk from '../assets/images/altafulla-dusk.webp';
+import celebration from '../assets/images/celebration.webp';
+import PreviewDialog from './PreviewDialog.astro';
+---
+
+<section id="club" aria-labelledby="club-title" class="relative isolate overflow-hidden bg-neutral-900">
+    <Image
+        src={dusk}
+        alt=""
+        widths={[960, 1280, 1774]}
+        sizes="(max-width: 850px) 300vw, 128vw"
+        loading="lazy"
+        class="town absolute -z-10 max-w-none object-cover"
+    />
+    <p class="label flex items-center font-mono">EL CLUB</p>
+    <h2 id="club-title" class="uppercase">
+        Un poble.<br />
+        <span class="text-[#ffed00]">Un club.</span>
+    </h2>
+    <button class="section-action" aria-haspopup="dialog" aria-controls="qui-som">
+        Coneix el club <span aria-hidden="true">→</span>
+    </button>
+</section>
+
+<PreviewDialog id="qui-som" title="Un poble. Un club." photo={celebration}>
+    <p>Som el Club Futsal Altafulla. Des del 2024 fem créixer el futbol sala al poble.</p>
+</PreviewDialog>
+
+<style>
+    section {
+        min-height: 31vw;
+        padding: 3.3vw 5vw;
+        color: #f8f6ed;
+        scroll-margin-top: clamp(100px, 11vw, 200px);
+    }
+
+    .town {
+        inset: 0 auto auto -15%;
+        width: 128%;
+        height: 100%;
+        object-position: center 70%;
+    }
+
+    section::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, #090909ee, #09090966 34%, transparent 68%);
+    }
+
+    .label {
+        gap: 1vw;
+        font-size: clamp(13px, 1.12vw, 24px);
+        line-height: 1.2;
+        letter-spacing: 0.1em;
+    }
+
+    .label::before {
+        content: '';
+        width: 3vw;
+        height: 5px;
+        background: #ffed00;
+    }
+
+    h2 {
+        margin: 2vw 0 2.4vw;
+        font: 700 7vw/0.91 'Barlow Condensed', sans-serif;
+        letter-spacing: -0.03em;
+    }
+
+    .section-action {
+        padding: 1.15vw 1.65vw;
+        font-family: 'Manrope Variable', sans-serif;
+        color: #111;
+        background: #ffed00;
+    }
+
+    .section-action:is(:hover, :focus-visible) {
+        background: white;
+    }
+
+    @media (max-width: 850px) {
+        section {
+            min-height: max(68vw, 280px);
+            padding-block: 7vw;
+        }
+
+        .town {
+            left: -124%;
+            width: 300%;
+            object-position: center 62%;
+        }
+
+        h2 {
+            margin: 4vw 0 6vw;
+            font-size: 12vw;
+        }
+
+        .section-action {
+            padding: 13px;
+            font-size: 12px;
+        }
+    }
+</style>

@@ -1,0 +1,195 @@
+---
+import PreviewDialog from './PreviewDialog.astro';
+import { stories } from '../data/news';
+
+const monthFormat = new Intl.DateTimeFormat('ca', {
+    month: 'short',
+    timeZone: 'UTC',
+});
+const news = stories.map((story) => ({
+    ...story,
+    day: story.date.slice(3),
+    month: monthFormat.format(new Date(`2000-${story.date}`)),
+}));
+---
+
+<section id="actualitat" aria-labelledby="news-title">
+    <header>
+        <h2 id="news-title" class="uppercase">
+            Actualitat
+        </h2>
+        <button
+            class="section-action"
+            aria-haspopup="dialog"
+            aria-controls="news-archive"
+        >
+            Totes les notícies <span aria-hidden="true">→</span>
+        </button>
+    </header>
+    <ul class="divide-y divide-[#888] border-y border-[#888]">
+        {news.map(({ id, title, category, date, day, month }) => (
+            <li>
+                <button
+                    class="story flex w-full items-center text-left"
+                    aria-haspopup="dialog"
+                    aria-controls={id}
+                >
+                    <time
+                        datetime={date}
+                        class="grid gap-1 text-center font-mono uppercase"
+                    >
+                        <strong>{day}</strong>
+                        {month}
+                    </time>
+                    <span>
+                        <span class="category block font-mono uppercase">
+                            {category}
+                        </span>
+                        <span class="headline block">{title}</span>
+                    </span>
+                    <svg
+                        class="ml-auto shrink-0"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    >
+                        <path d="M4 20L20 4M4 4H20V20" />
+                    </svg>
+                </button>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<PreviewDialog id="news-archive" title="Actualitat">
+    {news.map(({ id, title }) => (
+        <button
+            class="w-full cursor-pointer border-t py-4 text-left text-xl font-bold hover:underline"
+            aria-haspopup="dialog"
+            aria-controls={id}
+        >
+            {title}
+        </button>
+    ))}
+</PreviewDialog>
+
+{news.map(({ id, title, photo, category, day, month }) => (
+    <PreviewDialog id={id} title={title} photo={photo}>
+        <p>
+            {category} · {day} {month}
+        </p>
+    </PreviewDialog>
+))}
+
+<style>
+    section {
+        display: grid;
+        grid-template-columns: 30% 1fr;
+        padding: 6vw 4vw;
+        scroll-margin-top: clamp(100px, 11vw, 200px);
+        border-top: 1px solid #bbb;
+        background: #eeeae0;
+        color: #101010;
+        font-family: 'Manrope Variable', sans-serif;
+    }
+
+    h2 {
+        margin-bottom: 2vw;
+        font:
+            700 clamp(42px, 6vw, 120px)/1 'Barlow Condensed',
+            sans-serif;
+        letter-spacing: -0.03em;
+    }
+
+    .story {
+        gap: 2.45vw;
+        padding: clamp(26px, 2.55vw, 60px) 1.15vw;
+        cursor: pointer;
+        outline-offset: -2px;
+    }
+
+    .story:is(:hover, :focus-visible) {
+        background: #ffed00;
+    }
+
+    time {
+        min-width: 54px;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        line-height: 1.2;
+    }
+
+    strong {
+        font:
+            700 clamp(36px, 3.8vw, 85px)/1 'Barlow Condensed',
+            sans-serif;
+    }
+
+    .category {
+        margin-bottom: 9px;
+        font-size: clamp(12px, 0.95vw, 18px);
+        letter-spacing: 0.11em;
+        line-height: 1.2;
+    }
+
+    .headline {
+        font-size: clamp(19px, 1.9vw, 54px);
+        font-weight: 700;
+        line-height: 1.16;
+        letter-spacing: -0.025em;
+    }
+
+    svg {
+        width: clamp(24px, 2.4vw, 48px);
+    }
+
+    @media (max-width: 780px) {
+        section {
+            display: block;
+            padding: 40px 5vw 65px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 10vw;
+        }
+
+        .section-action {
+            padding: 12px 9px;
+            font-size: 11px;
+        }
+
+        .story {
+            padding: 24px 4px;
+            gap: 4vw;
+        }
+
+        time {
+            min-width: 36px;
+            font-size: 11px;
+        }
+
+        .category {
+            margin-bottom: 6px;
+        }
+
+        .headline {
+            font-size: 18px;
+        }
+
+        svg {
+            width: 21px;
+        }
+    }
+</style>

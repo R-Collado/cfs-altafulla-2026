@@ -1,14 +1,11 @@
 ---
+import { teams } from '../data/teams';
 import crest from '../assets/crest.svg?url';
 
 const groups = [
     {
         title: 'Equips',
-        links: [
-            ['Primer equip', 'primer-equip'],
-            ['Sènior B', 'senior-b'],
-            ['Juvenil', 'juvenil'],
-        ],
+        links: teams.map(({ name, id }) => [name, id]),
     },
     {
         title: 'Competició',
@@ -119,8 +116,13 @@ const items = [
     root.querySelector<HTMLElement>('.shade')!.onclick = () => setOpen(false);
     root.querySelectorAll('a').forEach(
         (link) =>
-            (link.onclick = () => {
+            (link.onclick = (event) => {
                 if (!drawer.inert) setOpen(false);
+                const target = document.getElementById(link.hash.slice(1));
+                if (target instanceof HTMLDialogElement) {
+                    event.preventDefault();
+                    target.showModal();
+                }
             })
     );
     primary.querySelectorAll('button').forEach((button) => {

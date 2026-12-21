@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import PreviewDialog from './PreviewDialog.astro';
+import { teams } from '../data/teams';
+---
+
+<section id="equips" aria-labelledby="teams-title">
+    <header class="flex items-center justify-between gap-4">
+        <h2 id="teams-title" class="uppercase">
+            Els nostres equips
+        </h2>
+        <a class="section-action shrink-0" href="#actualitat">
+            Actualitat <span aria-hidden="true">→</span>
+        </a>
+    </header>
+    <ul class="border-b">
+        {teams.map(({ id, name, photo }, index) => (
+            <li class="relative border-t">
+                <button
+                    class="team flex w-full items-center text-left"
+                    aria-haspopup="dialog"
+                    aria-controls={id}
+                >
+                    <Image
+                        class="preview object-cover"
+                        src={photo}
+                        alt=""
+                        widths={[120, 240, 400, 600]}
+                        sizes="(max-width: 780px) 21vw, 18vw"
+                        loading="lazy"
+                    />
+                    <span class="number font-mono" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span class="name uppercase">{name}</span>
+                    <svg
+                        class="ml-auto"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    >
+                        <path d="M4 20L20 4M4 4H20V20" />
+                    </svg>
+                </button>
+                <PreviewDialog id={id} title={name} photo={photo}>
+                    <p>Club Futsal Altafulla · Pavelló Municipal</p>
+                </PreviewDialog>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    section {
+        color: #101010;
+        background: #f8f6ed;
+        font-family: 'Manrope Variable', sans-serif;
+    }
+
+    section {
+        padding: 5vw 4vw;
+        scroll-margin-top: clamp(100px, 11vw, 200px);
+    }
+
+    header {
+        margin-bottom: 3vw;
+    }
+
+    h2,
+    .name {
+        font:
+            700 7vw/1 'Barlow Condensed',
+            sans-serif;
+    }
+
+    h2 {
+        font-size: clamp(42px, 6vw, 120px);
+        letter-spacing: -0.03em;
+    }
+
+    .team {
+        padding: 1.6vw 0;
+        cursor: pointer;
+    }
+
+    .number {
+        width: 6vw;
+        font-size: 1.4vw;
+    }
+
+    svg {
+        width: 4vw;
+    }
+
+    .preview {
+        position: absolute;
+        left: 65%;
+        width: 18vw;
+        height: auto;
+        aspect-ratio: 1.2;
+        rotate: -5deg;
+        pointer-events: none;
+        z-index: 1;
+        visibility: hidden;
+    }
+
+    .team:is(:hover, :focus-visible) .preview {
+        visibility: visible;
+    }
+
+    .team:is(:hover, :focus-visible) .name {
+        box-shadow: inset 0 -0.31em #ffed00;
+    }
+
+    @media (max-width: 780px) {
+        section {
+            padding: 45px 5vw 60px;
+        }
+
+        header {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 9vw;
+        }
+
+        .section-action {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .team {
+            padding: 20px 0;
+        }
+
+        .preview {
+            position: static;
+            visibility: visible;
+            width: 21vw;
+            aspect-ratio: 1.3;
+            margin-right: 3vw;
+            rotate: none;
+        }
+
+        .number {
+            width: 8vw;
+            font-size: 12px;
+        }
+
+        .name {
+            font-size: 7.6vw;
+        }
+
+        svg {
+            width: 6vw;
+        }
+    }
+</style>
