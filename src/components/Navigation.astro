@@ -1,4 +1,5 @@
 ---
+import DiagonalArrow from './DiagonalArrow.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import { messages, localeCode } from '../i18n';
 import RollingButton from './RollingButton.astro';
@@ -72,18 +73,7 @@ const targets: Record<string, string> = {
                     groups.some((group) => group.title === title) ? (
                         <button data-group={title}>
                             {t[title]}
-                            <span class="arrow" aria-hidden="true">
-                                {[0, 1].map(() => (
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"
-                                    >
-                                        <path d="M4 20L20 4M4 4H20V20" />
-                                    </svg>
-                                ))}
-                            </span>
+                            <DiagonalArrow />
                         </button>
                     ) : (
                         <a href={`#${targets[title]}`}>{t[title]}</a>
@@ -218,33 +208,7 @@ const targets: Record<string, string> = {
         background: currentColor;
         pointer-events: none;
     }
-    .arrow {
-        position: relative;
-        flex: none;
-        width: 0.43em;
-        aspect-ratio: 1;
-        overflow: hidden;
-    }
-    .arrow svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        transform: translate3d(0, 0, 0);
-    }
-    .arrow svg + svg {
-        transform: translate3d(-100%, 100%, 0);
-    }
     @media (prefers-reduced-motion: no-preference) {
-        .arrow svg {
-            transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-        }
-        button:is(:hover, :focus-visible) .arrow svg:first-child {
-            transform: translate3d(100%, -100%, 0);
-        }
-        button:is(:hover, :focus-visible) .arrow svg:last-child {
-            transform: translate3d(0, 0, 0);
-        }
         .controls button[aria-expanded='false']::before,
         .controls button[aria-expanded='false']::after {
             transition: transform 0.25s ease;
