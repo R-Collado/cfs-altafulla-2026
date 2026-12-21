@@ -69,7 +69,7 @@ const t = messages(Astro.currentLocale);
         {t.scroll}
         <svg
             aria-hidden="true"
-            class="size-6 text-[#ffed00]"
+            class="scroll-arrow size-6 overflow-hidden text-[#ffed00]"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -84,6 +84,30 @@ const t = messages(Astro.currentLocale);
     @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
         .hero-slice {
             opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .scroll-arrow path {
+            animation: scroll-cue 2.5s -0.25s infinite;
+        }
+    }
+
+    @keyframes scroll-cue {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(0);
+            animation-timing-function: cubic-bezier(0.3, 0, 0.65, 1);
+        }
+        65% {
+            transform: translateY(100%);
+            animation-timing-function: step-end;
+        }
+        79% {
+            transform: translateY(-100%);
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
         }
     }
 
