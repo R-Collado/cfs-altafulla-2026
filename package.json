@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "gsap": "^3.15.1",

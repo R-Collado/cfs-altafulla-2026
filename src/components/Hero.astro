@@ -1,0 +1,54 @@
+---
+import huddle from '../assets/images/hero-huddle.webp';
+---
+
+<section class="hero relative grid place-items-center bg-black text-white">
+    <h1 class="w-[95%] max-[850px]:w-full">
+        <span class="sr-only">Club Futsal Altafulla</span>
+        <svg aria-hidden="true" viewBox="0 0 684 228" class="w-full">
+            <defs>
+                <path id="hero-a" fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 217 26 57H72L94 217H62L59 186H38L33 217ZM40 157H57L49 95Z" />
+                <clipPath id="hero-name">
+                    <use href="#hero-a" x="16" />
+                    <path d="M110 57H140V179H171V217H111Z" />
+                    <path d="M155 57H232V88H208V217H177V88H155Z" />
+                    <use href="#hero-a" x="218" />
+                    <path d="M311 57H372V89H342V119H371V152H342V217H312Z" />
+                    <path d="M376 57H406V170Q406 182 414 182T423 170V57H453V183Q453 221 414 221Q376 221 376 183Z" />
+                    <path d="M459 57H489V178H517V217H459Z" />
+                    <path d="M521 57H551V178H578L577 217H522Z" />
+                    <use href="#hero-a" x="577" />
+                </clipPath>
+            </defs>
+            <text x="342" y="25" text-anchor="middle" fill="#ffed00">CLUB FUTSAL</text>
+            <image href={huddle.src} width="684" height="342" y="-3" clip-path="url(#hero-name)" />
+        </svg>
+    </h1>
+    <a href="#calendari" class="absolute bottom-[4%] grid justify-items-center gap-1.5 text-sm">
+        Desplaça’t
+        <svg aria-hidden="true" class="size-6 text-[#ffed00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2V22M4 13L12 22L20 13" />
+        </svg>
+    </a>
+</section>
+
+<style>
+    .hero {
+        height: 100svh;
+        min-height: 53vw;
+        font-family: 'Manrope Variable', sans-serif;
+        font-weight: 600;
+    }
+    text {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 10px;
+        transform: translateX(5px);
+    }
+    @media (max-width: 850px) {
+        .hero {
+            height: 76svh;
+        }
+    }
+</style>

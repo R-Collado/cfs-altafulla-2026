@@ -1,0 +1,114 @@
+---
+import crest from '../assets/crest.svg?url';
+---
+
+<section id="calendari" aria-label="Partits">
+    <article class="poster relative isolate overflow-hidden bg-[#ffed00] text-[#111]">
+        <img src={crest} alt="" class="absolute -z-10 grayscale mix-blend-multiply" />
+        <div class="flex justify-between border-b font-bold">
+            <h2>PRÒXIM PARTIT</h2>
+            <span>Tercera Catalana · J06</span>
+        </div>
+        <div class="details flex items-center justify-between">
+            <p class="display uppercase">CFS Altafulla<br />vs El Morell FS</p>
+            <div class="schedule text-right">
+                <p>Diumenge, 29 de setembre</p>
+                <time class="display block" datetime="16:15">16:15</time>
+                <p>Pavelló Municipal d’Altafulla</p>
+            </div>
+        </div>
+    </article>
+    <article id="resultats" class="grid items-center bg-[#151515] text-white">
+        <h2 class="font-bold">ÚLTIM PARTIT　/　J05</h2>
+        <span class="text-right">CFS Altafulla</span>
+        <strong class="display text-[#ffed00]">5–0</strong>
+        <span>FS Torredembarra</span>
+    </article>
+</section>
+
+<style>
+    section {
+        font: 600 clamp(16px, 1.56vw, 34px) 'Manrope Variable', sans-serif;
+        scroll-margin-top: clamp(100px, 11vw, 200px);
+    }
+    .display {
+        font: 700 5vw/0.98 'Barlow Condensed', sans-serif;
+    }
+    .poster {
+        padding: 3vw 4vw;
+    }
+    img {
+        width: 45vw;
+        top: -10vw;
+        right: 13%;
+        opacity: 0.065;
+    }
+    .border-b {
+        font-size: clamp(15px, 1.3vw, 26px);
+        padding-bottom: 1.3vw;
+    }
+    .details {
+        padding-top: 1.6vw;
+    }
+    .schedule {
+        font-size: clamp(16px, 1.48vw, 30px);
+    }
+    .schedule p {
+        padding-top: 0.55vw;
+    }
+    time.display {
+        font-size: 7.7vw;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+    }
+    #resultats {
+        grid-template-columns: 24% 1fr auto 1fr 14%;
+        padding: 2vw 4vw;
+        gap: 2vw;
+    }
+    #resultats h2 {
+        font-size: clamp(15px, 1.28vw, 28px);
+    }
+    strong.display {
+        font-size: 4vw;
+        letter-spacing: -0.03em;
+    }
+    @media (max-width: 850px) {
+        .poster, #resultats {
+            padding: 6vw;
+        }
+        img {
+            width: 80vw;
+            right: -20vw;
+        }
+        .border-b {
+            font-size: min(14px, 3.8vw);
+            padding-bottom: 4vw;
+        }
+        .details {
+            display: block;
+            padding-top: 4vw;
+        }
+        .display {
+            font-size: 10vw;
+        }
+        .schedule {
+            text-align: left;
+            padding-top: 5vw;
+        }
+        time.display {
+            font-size: 12vw;
+        }
+        #resultats {
+            grid-template-columns: 1fr auto 1fr;
+            gap: 4vw 2vw;
+            font-size: min(16px, 4.1vw);
+        }
+        #resultats h2 {
+            grid-column: 1 / -1;
+        }
+        strong.display {
+            font-size: 9vw;
+        }
+    }
+</style>

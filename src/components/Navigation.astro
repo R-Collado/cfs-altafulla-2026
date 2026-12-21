@@ -1,0 +1,287 @@
+---
+import crest from '../assets/crest.svg?url';
+
+const groups = [
+    {
+        title: 'Equips',
+        links: [
+            ['Primer equip', 'primer-equip'],
+            ['Sènior B', 'senior-b'],
+            ['Juvenil', 'juvenil'],
+        ],
+    },
+    {
+        title: 'Competició',
+        links: [
+            ['Calendari', 'calendari'],
+            ['Resultats', 'resultats'],
+            ['Classificació', 'classificacio'],
+        ],
+    },
+    {
+        title: 'El club',
+        links: [
+            ['Qui som', 'qui-som'],
+            ['Instal·lacions', 'installacions'],
+            ['Valors', 'valors'],
+        ],
+    },
+];
+const items = [
+    'Inici',
+    'Equips',
+    'Competició',
+    'Actualitat',
+    'El club',
+    'Patrocinadors',
+];
+---
+
+<div id="navigation" class="fixed inset-0 z-50 pointer-events-none">
+    <div class="shade fixed inset-0 bg-black/60"></div>
+    <header class="fixed flex items-center justify-between">
+        <a class="pointer-events-auto" href="#inici" aria-label="Inici">
+            <img src={crest} alt="" class="aspect-square" />
+        </a>
+        <div class="controls flex pointer-events-auto">
+            <a href="#calendari">Calendari</a>
+            <button aria-expanded="false" aria-controls="drawer">
+                Menú
+            </button>
+        </div>
+    </header>
+    <div id="drawer" class="fixed right-0 inset-y-0 flex flex-col" inert>
+        <nav aria-label="Navegació principal" class="my-auto overflow-y-auto">
+            <div id="primary">
+                {items.map((title) =>
+                    groups.some((group) => group.title === title) ? (
+                        <button data-group={title}>
+                            {title}
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            >
+                                <path d="M4 20L20 4M4 4H20V20" />
+                            </svg>
+                        </button>
+                    ) : (
+                        <a href={`#${title.toLowerCase()}`}>{title}</a>
+                    )
+                )}
+            </div>
+            {groups.map(({ title, links }) => (
+                <div data-panel={title} hidden>
+                    <button class="back">← Menú</button>
+                    {links.map(([label, id]) => (
+                        <a href={`#${id}`}>{label}</a>
+                    ))}
+                </div>
+            ))}
+        </nav>
+        <footer class="flex justify-between">
+            <a href="#resultats">Resultats</a>
+            <a href="#classificacio">Classificació</a>
+            <a href="#contacte">Contacte</a>
+        </footer>
+    </div>
+</div>
+
+<script>
+    const root = document.querySelector<HTMLElement>('#navigation')!;
+    const drawer = root.querySelector<HTMLElement>('#drawer')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[aria-controls]')!;
+    const primary = drawer.querySelector<HTMLElement>('#primary')!;
+    const panels = drawer.querySelectorAll<HTMLElement>('[data-panel]');
+    const main = document.querySelector('main')!;
+
+    function showGroup(group?: string) {
+        primary.hidden = !!group;
+        panels.forEach(
+            (panel) => (panel.hidden = panel.dataset.panel !== group)
+        );
+        drawer.querySelector('nav')!.scrollTop = 0;
+    }
+
+    function setOpen(open: boolean) {
+        root.classList.toggle('open', open);
+        main.inert = open;
+        drawer.inert = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Tanca' : 'Menú';
+        showGroup();
+        toggle.focus({ preventScroll: true });
+    }
+
+    toggle.onclick = () => setOpen(drawer.inert);
+    root.querySelector<HTMLElement>('.shade')!.onclick = () => setOpen(false);
+    root.querySelectorAll('a').forEach(
+        (link) =>
+            (link.onclick = () => {
+                if (!drawer.inert) setOpen(false);
+            })
+    );
+    primary.querySelectorAll('button').forEach((button) => {
+        button.onclick = () => {
+            showGroup(button.dataset.group);
+            drawer
+                .querySelector<HTMLButtonElement>(
+                    '[data-panel]:not([hidden]) button'
+                )!
+                .focus();
+        };
+    });
+    panels.forEach((panel) => {
+        panel.querySelector('button')!.onclick = () => {
+            showGroup();
+            primary
+                .querySelector<HTMLButtonElement>(
+                    `[data-group="${panel.dataset.panel}"]`
+                )!
+                .focus();
+        };
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !drawer.inert) setOpen(false);
+    });
+</script>
+
+<style>
+    :global(html:has(#navigation.open)) {
+        overflow: hidden;
+    }
+    #navigation {
+        --yellow: #ffed00;
+        --ink: #0a0a09;
+        color: var(--ink);
+        font:
+            700 1rem 'Barlow Condensed',
+            sans-serif;
+    }
+    button {
+        cursor: pointer;
+    }
+    header {
+        inset: clamp(18px, 2.4vw, 48px) 3vw auto;
+        z-index: 1;
+    }
+    img {
+        width: clamp(58px, 6.1vw, 105px);
+        padding: clamp(5px, 0.55vw, 10px);
+    }
+    .controls > * {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(122px, 10.3vw, 200px);
+        height: clamp(48px, 4.1vw, 78px);
+        font-size: clamp(18px, 1.58vw, 30px);
+        text-transform: uppercase;
+        background: var(--yellow);
+    }
+    #navigation:not(.open) .controls button,
+    .open .controls a {
+        background: var(--ink);
+        color: var(--yellow);
+    }
+    .controls button {
+        --size: 24px;
+        position: relative;
+        padding-right: calc(var(--size) + 14px);
+    }
+    .controls button::before,
+    .controls button::after {
+        content: '';
+        position: absolute;
+        left: calc(50% + 1.05em - var(--size) / 2 + 7px);
+        width: var(--size);
+        height: 2px;
+        background: currentColor;
+        transform: translateY(-4px);
+    }
+    .controls button::after {
+        transform: translateY(4px);
+    }
+    .open button[aria-controls]::before {
+        transform: rotate(45deg);
+    }
+    .open button[aria-controls]::after {
+        transform: rotate(-45deg);
+    }
+    .shade,
+    #drawer {
+        visibility: hidden;
+    }
+    .open .shade,
+    .open #drawer {
+        visibility: visible;
+        pointer-events: auto;
+    }
+    #drawer {
+        width: clamp(490px, 44vw, 1000px);
+        background: var(--yellow);
+        padding: clamp(116px, 11vw, 200px) 4vw 4vh 5vw;
+    }
+    nav {
+        padding: 16px 0 42px;
+    }
+    nav :is(a, button) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        font-size: clamp(42px, min(5.1vw, 8.35vh), 118px);
+        line-height: 1.01;
+        letter-spacing: -0.036em;
+        text-transform: uppercase;
+        outline-offset: -2px;
+    }
+    svg {
+        width: 0.43em;
+    }
+    footer,
+    nav .back {
+        font:
+            600 clamp(14px, 1.16vw, 24px) 'Manrope Variable',
+            sans-serif;
+    }
+    nav .back {
+        font-size: 18px;
+        margin-bottom: 35px;
+    }
+    footer {
+        border-top: 1px solid #14141466;
+        padding-top: 22px;
+    }
+    footer a:hover {
+        text-decoration: underline;
+    }
+    @media (max-width: 720px) {
+        #drawer {
+            width: 100%;
+            padding: 100px 6vw 5vh;
+        }
+        header {
+            left: 5vw;
+            right: 5vw;
+        }
+        img {
+            width: 52px;
+            padding: 4px;
+        }
+        .controls > * {
+            width: 28vw;
+        }
+        .controls button {
+            --size: 18px;
+        }
+        nav :is(a, button) {
+            font-size: min(12vw, 8.5svh);
+        }
+        footer {
+            font-size: 13px;
+        }
+    }
+</style>
