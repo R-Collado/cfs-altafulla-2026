@@ -4,15 +4,9 @@ import RollingButton from './RollingButton.astro';
 
 const t = messages(Astro.currentLocale);
 
-const sponsors = [
-    'Riera',
-    'Costa Daurada',
-    'Altafulla',
-    'Quadrat',
-    'El Bruixot',
-    'Longplay',
-    'ALTAFÍSIC',
-    'Givova',
+const rows = [
+    ['Riera', 'Costa Daurada', 'Altafulla', 'Quadrat'],
+    ['El Bruixot', 'Longplay', 'ALTAFÍSIC', 'Givova'],
 ];
 ---
 
@@ -21,30 +15,59 @@ const sponsors = [
         <h2 id="sponsors-title" class="uppercase">
             {t.sponsors}
         </h2>
-        <RollingButton
-            label={t.sponsor}
-            class="section-action items-center"
-            aria-haspopup="dialog"
-            aria-controls="patrocini"
-        >
-            <svg
-                aria-hidden="true"
-                width="21"
-                height="21"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
+        <div class="flex items-center gap-3">
+            <button
+                class="pause"
+                aria-label={t.pauseSponsors}
+                aria-pressed="false"
+                aria-controls="sponsor-rows"
             >
-                <path d="M4 20L20 4M4 4H20V20" />
-            </svg>
-        </RollingButton>
+                <svg
+                    aria-hidden="true"
+                    width="21"
+                    height="21"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path class="pause-icon" d="M7 3V17M13 3V17" />
+                    <path class="play-icon" d="M5 3L16 10L5 17Z" />
+                </svg>
+            </button>
+            <RollingButton
+                label={t.sponsor}
+                class="section-action items-center"
+                aria-haspopup="dialog"
+                aria-controls="patrocini"
+            >
+                <svg
+                    aria-hidden="true"
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path d="M4 20L20 4M4 4H20V20" />
+                </svg>
+            </RollingButton>
+        </div>
     </header>
-    <ul class="grid grid-cols-2 text-center md:grid-cols-4">
-        {sponsors.map((name) => (
-            <li>{name}</li>
+    <div id="sponsor-rows" class="overflow-hidden">
+        {rows.map((row) => (
+            <div class="track">
+                {[false, true].map((duplicate) => (
+                    <ul aria-hidden={duplicate ? 'true' : undefined}>
+                        {row.map((name) => (
+                            <li>{name}</li>
+                        ))}
+                    </ul>
+                ))}
+            </div>
         ))}
-    </ul>
+    </div>
 </section>
 
 <style>
@@ -79,14 +102,75 @@ const sponsors = [
         background: #faf9ef;
     }
 
-    ul {
+    .pause,
+    .play-icon,
+    .pause[aria-pressed='true'] .pause-icon,
+    ul[aria-hidden] {
+        display: none;
+    }
+
+    .pause[aria-pressed='true'] .play-icon {
+        display: block;
+    }
+
+    .pause:is(:hover, :focus-visible) {
+        background: #ffed00;
+        color: #090909;
+    }
+
+    #sponsor-rows {
         border-bottom: 1px solid #2c2c2c;
+    }
+
+    .track {
+        border-top: 1px solid #2c2c2c;
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+        .pause {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border: 1px solid #555;
+            cursor: pointer;
+        }
+
+        .track {
+            display: flex;
+            width: max-content;
+            animation: marquee 32s linear infinite;
+        }
+
+        .track:nth-child(even) {
+            animation-direction: reverse;
+            animation-duration: 39s;
+        }
+
+        .track ul {
+            display: grid;
+            grid-template-columns: repeat(4, max(25vw, 190px));
+        }
+
+        section:has(.pause[aria-pressed='true']) .track {
+            animation-play-state: paused;
+        }
+    }
+
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
     }
 
     li {
         display: grid;
         place-items: center;
-        border-top: 1px solid #2c2c2c;
         padding: max(18px, 2.5vw) 0;
         font-size: clamp(18px, 2.4vw, 48px);
         font-weight: 600;
@@ -105,6 +189,14 @@ const sponsors = [
         font-weight: 400;
     }
 
+    @media (max-width: 360px) {
+        .section-action {
+            padding-inline: 12px;
+            gap: 10px;
+            font-size: 13px;
+        }
+    }
+
     @media (max-width: 690px) {
         header {
             margin-inline: 5vw;
@@ -118,13 +210,17 @@ const sponsors = [
             height: 46px;
         }
 
+        .pause {
+            width: 46px;
+            height: 46px;
+        }
+
         li {
-            border: none;
             padding: 15px 0;
         }
 
         ul {
-            border-top: 1px solid #2c2c2c;
+            grid-template-columns: repeat(2, 1fr);
         }
     }
 </style>

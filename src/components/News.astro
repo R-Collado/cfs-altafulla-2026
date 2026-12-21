@@ -1,12 +1,12 @@
 ---
 import { messages, localeCode } from '../i18n';
+import DiagonalArrow from './DiagonalArrow.astro';
 import RollingButton from './RollingButton.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import { stories } from '../data/news';
 
 const t = messages(Astro.currentLocale);
 const locale = localeCode(Astro.currentLocale);
-
 
 const monthFormat = new Intl.DateTimeFormat(locale, {
     month: 'short',
@@ -23,8 +23,8 @@ const news = stories.map((story) => ({
 
 <section id="actualitat" aria-labelledby="news-title">
     <header>
-        <h2 id="news-title" class="uppercase">
-            {t.news}
+        <h2 id="news-title" class="overflow-hidden uppercase">
+            <span class="block">{t.news}</span>
         </h2>
         <RollingButton
             label={t.allNews}
@@ -35,9 +35,10 @@ const news = stories.map((story) => ({
             <span aria-hidden="true">→</span>
         </RollingButton>
     </header>
-    <ul class="divide-y divide-[#888] border-y border-[#888]">
-        {news.map(({ id, title, category, date, day, month }) => (
+    <ul>
+        {news.map(({ id, title, category, date, day, month }, index) => (
             <li>
+                <span class="separator" aria-hidden="true"></span>
                 <button
                     class="story flex w-full items-center text-left"
                     aria-haspopup="dialog"
@@ -50,23 +51,17 @@ const news = stories.map((story) => ({
                         <strong>{day}</strong>
                         {month}
                     </time>
-                    <span>
+                    <span class="mr-auto">
                         <span class="category block font-mono uppercase">
                             {category}
                         </span>
                         <span class="headline block">{title}</span>
                     </span>
-                    <svg
-                        class="ml-auto shrink-0"
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.6"
-                    >
-                        <path d="M4 20L20 4M4 4H20V20" />
-                    </svg>
+                    <DiagonalArrow strokeWidth={1.6} />
                 </button>
+                {index === news.length - 1 && (
+                    <span class="separator" aria-hidden="true"></span>
+                )}
             </li>
         ))}
     </ul>
@@ -112,15 +107,42 @@ const news = stories.map((story) => ({
         letter-spacing: -0.03em;
     }
 
+    .separator {
+        display: block;
+        height: 1px;
+        background: #888;
+        transform-origin: left center;
+    }
+
     .story {
+        --arrow-size: clamp(24px, 2.4vw, 48px);
+        --arrow-ease: cubic-bezier(0.22, 0.74, 0.18, 1);
+        position: relative;
+        isolation: isolate;
         gap: 2.45vw;
         padding: clamp(26px, 2.55vw, 60px) 1.15vw;
         cursor: pointer;
         outline-offset: -2px;
     }
 
-    .story:is(:hover, :focus-visible) {
+    .story::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
         background: #ffed00;
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+    .story:is(:hover, :focus-visible)::before {
+        transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .story::before {
+            transition: transform 400ms var(--arrow-ease);
+        }
     }
 
     time {
@@ -150,10 +172,6 @@ const news = stories.map((story) => ({
         letter-spacing: -0.025em;
     }
 
-    svg {
-        width: clamp(24px, 2.4vw, 48px);
-    }
-
     @media (max-width: 780px) {
         section {
             display: block;
@@ -180,6 +198,7 @@ const news = stories.map((story) => ({
         }
 
         .story {
+            --arrow-size: 21px;
             padding: 24px 4px;
             gap: 4vw;
         }
@@ -195,10 +214,6 @@ const news = stories.map((story) => ({
 
         .headline {
             font-size: 18px;
-        }
-
-        svg {
-            width: 21px;
         }
     }
 </style>
