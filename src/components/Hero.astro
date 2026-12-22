@@ -3,20 +3,25 @@ import { messages } from '../i18n';
 import huddle from '../assets/images/hero-huddle.webp';
 
 const t = messages(Astro.currentLocale);
-
+const a = 'M0 217 26 57H72L94 217H62L59 186H38L33 217ZM40 157H57L49 95Z';
+const letters = [
+    { d: a, x: 16 },
+    { d: 'M110 57H140V179H171V217H111Z', x: 0 },
+    { d: 'M155 57H232V88H208V217H177V88H155Z', x: 0 },
+    { d: a, x: 218 },
+    { d: 'M311 57H372V89H342V119H371V152H342V217H312Z', x: 0 },
+    { d: 'M376 57H406V170Q406 182 414 182T423 170V57H453V183Q453 221 414 221Q376 221 376 183Z', x: 0 },
+    { d: 'M459 57H489V178H517V217H459Z', x: 0 },
+    { d: 'M521 57H551V178H578L577 217H522Z', x: 0 },
+    { d: a, x: 577 },
+];
 ---
 
 <section class="hero relative grid place-items-center bg-black text-white">
-    <h1 class="w-[95%] max-[850px]:w-full">
+    <h1 class="relative w-[95%] max-[850px]:w-full">
         <span class="sr-only">Club Futsal Altafulla</span>
         <svg aria-hidden="true" viewBox="0 0 684 228" class="w-full">
             <defs>
-                <path
-                    id="hero-a"
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M0 217 26 57H72L94 217H62L59 186H38L33 217ZM40 157H57L49 95Z"
-                />
                 <image
                     id="hero-photo"
                     href={huddle.src}
@@ -24,43 +29,30 @@ const t = messages(Astro.currentLocale);
                     height="342"
                     y="-3"
                 />
-                <clipPath id="letter-0">
-                    <use href="#hero-a" x="16" />
-                </clipPath>
-                <clipPath id="letter-1">
-                    <path d="M110 57H140V179H171V217H111Z" />
-                </clipPath>
-                <clipPath id="letter-2">
-                    <path d="M155 57H232V88H208V217H177V88H155Z" />
-                </clipPath>
-                <clipPath id="letter-3">
-                    <use href="#hero-a" x="218" />
-                </clipPath>
-                <clipPath id="letter-4">
-                    <path d="M311 57H372V89H342V119H371V152H342V217H312Z" />
-                </clipPath>
-                <clipPath id="letter-5">
-                    <path d="M376 57H406V170Q406 182 414 182T423 170V57H453V183Q453 221 414 221Q376 221 376 183Z" />
-                </clipPath>
-                <clipPath id="letter-6">
-                    <path d="M459 57H489V178H517V217H459Z" />
-                </clipPath>
-                <clipPath id="letter-7">
-                    <path d="M521 57H551V178H578L577 217H522Z" />
-                </clipPath>
-                <clipPath id="letter-8">
-                    <use href="#hero-a" x="577" />
+                {letters.map(({ d, x }, index) => (
+                    <clipPath id={`letter-${index}`}>
+                        <path d={d} transform={`translate(${x})`} clip-rule="evenodd" />
+                    </clipPath>
+                ))}
+                <clipPath id="hero-letters" clipPathUnits="objectBoundingBox"
+                    transform={`scale(${1 / 684} ${1 / 228})`}>
+                    {letters.map(({ d, x }) => (
+                        <path d={d} transform={`translate(${x})`} clip-rule="evenodd" />
+                    ))}
                 </clipPath>
             </defs>
             <text x="342" y="25" text-anchor="middle" fill="#ffed00">
                 CLUB FUTSAL
             </text>
-            {Array.from('ALTAFULLA', (_, index) => (
+            {letters.map((_, index) => (
                 <g clip-path={`url(#letter-${index})`}>
                     <use class="hero-slice" href="#hero-photo" />
                 </g>
             ))}
         </svg>
+        <span class="hero-layer absolute inset-0" aria-hidden="true">
+            <img src={huddle.src} alt="" width={huddle.width} height={huddle.height} />
+        </span>
     </h1>
     <a
         href="#calendari"
@@ -76,6 +68,23 @@ const t = messages(Astro.currentLocale);
 </section>
 
 <style>
+    /* Match the SVG photo's -3 offset in the 228-unit viewBox. */
+    .hero-layer {
+        visibility: hidden;
+        clip-path: url(#hero-letters);
+    }
+    .hero-layer img {
+        position: absolute;
+        width: 100%;
+        top: calc(-3 / 228 * 100%);
+    }
+    .parallax-ready .hero-layer {
+        visibility: visible;
+    }
+    .parallax-ready .hero-slice {
+        display: none;
+    }
+
     @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
         .hero-slice {
             opacity: 0;
