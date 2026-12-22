@@ -2,17 +2,33 @@
     {
         "id": "primer-equip",
         "players": [
-            { "number": 1, "name": "Vassine", "position": "goalkeepers" },
-            { "number": 69, "name": "Isma", "position": "goalkeepers" },
+            {
+                "number": 1,
+                "name": "Yassine El Machoudi",
+                "position": "goalkeepers"
+            },
+            {
+                "number": 69,
+                "name": "Ismael Aammouri",
+                "position": "goalkeepers"
+            },
             { "number": 2, "name": "Eric Benito", "position": "defenders" },
-            { "number": 4, "name": "Abel", "position": "defenders" },
-            { "number": 5, "name": "Ernest", "position": "defenders" },
-            { "number": 6, "name": "Iván", "position": "defenders" },
-            { "number": 7, "name": "Kokito", "position": "wingers" },
+            { "number": 4, "name": "Abel Casanovas", "position": "defenders" },
+            {
+                "number": 5,
+                "name": "Ernest Fernandez",
+                "position": "defenders"
+            },
+            { "number": 6, "name": "Iván Pares", "position": "defenders" },
+            { "number": 7, "name": "Arnau Diaz", "position": "wingers" },
             { "number": 10, "name": "Hugo Ferrandiz", "position": "wingers" },
-            { "number": 11, "name": "Hakim", "position": "wingers" },
+            {
+                "number": 11,
+                "name": "Hakim El Bouziani",
+                "position": "wingers"
+            },
             { "number": 15, "name": "Julian", "position": "wingers" },
-            { "number": 21, "name": "Álvaro", "position": "pivots" },
+            { "number": 21, "name": "Álvaro Allende", "position": "pivots" },
             { "number": 66, "name": "Joel Mera", "position": "pivots" },
             { "number": 80, "name": "Jorge Carmona", "position": "pivots" }
         ]
@@ -21,38 +37,41 @@
         "id": "senior-b",
         "players": [
             { "number": 1, "name": "Joan", "position": "goalkeepers" },
-            { "number": 13, "name": "Serom", "position": "goalkeepers" },
+            { "number": 13, "name": "Sergi Roman", "position": "goalkeepers" },
             { "number": 33, "name": "David Largo", "position": "goalkeepers" },
-            { "number": 2, "name": "Fran", "position": "defenders" },
-            { "number": 6, "name": "Carles", "position": "defenders" },
-            { "number": 7, "name": "Kevin", "position": "defenders" },
+            { "number": 2, "name": "Fran Sardans", "position": "defenders" },
+            { "number": 6, "name": "Carles Centeno", "position": "defenders" },
+            { "number": 7, "name": "Kevin Asenjo", "position": "defenders" },
             { "number": 8, "name": "Marc Bigorra", "position": "defenders" },
-            { "number": 9, "name": "Enric", "position": "wingers" },
+            { "number": 9, "name": "Enric Cid", "position": "wingers" },
             { "number": 10, "name": "Aleix Roberto", "position": "wingers" },
             { "number": 11, "name": "Alex Blanco", "position": "wingers" },
-            { "number": 14, "name": "Dilan", "position": "pivots" },
-            { "number": 16, "name": "Sergi Barcceló", "position": "pivots" },
-            { "number": 22, "name": "Brian", "position": "pivots" },
-            { "number": 30, "name": "Miquel", "position": "pivots" },
-            { "number": 80, "name": "Nico", "position": "pivots" }
+            { "number": 14, "name": "Dilan Nicolas", "position": "pivots" },
+            { "number": 16, "name": "Sergi Barceló", "position": "pivots" },
+            { "number": 22, "name": "Brian Rodriguez", "position": "pivots" },
+            { "number": 30, "name": "Miquel Perez", "position": "pivots" }
         ]
     },
     {
         "id": "juvenil",
         "players": [
             { "number": 69, "name": "Pol Roca", "position": "goalkeepers" },
-            { "number": 80, "name": "Thiago", "position": "goalkeepers" },
-            { "number": 2, "name": "Enzo", "position": "defenders" },
-            { "number": 5, "name": "Biel", "position": "defenders" },
+            {
+                "number": 80,
+                "name": "Thiago Esquivel",
+                "position": "goalkeepers"
+            },
+            { "number": 2, "name": "Enzo Palombino", "position": "defenders" },
+            { "number": 5, "name": "Biel Villén", "position": "defenders" },
             { "number": 6, "name": "Oscar Bleda", "position": "defenders" },
-            { "number": 7, "name": "Izan Nel-Jo", "position": "wingers" },
-            { "number": 8, "name": "Marwan", "position": "wingers" },
-            { "number": 9, "name": "Moha", "position": "wingers" },
-            { "number": 10, "name": "Cuevas", "position": "wingers" },
-            { "number": 11, "name": "Enric", "position": "pivots" },
-            { "number": 77, "name": "Wael", "position": "pivots" },
+            { "number": 7, "name": "Izan Nello", "position": "wingers" },
+            { "number": 8, "name": "Marouan El Hilali", "position": "wingers" },
+            { "number": 9, "name": "Moha Lamkadmi", "position": "wingers" },
+            { "number": 10, "name": "Marc Cuevas", "position": "wingers" },
+            { "number": 11, "name": "Enric Crespo", "position": "pivots" },
+            { "number": 77, "name": "Wael El Mansouri", "position": "pivots" },
             { "number": 88, "name": "Borja", "position": "pivots" },
-            { "number": 99, "name": "Iván", "position": "pivots" }
+            { "number": 99, "name": "Ivan Duarte", "position": "pivots" }
         ]
     }
 ]
