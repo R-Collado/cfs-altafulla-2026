@@ -4,8 +4,10 @@ import { localeCode, messages } from '../i18n';
 import { squads } from '../i18n/squads';
 import { calendar } from '../i18n/calendar';
 
+type TeamMatch = Match & { side: 'home' | 'away' };
+
 export function teamMatches(
-    games: Match[],
+    games: TeamMatch[],
     locale: ReturnType<typeof localeCode>,
     today = matchDate()
 ) {
@@ -27,7 +29,7 @@ export function teamMatches(
             (game.status === 'scheduled' && game.date < today)
     );
 
-    function row(game: Match, label: string, upcoming: boolean) {
+    function row(game: TeamMatch, label: string, upcoming: boolean) {
         const pending = !upcoming && !hasScore(game);
         return {
             ...game,

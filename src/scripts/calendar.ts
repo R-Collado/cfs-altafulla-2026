@@ -149,8 +149,36 @@ days.onclick = ({ target }) => {
     selected = selected === target.value ? '' : target.value;
     showGames();
 };
-calendar.querySelector<HTMLButtonElement>('#reset')!.onclick = () => {
-    selected = '';
-    showGames();
-};
 refresh();
+
+// Start a fresh animation before paint, including rapid close/reopen cycles.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const detailsObserver = new MutationObserver((changes) => {
+    for (const { target } of changes) {
+        if (!(target instanceof HTMLDetailsElement)) continue;
+        const panel = target.querySelector<HTMLElement>('.panel')!;
+        panel.getAnimations().forEach((animation) => animation.cancel());
+        if (!target.open || reducedMotion.matches) continue;
+
+        panel.animate(
+            [
+                {
+                    gridTemplateRows: '0fr',
+                    opacity: 0,
+                    transform: 'translateY(-6px)',
+                },
+                {
+                    gridTemplateRows: '1fr',
+                    opacity: 1,
+                    transform: 'translateY(0)',
+                },
+            ],
+            { duration: 240, easing: 'cubic-bezier(0.22, 0.74, 0.18, 1)' }
+        );
+    }
+});
+detailsObserver.observe(calendar, { subtree: true, attributeFilter: ['open'] });
+
+if (import.meta.hot) {
+    import.meta.hot.dispose(() => detailsObserver.disconnect());
+}

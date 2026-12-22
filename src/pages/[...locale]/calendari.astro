@@ -65,10 +65,7 @@ const season = games[0]?.date.slice(2, 4);
                     </div>
                 </div>
                 <div id="days"></div>
-                <div class="row">
-                    <span class="legend">{labels.matchDay}</span>
-                    <button id="reset">{labels.reset}</button>
-                </div>
+                <span class="legend">{labels.matchDay}</span>
             </aside>
             <section aria-label={t.matches}>
                 <div class="row">
@@ -101,8 +98,7 @@ const season = games[0]?.date.slice(2, 4);
                                     <div>
                                         {game.team.name[locale]}
                                         <div class="meta">
-                                            {labels.round}
-                                            {game.matchday} ·{' '}
+                                            {game.matchday != null && `${labels.round}${game.matchday} · `}
                                             {labels[game.side]}
                                         </div>
                                     </div>
@@ -121,15 +117,22 @@ const season = games[0]?.date.slice(2, 4);
                                     </div>
                                     <i aria-hidden="true"></i>
                                 </summary>
-                                <div class="info">
-                                    {game.competition && <div>{game.competition}</div>}
-                                    {!hasScore(game) && <div data-pending hidden>{labels.pending}</div>}
-                                    {[
-                                        game.time,
-                                        game.venue?.replaceAll('´', '’'),
-                                    ]
-                                        .filter(Boolean)
-                                        .join(' · ')}
+                                <div class="panel">
+                                    <div class="info">
+                                        {game.competition && <div>{game.competition}</div>}
+                                        {!hasScore(game) && <div data-pending hidden>{labels.pending}</div>}
+                                        {[
+                                            game.time,
+                                            game.venue?.replaceAll('´', '’'),
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' · ')}
+                                        {game.url && (
+                                            <a class="block underline underline-offset-4" href={game.url}>
+                                                {labels.matchLink} ↗
+                                            </a>
+                                        )}
+                                    </div>
                                 </div>
                             </details>
                         ))}
@@ -305,13 +308,6 @@ const season = games[0]?.date.slice(2, 4);
         height: 12px;
         background: var(--yellow);
     }
-    #reset {
-        font:
-            13px 'Manrope Variable',
-            sans-serif;
-        width: auto;
-        text-decoration: underline;
-    }
     section > .row {
         min-height: 42px;
     }
@@ -384,10 +380,19 @@ const season = games[0]?.date.slice(2, 4);
     summary:hover i {
         background: var(--yellow);
     }
+    .panel {
+        display: grid;
+    }
     .info {
+        min-height: 0;
+        overflow: hidden;
         font-size: 14px;
         line-height: 1.8;
-        padding: 0 0 24px;
+    }
+    .info::after {
+        content: '';
+        display: block;
+        height: 24px;
     }
     @media (max-width: 850px) {
         header {

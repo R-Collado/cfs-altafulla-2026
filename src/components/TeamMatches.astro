@@ -11,9 +11,12 @@ interface Props {
 }
 const { teamId } = Astro.props;
 const locale = localeCode(Astro.currentLocale);
-const games = calendarGames.filter((game) => game.team.id === teamId);
+// The team summary covers the league. Other fixtures remain in the full calendar.
+const games = calendarGames.filter(
+    (game) => game.team.id === teamId && game.matchday != null
+);
 const today = matchDate();
-const schedule = games.map(({ team, competition, ...game }) => game);
+const schedule = games.map(({ team, competition, url, id, ...game }) => game);
 const rows = teamMatches(games, locale, today);
 ---
 
@@ -40,11 +43,11 @@ const rows = teamMatches(games, locale, today);
                         <span>{game.away}</span>
                     </div>
                     <div>
-                        <small>
+                        <small hidden={game.matchday == null}>
                             {squads[locale].round}{' '}
                             <span data-round>{game.matchday}</span>
                         </small>
-                        <p>{game.venue}</p>
+                        <p>{game.venue || calendar[locale][game.side]}</p>
                     </div>
                 </div>
             ))}

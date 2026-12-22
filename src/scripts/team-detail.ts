@@ -1,3 +1,4 @@
+import { calendar } from '../i18n/calendar';
 import { localeCode } from '../i18n';
 import { matchDate } from '../lib/matches.mjs';
 import { teamMatches } from '../lib/team-matches';
@@ -9,9 +10,10 @@ function updateMatches() {
     const today = matchDate();
     if (!list || list.dataset.today === today || document.hidden) return;
     const template = list.querySelector<HTMLElement>('.game')!;
+    const locale = localeCode(document.documentElement.lang);
     const games = teamMatches(
         JSON.parse(list.dataset.games!),
-        localeCode(document.documentElement.lang),
+        locale,
         today
     );
     list.replaceChildren(
@@ -26,10 +28,10 @@ function updateMatches() {
             home.textContent = game.home;
             score.textContent = game.value;
             away.textContent = game.away;
-            row.querySelector('[data-round]')!.textContent = String(
-                game.matchday
-            );
-            row.querySelector('p')!.textContent = game.venue ?? '';
+            const round = row.querySelector('[data-round]')!;
+            round.parentElement!.hidden = game.matchday == null;
+            round.textContent = String(game.matchday ?? '');
+            row.querySelector('p')!.textContent = game.venue || calendar[locale][game.side];
             return row;
         })
     );

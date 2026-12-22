@@ -21,7 +21,9 @@ export function hasScore(game) {
 export function mergeMatches(fixtures, results) {
     const rounds = new Map();
     for (const match of [...fixtures, ...results]) {
-        rounds.set(match.matchday, match);
+        // FCF calendar exports omit official round numbers.
+        const key = match.matchday ?? JSON.stringify([match.date, match.home, match.away]);
+        rounds.set(key, match);
     }
     return [...rounds.values()].sort((a, b) =>
         kickoff(a).localeCompare(kickoff(b))

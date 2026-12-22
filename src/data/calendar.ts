@@ -1,10 +1,10 @@
 import { kickoff, mergeMatches } from '../lib/matches.mjs';
-import { matches, type Match } from './matches';
+import type { Match } from './matches';
 import { teams } from './teams';
 
-// Keep the homepage feed first-team only. Merge each additional squad separately
-// because different teams can share a matchday number.
-const files = import.meta.glob<Match[]>(
+// Merge by squad because different teams share matchday numbers.
+type CalendarMatch = Match & { url?: string; id?: string };
+const files = import.meta.glob<CalendarMatch[]>(
     './competition/*/{fixtures,results}.json',
     {
         eager: true,
@@ -12,8 +12,7 @@ const files = import.meta.glob<Match[]>(
     }
 );
 
-function schedule(id: string): Match[] {
-    if (id === 'primer-equip') return matches;
+function schedule(id: string): CalendarMatch[] {
     const directory = './competition/' + id;
     return mergeMatches(
         files[directory + '/fixtures.json'] ?? [],
@@ -31,10 +30,7 @@ export const calendarGames = teams
                 side: /\bALTAFULLA\b/i.test(game.home)
                     ? ('home' as const)
                     : ('away' as const),
-                competition:
-                    team.id === 'primer-equip'
-                        ? 'Primera Divisió Catalana · Grup 9'
-                        : '',
+                competition: game.matchday == null ? '' : team.competition,
             }))
     )
     .sort((a, b) => kickoff(a).localeCompare(kickoff(b)));

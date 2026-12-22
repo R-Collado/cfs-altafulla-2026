@@ -1,0 +1,67 @@
+[
+  {
+    "matchday": 1,
+    "date": "2026-10-18",
+    "time": "17:30",
+    "home": "PRIORAT NORD A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 4,
+    "awayScore": 4,
+    "venue": "PAVELLÓ MPAL. DE CORNUDELLA DE MONTSANT",
+    "status": "finished",
+    "id": "4242932",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-juvenil-futbol-sala/tgn-gr-11/jornada-1/priorat-nord-a-2js-vs-futsal-altafulla-a-2js"
+  },
+  {
+    "matchday": 2,
+    "date": "2026-10-24",
+    "time": "17:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "GIMNASTIC TARRAGONA A",
+    "homeScore": 0,
+    "awayScore": 4,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "id": "4242938",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-juvenil-futbol-sala/tgn-gr-11/jornada-2/futsal-altafulla-a-2js-vs-gimnastic-tarragona-a-2js"
+  },
+  {
+    "matchday": 4,
+    "date": "2026-11-14",
+    "time": "17:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "CFS VENDRELL BLAU B",
+    "homeScore": 14,
+    "awayScore": 0,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "id": "4242949",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-juvenil-futbol-sala/tgn-gr-11/jornada-4/futsal-altafulla-a-2js-vs-cfs-vendrell-blau-b-2js"
+  },
+  {
+    "matchday": 5,
+    "date": "2026-11-21",
+    "time": "17:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "MONTBLANC CFS B",
+    "homeScore": 2,
+    "awayScore": 8,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "id": "4242955",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-juvenil-futbol-sala/tgn-gr-11/jornada-5/futsal-altafulla-a-2js-vs-montblanc-cfs-b-2js"
+  },
+  {
+    "matchday": 6,
+    "date": "2026-12-13",
+    "time": "16:30",
+    "home": "ESPORT CLUB SARRALENC A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 11,
+    "awayScore": 0,
+    "venue": "PAVELLÓ MPAL. DE SARRAL",
+    "status": "finished",
+    "id": "4242962",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-juvenil-futbol-sala/tgn-gr-11/jornada-6/esport-club-sarralenc-a-2js-vs-futsal-altafulla-a-2js"
+  }
+]

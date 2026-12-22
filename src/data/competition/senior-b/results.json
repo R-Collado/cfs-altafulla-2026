@@ -1,0 +1,93 @@
+[
+  {
+    "matchday": 2,
+    "date": "2026-10-04",
+    "time": "17:10",
+    "home": "TORREDEMBARRA FUTSAL CE A",
+    "away": "FUTSAL ALTAFULLA B",
+    "homeScore": 3,
+    "awayScore": 4,
+    "venue": "PAVELLÓ ZEM SANT JORDI",
+    "status": "finished",
+    "id": "4292780",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-2/torredembarra-futsal-ce-a-as2-vs-futsal-altafulla-b-as2"
+  },
+  {
+    "matchday": 3,
+    "date": "2026-10-18",
+    "time": "19:00",
+    "home": "FUTSAL ALTAFULLA B",
+    "away": "ESPORT CLUB SARRALENC A",
+    "homeScore": 3,
+    "awayScore": 6,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "id": "4292791",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-3/futsal-altafulla-b-as2-vs-esport-club-sarralenc-a-as2"
+  },
+  {
+    "matchday": 4,
+    "date": "2026-10-24",
+    "time": "20:20",
+    "home": "EL MORELL CFS A",
+    "away": "FUTSAL ALTAFULLA B",
+    "homeScore": 5,
+    "awayScore": 1,
+    "venue": "PAVELLÓ MPAL. DEL MORELL",
+    "status": "finished",
+    "id": "4292792",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-4/el-morell-cfs-a-as2-vs-futsal-altafulla-b-as2"
+  },
+  {
+    "matchday": 5,
+    "date": "2026-11-08",
+    "time": "18:45",
+    "home": "CFS LA POBLA DE MONTORNES - RECASENS A",
+    "away": "FUTSAL ALTAFULLA B",
+    "homeScore": 1,
+    "awayScore": 1,
+    "venue": "PAVELLÓ MPAL. DE LA POBLA DE MONTORNÈS",
+    "status": "finished",
+    "id": "4292869",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-5/cfs-la-pobla-de-montornes-recasens-a-as2-vs-futsal-altafulla-b-as2"
+  },
+  {
+    "matchday": 7,
+    "date": "2026-11-22",
+    "time": "19:00",
+    "home": "FUTSAL ALTAFULLA B",
+    "away": "PLATENSE CALAFELL A",
+    "homeScore": 0,
+    "awayScore": 2,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "id": "4292815",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-7/futsal-altafulla-b-as2-vs-platense-calafell-a-as2"
+  },
+  {
+    "matchday": 6,
+    "date": "2026-11-29",
+    "time": "19:00",
+    "home": "CFS EL CATLLAR AT B",
+    "away": "FUTSAL ALTAFULLA B",
+    "homeScore": 1,
+    "awayScore": 9,
+    "venue": "PISTA IES L´AGULLA-ESCOLES VELLES",
+    "status": "finished",
+    "id": "4385171",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-6/cfs-el-catllar-at-b-as2-vs-futsal-altafulla-b-as2"
+  },
+  {
+    "matchday": 8,
+    "date": "2026-12-13",
+    "time": "18:00",
+    "home": "VILA-RODONA CFS B",
+    "away": "FUTSAL ALTAFULLA B",
+    "homeScore": 6,
+    "awayScore": 6,
+    "venue": "PAVELLÓ MPAL. DE VILA-RODONA",
+    "status": "finished",
+    "id": "4292816",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-segona-divisio-catalana-futbol-sala/tgn-gr-11/jornada-8/vila-rodona-cfs-b-as2-vs-futsal-altafulla-b-as2"
+  }
+]

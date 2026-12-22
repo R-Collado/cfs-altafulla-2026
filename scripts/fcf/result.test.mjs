@@ -38,3 +38,10 @@ test('a late result cannot replace a more recent match; no fixture after the sea
   const old = {...fixture, matchday: 12, status: 'finished', homeScore: 1, awayScore: 3}
   assert.deepEqual(selectMatches(new Date('2027-01-17T12:00Z'), [old, following]), {last: following, next: null})
 })
+
+test('fixtures without a round stay distinct and accept a published result', () => {
+  const home = {...fixture, matchday: null, home: 'Altafulla B', away: 'Valls'}
+  const away = {...home, date: '2027-03-01', home: 'Valls', away: 'Altafulla B'}
+  const final = {...home, status: 'finished', homeScore: 0, awayScore: 0}
+  assert.deepEqual(mergeMatches([home, away], [final]), [final, away])
+})

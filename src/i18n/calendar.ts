@@ -1,10 +1,10 @@
 export const calendar = {
     ca: {
+        matchLink: 'Partit a la FCF',
         all: 'Tots',
         previous: 'Mes anterior',
         next: 'Mes següent',
         matchDay: 'Dia de partit',
-        reset: 'Tot el mes',
         venue: 'Local o visitant',
         games: 'Tots els partits',
         home: 'A casa',
@@ -17,11 +17,11 @@ export const calendar = {
         pending: 'Resultat pendent',
     },
     es: {
+        matchLink: 'Partido en la FCF',
         all: 'Todos',
         previous: 'Mes anterior',
         next: 'Mes siguiente',
         matchDay: 'Día de partido',
-        reset: 'Todo el mes',
         venue: 'Local o visitante',
         games: 'Todos los partidos',
         home: 'En casa',
@@ -34,11 +34,11 @@ export const calendar = {
         pending: 'Resultado pendiente',
     },
     en: {
+        matchLink: 'Match on FCF',
         all: 'All',
         previous: 'Previous month',
         next: 'Next month',
         matchDay: 'Match day',
-        reset: 'Full month',
         venue: 'Home or away',
         games: 'All matches',
         home: 'Home',

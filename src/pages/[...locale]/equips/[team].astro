@@ -7,7 +7,6 @@ import { linksFor, localeParams } from '../../../i18n/paths';
 import { squads } from '../../../i18n/squads';
 import Layout from '../../../layouts/Layout.astro';
 import TeamMatches from '../../../components/TeamMatches.astro';
-import { calendarGames } from '../../../data/calendar';
 
 export function getStaticPaths() {
     return localeParams.flatMap((params) =>
@@ -28,9 +27,6 @@ const links = linksFor(locale, Astro.url.pathname);
 const roster = await getEntry('rosters', team.id);
 if (!roster) throw new Error(`Missing roster for ${team.id}`);
 const players = roster.data.players.toSorted((a, b) => a.number - b.number);
-const competition = calendarGames.find(
-    (game) => game.team.id === team.id
-)?.competition;
 const labels = messages(locale);
 ---
 
@@ -61,7 +57,7 @@ const labels = messages(locale);
                 alt=""
                 loading="eager"
             />
-            <small class="tag">{competition || t.season} · 26 / 27</small>
+            <small class="tag">{team.competition} · 26 / 27</small>
             <h1>{team.name[locale]}</h1>
         </div>
         <nav class="sections" aria-label={team.name[locale]}>
