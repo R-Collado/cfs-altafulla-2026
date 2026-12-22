@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { teams } from '../../../data/teams';
+import { localeCode, messages } from '../../../i18n';
+import { linksFor, localeParams } from '../../../i18n/paths';
+import { squads } from '../../../i18n/squads';
+import SquadLayout from '../../../layouts/SquadLayout.astro';
+
+export function getStaticPaths() {
+    return localeParams.flatMap((params) =>
+        teams.map((team) => ({
+            params: { ...params, team: team.id },
+            props: { team },
+        }))
+    );
+}
+
+interface Props {
+    team: (typeof teams)[number];
+}
+const { team } = Astro.props;
+const locale = localeCode(Astro.currentLocale);
+const t = squads[locale];
+const links = linksFor(locale, Astro.url.pathname);
+const roster = await getEntry('rosters', team.id);
+if (!roster) throw new Error(`Missing roster for ${team.id}`);
+const positions = ['goalkeepers', 'defenders', 'wingers', 'pivots'] as const;
+---
+
+<SquadLayout title={team.name[locale]} teamId={team.id}>
+    <nav
+        slot="navigation"
+        aria-label={messages(locale).teams}
+        class="flex w-full flex-wrap items-center justify-between gap-3"
+    >
+        <a href={links.team()} class="back">
+            ‹ {messages(locale).teams}
+        </a>
+        <div class="tabs flex">
+            {teams.map(({ id, name }) => (
+                <a
+                    href={links.team(id)}
+                    aria-current={team.id === id ? 'page' : undefined}
+                >
+                    {name[locale]}
+                </a>
+            ))}
+        </div>
+    </nav>
+    <Image
+        class="banner w-full object-cover"
+        src={team.photo}
+        style={{ objectPosition: `center ${team.focusY}%` }}
+        alt=""
+        loading="eager"
+    />
+    <div slot="roster" class="roster grid">
+        {positions.map((position) => (
+            <section>
+                <h2>{t[position]}</h2>
+                <ul>
+                    {roster.data.players
+                        .filter((player) => player.position === position)
+                        .map((player) => (
+                            <li class="flex items-center">
+                                <span class="number">{player.number}</span>
+                                {player.name}
+                                {player.captain && (
+                                    <span class="captain ml-auto">
+                                        <span aria-hidden="true">C</span>
+                                        <span class="sr-only">{t.captain}</span>
+                                    </span>
+                                )}
+                            </li>
+                        ))}
+                </ul>
+            </section>
+        ))}
+    </div>
+</SquadLayout>
+
+<style>
+    nav {
+        font:
+            600 16px 'Manrope Variable',
+            sans-serif;
+        text-transform: none;
+    }
+    .tabs {
+        gap: 22px;
+    }
+    .tabs a {
+        padding-block: 8px;
+    }
+    [aria-current] {
+        box-shadow: 0 4px #ffed00;
+    }
+    a:is(:hover, :focus-visible) {
+        background: #ffed00;
+    }
+    .banner {
+        height: 16vw;
+    }
+    .roster {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 42px 5vw;
+        margin-block: 42px;
+    }
+    h2 {
+        font:
+            700 36px 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+        border-bottom: 2px solid;
+        padding-bottom: 12px;
+    }
+    li {
+        border-bottom: 1px solid #ccc;
+        padding-block: 13px;
+        gap: 22px;
+        font-size: clamp(19px, 1.8vw, 36px);
+        letter-spacing: -0.035em;
+    }
+    .number {
+        position: relative;
+        isolation: isolate;
+        width: 66px;
+        text-align: center;
+        font:
+            italic 700 42px/1 'Barlow Condensed',
+            sans-serif;
+    }
+    .number::before {
+        content: '';
+        position: absolute;
+        inset: 20% -4% -4%;
+        z-index: -1;
+        background: #ffed00;
+        clip-path: polygon(0 76%, 61% 8%, 54% 40%, 100% 20%, 36% 100%, 45% 60%);
+    }
+    .captain {
+        background: #111;
+        color: white;
+        font:
+            14px ui-monospace,
+            monospace;
+        padding: 3px 7px;
+    }
+    @media (max-width: 760px) {
+        .tabs {
+            gap: 12px;
+            font-size: 13px;
+        }
+        .back {
+            font-size: 11px;
+        }
+        .banner {
+            height: 38vw;
+        }
+        .roster {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 28px;
+        }
+        h2 {
+            font-size: 29px;
+        }
+        li {
+            padding-block: 10px;
+        }
+        .number {
+            width: 50px;
+            font-size: 34px;
+        }
+    }
+</style>

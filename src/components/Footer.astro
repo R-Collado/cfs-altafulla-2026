@@ -1,6 +1,8 @@
 ---
+import { linksFor } from '../i18n/paths';
 import { messages, localeCode } from '../i18n';
 import RollingButton from './RollingButton.astro';
+import celebration from '../assets/images/celebration.webp';
 import crest from '../assets/crest.svg?url';
 import { notices } from '../data/notices';
 import { teams } from '../data/teams';
@@ -8,7 +10,7 @@ import PreviewDialog from './PreviewDialog.astro';
 
 const t = messages(Astro.currentLocale);
 const locale = localeCode(Astro.currentLocale);
-
+const urls = linksFor(locale, Astro.url.pathname);
 
 const instagram = 'https://www.instagram.com/cfsaltafulla/';
 ---
@@ -26,15 +28,13 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
         <nav aria-label={t.teams}>
             <h2>{t.teams}</h2>
             {teams.map(({ id, name }) => (
-                <button aria-haspopup="dialog" aria-controls={id}>
-                    {name[locale]}
-                </button>
+                <a href={urls.team(id)}>{name[locale]}</a>
             ))}
         </nav>
         <nav aria-label={t.competition}>
             <h2>{t.competition}</h2>
-            <a href="#calendari">{t.calendar}</a>
-            <a href="#resultats">{t.results}</a>
+            <a href={urls.homeSection('calendari')}>{t.calendar}</a>
+            <a href={urls.homeSection('resultats')}>{t.results}</a>
             <button aria-haspopup="dialog" aria-controls="classificacio">
                 {t.standings}
             </button>
@@ -44,15 +44,18 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
             <button aria-haspopup="dialog" aria-controls="qui-som">
                 {t.about}
             </button>
-            <a href="#actualitat">{t.news}</a>
+            <a href={urls.homeSection('actualitat')}>{t.news}</a>
             <button aria-haspopup="dialog" aria-controls="installacions">
                 {t.facilities}
             </button>
         </nav>
         <nav aria-label={t.connect}>
             <h2>{t.connect}</h2>
-            <a href="#contacte">{t.contact}</a>
-            <RollingButton label={t.sponsor} href="#patrocini" />
+            <a href={urls.homeSection('contacte')}>{t.contact}</a>
+            <RollingButton
+                label={t.sponsor}
+                href={urls.homeSection('patrocini')}
+            />
             <a href={instagram} target="_blank" rel="noopener noreferrer">
                 <svg
                     aria-hidden="true"
@@ -67,11 +70,7 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
                 Instagram
             </a>
         </nav>
-        <a
-            href="#inici"
-            class="up grid place-items-center"
-            aria-label={t.top}
-        >
+        <a href="#inici" class="up grid place-items-center" aria-label={t.top}>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
                 <path d="M12 22V2M3 11L12 2L21 11" />
             </svg>
@@ -88,6 +87,14 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
         </nav>
     </div>
 </footer>
+
+<PreviewDialog
+    id="qui-som"
+    title={`${t.town} ${t.oneClub}`}
+    photo={celebration}
+>
+    <p>{t.intro}</p>
+</PreviewDialog>
 
 <PreviewDialog id="installacions" title={t.facilities}>
     <p>{t.venue}.</p>

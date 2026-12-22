@@ -1,4 +1,5 @@
 ---
+import { linksFor } from '../i18n/paths';
 import DiagonalArrow from './DiagonalArrow.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import { messages, localeCode } from '../i18n';
@@ -8,26 +9,30 @@ import crest from '../assets/crest.svg?url';
 
 const t = messages(Astro.currentLocale);
 const locale = localeCode(Astro.currentLocale);
+const urls = linksFor(locale, Astro.url.pathname);
 
 const groups = [
     {
         title: 'teams',
-        links: teams.map(({ name, id }) => [name[locale], id]),
+        links: [
+            [t.viewTeams, urls.team()],
+            ...teams.map(({ name, id }) => [name[locale], urls.team(id)]),
+        ],
     },
     {
         title: 'competition',
         links: [
-            [t.calendar, 'calendari'],
-            [t.results, 'resultats'],
-            [t.standings, 'classificacio'],
+            [t.calendar, urls.homeSection('calendari')],
+            [t.results, urls.homeSection('resultats')],
+            [t.standings, '#classificacio'],
         ],
     },
     {
         title: 'club',
         links: [
-            [t.about, 'qui-som'],
-            [t.facilities, 'installacions'],
-            [t.values, 'qui-som'],
+            [t.about, '#qui-som'],
+            [t.facilities, '#installacions'],
+            [t.values, '#qui-som'],
         ],
     },
 ] as const;
@@ -49,11 +54,18 @@ const targets: Record<string, string> = {
 <div id="navigation" class="fixed inset-0 z-50 pointer-events-none">
     <div class="shade fixed inset-0 bg-black/60"></div>
     <header class="fixed flex items-center justify-between">
-        <a class="pointer-events-auto" href="#inici" aria-label={t.home}>
+        <a
+            class="pointer-events-auto"
+            href={urls.homeSection('inici')}
+            aria-label={t.home}
+        >
             <img src={crest} alt="" class="aspect-square" />
         </a>
         <div class="controls flex pointer-events-auto">
-            <RollingButton href="#calendari" label={t.calendar} />
+            <RollingButton
+                href={urls.homeSection('calendari')}
+                label={t.calendar}
+            />
             <button aria-expanded="false" aria-controls="drawer">
                 <span class="menu-label">{t.menu}</span>
                 <span class="close-label">{t.close}</span>
@@ -76,7 +88,9 @@ const targets: Record<string, string> = {
                             <DiagonalArrow />
                         </button>
                     ) : (
-                        <a href={`#${targets[title]}`}>{t[title]}</a>
+                        <a href={urls.homeSection(targets[title])}>
+                            {t[title]}
+                        </a>
                     )
                 )}
             </div>
@@ -86,17 +100,17 @@ const targets: Record<string, string> = {
                         <span aria-hidden="true">←</span>
                         {t.menu}
                     </button>
-                    {links.map(([label, id]) => (
-                        <a href={`#${id}`}>{label}</a>
+                    {links.map(([label, href]) => (
+                        <a href={href}>{label}</a>
                     ))}
                 </div>
             ))}
         </nav>
         <LanguageSelector />
         <footer class="flex justify-between">
-            <a href="#resultats">{t.results}</a>
+            <a href={urls.homeSection('resultats')}>{t.results}</a>
             <a href="#classificacio">{t.standings}</a>
-            <a href="#contacte">{t.contact}</a>
+            <a href={urls.homeSection('contacte')}>{t.contact}</a>
         </footer>
     </div>
 </div>

@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import DiagonalArrow from '../../../components/DiagonalArrow.astro';
+import { teams } from '../../../data/teams';
+import { localeCode, messages } from '../../../i18n';
+import { linksFor, localeParams } from '../../../i18n/paths';
+import SquadLayout from '../../../layouts/SquadLayout.astro';
+
+export function getStaticPaths() {
+    return localeParams.map((params) => ({ params }));
+}
+
+const locale = localeCode(Astro.currentLocale);
+const t = messages(locale);
+const links = linksFor(locale, Astro.url.pathname);
+---
+
+<SquadLayout title={t.ourTeams}>
+    <div class="photo relative overflow-hidden bg-[#111] text-white">
+        {teams.map(({ photo, focusY }, index) => (
+            <Image
+                src={photo}
+                style={{ objectPosition: `center ${focusY}%` }}
+                alt=""
+                class="absolute inset-0 size-full object-cover"
+                loading="eager"
+                hidden={index !== 0}
+            />
+        ))}
+        <nav
+            class="absolute inset-x-0 bottom-0 z-10 flex"
+            aria-label={t.teams}
+            data-team-picker
+        >
+            {teams.map(({ id, name }, index) => (
+                <a href={links.team(id)} class:list={{ active: index === 0 }}>
+                    <span class="index">
+                        {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span class="line flex items-center justify-between uppercase">
+                        {name[locale]}
+                        <DiagonalArrow strokeWidth={2} />
+                    </span>
+                </a>
+            ))}
+        </nav>
+    </div>
+</SquadLayout>
+
+<style>
+    .photo {
+        height: clamp(410px, 36vw, 760px);
+    }
+    .photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 35%, #000b 82%, #000e);
+        pointer-events: none;
+    }
+    a {
+        flex: 1;
+        position: relative;
+        padding: 1.6vw 2.3vw 2.4vw;
+        border-top: 1px solid #fff7;
+    }
+    a + a {
+        border-left: 1px solid #fff6;
+    }
+    a:focus-visible {
+        outline: 3px solid #ffed00;
+        outline-offset: -3px;
+    }
+    .active::before {
+        content: '';
+        position: absolute;
+        inset: -3px 0 auto;
+        height: 5px;
+        background: #ffed00;
+    }
+    .index {
+        font:
+            14px ui-monospace,
+            monospace;
+    }
+    .line {
+        --arrow-size: 2.52vw;
+        font:
+            700 4vw/1 'Barlow Condensed',
+            sans-serif;
+        letter-spacing: -0.03em;
+        margin-top: 12px;
+    }
+    .active .index,
+    .active :global(.arrow) {
+        color: #ffed00;
+    }
+    @media (max-width: 760px) {
+        .photo {
+            height: max(450px, 65svh);
+        }
+        .photo::after {
+            background: linear-gradient(transparent 22%, #000b 62%, #000e);
+        }
+        nav {
+            flex-direction: column;
+        }
+        a {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 19px;
+        }
+        a + a {
+            border-left: 0;
+        }
+        .index {
+            font-size: 12px;
+        }
+        .line {
+            --arrow-size: 22px;
+            flex: 1;
+            font-size: 32px;
+            margin: 0;
+        }
+    }
+</style>

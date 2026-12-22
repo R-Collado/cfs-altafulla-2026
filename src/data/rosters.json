@@ -1,0 +1,53 @@
+[
+    {
+        "id": "primer-equip",
+        "players": [
+            {"number": 1, "name": "Arnau Vidal", "position": "goalkeepers"},
+            {"number": 13, "name": "Marc Ferré", "position": "goalkeepers"},
+            {"number": 4, "name": "Pol Serra", "position": "defenders", "captain": true},
+            {"number": 5, "name": "Àlex Costa", "position": "defenders"},
+            {"number": 14, "name": "Nil Solé", "position": "defenders"},
+            {"number": 7, "name": "Joan Martí", "position": "wingers"},
+            {"number": 8, "name": "Adrià Roca", "position": "wingers"},
+            {"number": 10, "name": "Biel Font", "position": "wingers"},
+            {"number": 17, "name": "Eric Grau", "position": "wingers"},
+            {"number": 9, "name": "Pau Puig", "position": "pivots"},
+            {"number": 11, "name": "Jan López", "position": "pivots"},
+            {"number": 19, "name": "Oriol Mas", "position": "pivots"}
+        ]
+    },
+    {
+        "id": "senior-b",
+        "players": [
+            {"number": 1, "name": "Pere Valls", "position": "goalkeepers"},
+            {"number": 13, "name": "Martí Rius", "position": "goalkeepers"},
+            {"number": 4, "name": "Joel Calvet", "position": "defenders", "captain": true},
+            {"number": 5, "name": "Andreu Mora", "position": "defenders"},
+            {"number": 14, "name": "Bruno Serra", "position": "defenders"},
+            {"number": 7, "name": "Max Vidal", "position": "wingers"},
+            {"number": 8, "name": "David Casas", "position": "wingers"},
+            {"number": 10, "name": "Hugo Gil", "position": "wingers"},
+            {"number": 17, "name": "Albert Roig", "position": "wingers"},
+            {"number": 9, "name": "Raül Garcia", "position": "pivots"},
+            {"number": 11, "name": "Ivan Bosch", "position": "pivots"},
+            {"number": 19, "name": "Aleix Prat", "position": "pivots"}
+        ]
+    },
+    {
+        "id": "juvenil",
+        "players": [
+            {"number": 1, "name": "Lucas Sans", "position": "goalkeepers"},
+            {"number": 13, "name": "Ot Vila", "position": "goalkeepers"},
+            {"number": 4, "name": "Nil Pons", "position": "defenders", "captain": true},
+            {"number": 5, "name": "Jan Roca", "position": "defenders"},
+            {"number": 14, "name": "Quim Gil", "position": "defenders"},
+            {"number": 7, "name": "Marc Sala", "position": "wingers"},
+            {"number": 8, "name": "Pau Grau", "position": "wingers"},
+            {"number": 10, "name": "Aran Torres", "position": "wingers"},
+            {"number": 17, "name": "Arnau Oliva", "position": "wingers"},
+            {"number": 9, "name": "Biel Font", "position": "pivots"},
+            {"number": 11, "name": "Pol Blanch", "position": "pivots"},
+            {"number": 19, "name": "Noah Costa", "position": "pivots"}
+        ]
+    }
+]

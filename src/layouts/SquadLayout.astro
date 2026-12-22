@@ -1,0 +1,89 @@
+---
+import Layout from './Layout.astro';
+import { localeCode } from '../i18n';
+import { squads } from '../i18n/squads';
+
+interface Props {
+    title: string;
+    teamId?: string;
+}
+const { title, teamId } = Astro.props;
+const t = squads[localeCode(Astro.currentLocale)];
+const season = `${t.season} 26 / 27`;
+---
+
+<Layout title={title}>
+    <article>
+        <header class="flex flex-wrap items-center justify-between gap-3">
+            <slot name="navigation">
+                <span class="tag">CFS Altafulla</span>
+                <span>{season}</span>
+            </slot>
+        </header>
+        <h1>{title}</h1>
+        <slot />
+        <div class="caption flex items-center justify-between gap-3">
+            {teamId ? (
+                <span class="tag">{t.roster}</span>
+            ) : (
+                <span>{t.select}</span>
+            )}
+            <span>{teamId ? season : t.motto}</span>
+        </div>
+        <slot name="roster" />
+    </article>
+</Layout>
+
+<style>
+    article {
+        background: #fafaf8;
+        color: #101010;
+        padding: clamp(116px, 11vw, 205px) 5vw 4vw;
+        font:
+            600 16px 'Manrope Variable',
+            sans-serif;
+    }
+    header,
+    .caption {
+        font:
+            14px ui-monospace,
+            monospace;
+        text-transform: uppercase;
+    }
+    .tag::before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 38px;
+        height: 5px;
+        background: #ffed00;
+        margin-right: 12px;
+    }
+    h1 {
+        font:
+            700 clamp(64px, 8.6vw, 180px)/1 'Barlow Condensed',
+            sans-serif;
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
+        margin: 1.2vw 0 2.4vw;
+    }
+    .caption {
+        margin-top: 20px;
+        font-size: 12px;
+    }
+    @media (max-width: 760px) {
+        article {
+            padding-block: 102px 32px;
+        }
+        header {
+            font-size: 12px;
+        }
+        h1 {
+            font-size: 13vw;
+            margin: 18px 0 24px;
+        }
+        .caption {
+            font-size: 10px;
+        }
+    }
+</style>

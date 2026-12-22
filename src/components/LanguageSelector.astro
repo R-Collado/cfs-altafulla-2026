@@ -1,8 +1,12 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { teamPage } from '../i18n/paths';
 import { languages, messages } from '../i18n';
 
 const locale = Astro.currentLocale;
+const path = Astro.url.pathname.includes('/equips/')
+    ? teamPage(Astro.params.team)
+    : '';
 const { language } = messages(locale);
 ---
 
@@ -15,7 +19,7 @@ const { language } = messages(locale);
     <div class="flex gap-1">
         {Object.entries(languages).map(([code, name]) => (
             <a
-                href={getRelativeLocaleUrl(code)}
+                href={getRelativeLocaleUrl(code, path)}
                 lang={code}
                 hreflang={code}
                 aria-label={name}

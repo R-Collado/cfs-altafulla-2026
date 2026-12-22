@@ -1,14 +1,14 @@
 ---
+import { linksFor } from '../i18n/paths';
 import DiagonalArrow from './DiagonalArrow.astro';
 import { messages, localeCode } from '../i18n';
 import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
-import PreviewDialog from './PreviewDialog.astro';
 import { teams } from '../data/teams';
 
 const t = messages(Astro.currentLocale);
 const locale = localeCode(Astro.currentLocale);
-
+const urls = linksFor(locale, Astro.url.pathname);
 ---
 
 <section id="equips" aria-labelledby="teams-title">
@@ -19,7 +19,7 @@ const locale = localeCode(Astro.currentLocale);
         <RollingButton
             label={t.viewTeams}
             class="section-action shrink-0"
-            href="#llista-equips"
+            href={urls.team()}
         >
             <span aria-hidden="true">→</span>
         </RollingButton>
@@ -27,10 +27,9 @@ const locale = localeCode(Astro.currentLocale);
     <ul id="llista-equips" class="scroll-mt-32 border-b">
         {teams.map(({ id, name, photo }, index) => (
             <li class="relative border-t">
-                <button
+                <a
                     class="team flex w-full items-center text-left"
-                    aria-haspopup="dialog"
-                    aria-controls={id}
+                    href={urls.team(id)}
                 >
                     <span class="preview">
                         <Image
@@ -47,10 +46,7 @@ const locale = localeCode(Astro.currentLocale);
                     </span>
                     <span class="name uppercase">{name[locale]}</span>
                     <DiagonalArrow strokeWidth={1.6} />
-                </button>
-                <PreviewDialog id={id} title={name[locale]} photo={photo}>
-                    <p>{t.teamVenue}</p>
-                </PreviewDialog>
+                </a>
             </li>
         ))}
     </ul>
@@ -108,7 +104,8 @@ const locale = localeCode(Astro.currentLocale);
     @media (width > 780px) {
         .preview img {
             opacity: 0;
-            transform: translateY(12px) scale(0.94) rotate(calc(var(--tilt, -5deg) * 0.6));
+            transform: translateY(12px) scale(0.94)
+                rotate(calc(var(--tilt, -5deg) * 0.6));
         }
 
         .team:is(:hover, :focus-visible) .preview {
@@ -205,7 +202,5 @@ const locale = localeCode(Astro.currentLocale);
         .name {
             font-size: 7.6vw;
         }
-
-
     }
 </style>

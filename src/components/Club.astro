@@ -3,11 +3,8 @@ import { messages } from '../i18n';
 import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
 import dusk from '../assets/images/altafulla-dusk.webp';
-import celebration from '../assets/images/celebration.webp';
-import PreviewDialog from './PreviewDialog.astro';
 
 const t = messages(Astro.currentLocale);
-
 ---
 
 <section
@@ -38,12 +35,6 @@ const t = messages(Astro.currentLocale);
         <span aria-hidden="true">→</span>
     </RollingButton>
 </section>
-
-<PreviewDialog id="qui-som" title={`${t.town} ${t.oneClub}`} photo={celebration}>
-    <p>
-        {t.intro}
-    </p>
-</PreviewDialog>
 
 <style>
     section {

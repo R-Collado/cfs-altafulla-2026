@@ -7,12 +7,10 @@ import News from '../components/News.astro';
 import Sponsors from '../components/Sponsors.astro';
 import Teams from '../components/Teams.astro';
 import Layout from '../layouts/Layout.astro';
-import { languages } from '../i18n';
+import { localeParams } from '../i18n/paths';
 
 export function getStaticPaths() {
-    return Object.keys(languages).map((code) => ({
-        params: { locale: code === 'ca' ? undefined : code },
-    }));
+    return localeParams.map(params => ({ params }));
 }
 ---
 
