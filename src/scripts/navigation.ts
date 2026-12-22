@@ -59,10 +59,16 @@ nav.querySelectorAll<HTMLElement>('a, button').forEach((item) => {
     });
 });
 
-function showGroup(group?: string) {
+function showGroup(group?: string, delay = 0) {
     moveMarker(null);
     primary.hidden = !!group;
     panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== group));
+    const items = nav.querySelectorAll<HTMLElement>(
+        'div:not([hidden]) > :is(a, button)'
+    );
+    items.forEach((item, index) => {
+        item.style.setProperty('--delay', `${delay + index * 33}ms`);
+    });
     nav.scrollTop = 0;
 }
 
@@ -72,7 +78,8 @@ function setOpen(open: boolean) {
     footer.toggleAttribute('inert', open);
     drawer.inert = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    showGroup();
+    if (open) showGroup(undefined, 230);
+    else moveMarker(null);
     toggle.focus({ preventScroll: true });
 }
 

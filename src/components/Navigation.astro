@@ -181,14 +181,103 @@ const targets: Record<string, string> = {
     .open button[aria-controls]::after {
         transform: rotate(-45deg);
     }
-    .shade,
+    .shade {
+        opacity: 0;
+    }
     #drawer {
-        visibility: hidden;
+        clip-path: inset(0 0 0 100%);
+    }
+    .open .shade {
+        opacity: 1;
+    }
+    .open #drawer {
+        clip-path: inset(0);
     }
     .open .shade,
     .open #drawer {
-        visibility: visible;
         pointer-events: auto;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        #navigation,
+        #navigation ~ :global(:is(main, footer)) {
+            --menu-timing: 380ms cubic-bezier(0.68, 0, 0.32, 1) 60ms;
+        }
+        #navigation.open,
+        #navigation.open ~ :global(:is(main, footer)) {
+            --menu-timing: 540ms cubic-bezier(0.76, 0, 0.15, 1);
+        }
+        #navigation ~ :global(:is(main, footer)) {
+            transition: transform var(--menu-timing);
+        }
+        #navigation.open ~ :global(:is(main, footer)) {
+            transform: translate3d(-17vw, 0, 0);
+        }
+        #drawer {
+            transition: clip-path var(--menu-timing);
+        }
+        .shade {
+            transition: opacity 450ms;
+        }
+        .controls > * {
+            transition:
+                background-color 300ms,
+                color 300ms;
+        }
+        .controls button::before,
+        .controls button::after {
+            transition: transform 350ms;
+        }
+        nav :is(a, button),
+        #drawer > :global(.languages),
+        footer {
+            opacity: 0;
+            transform: translateX(20px);
+            transition:
+                opacity 150ms,
+                transform 230ms;
+        }
+        .open #drawer > :global(.languages),
+        .open footer {
+            opacity: 1;
+            transform: none;
+            transition:
+                opacity 250ms 440ms,
+                transform 420ms cubic-bezier(0.17, 0.8, 0.24, 1) 440ms;
+        }
+        .open nav :is(a, button) {
+            opacity: 1;
+            transform: none;
+            transition: none;
+            animation: enter-link 400ms cubic-bezier(0.2, 0.8, 0.22, 1)
+                var(--delay) backwards;
+        }
+        @keyframes enter-link {
+            from {
+                opacity: 0;
+                transform: translateX(36px);
+                clip-path: inset(0 0 95% 0);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+                clip-path: inset(0);
+            }
+        }
+        @media (max-width: 720px) {
+            #navigation.open ~ :global(:is(main, footer)) {
+                transform: translate3d(-32vw, 0, 0);
+            }
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #navigation ~ :global(:is(main, footer)),
+        #drawer,
+        .shade,
+        #drawer > :global(.languages),
+        nav :is(a, button),
+        footer {
+            transition: none;
+        }
     }
     #drawer {
         width: clamp(490px, 44vw, 1000px);
