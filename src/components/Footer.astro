@@ -51,14 +51,8 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
         </nav>
         <nav aria-label={t.connect}>
             <h2>{t.connect}</h2>
-            <button aria-haspopup="dialog" aria-controls="contacte">
-                {t.contact}
-            </button>
-            <RollingButton
-                label={t.sponsor}
-                aria-haspopup="dialog"
-                aria-controls="patrocini"
-            />
+            <a href="#contacte">{t.contact}</a>
+            <RollingButton label={t.sponsor} href="#patrocini" />
             <a href={instagram} target="_blank" rel="noopener noreferrer">
                 <svg
                     aria-hidden="true"
@@ -95,18 +89,6 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
     </div>
 </footer>
 
-<PreviewDialog id="patrocini" title={t.sponsor}>
-    <p>
-        {t.support}{' '}
-        <a href={instagram}>@cfsaltafulla</a> {t.supportDetails}
-    </p>
-</PreviewDialog>
-<PreviewDialog id="contacte" title={t.contact}>
-    <p>
-        {t.contactInfo}{' '}
-        <a href={instagram}>@cfsaltafulla</a>.
-    </p>
-</PreviewDialog>
 <PreviewDialog id="installacions" title={t.facilities}>
     <p>{t.venue}.</p>
 </PreviewDialog>

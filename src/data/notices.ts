@@ -16,9 +16,9 @@ export const notices = [
             en: 'Privacy policy',
         },
         text: {
-            ca: 'Aquesta maqueta no incorpora formularis de contacte ni analítica. Si obres Instagram, hi seran aplicables les condicions de privacitat d’aquell servei.',
-            es: 'Esta maqueta no incluye formularios de contacto ni analítica. Si abres Instagram se aplicarán sus condiciones de privacidad.',
-            en: 'This prototype has no contact forms or analytics. Instagram’s privacy terms apply if you visit Instagram.',
+            ca: 'Aquest formulari de demostració no envia ni desa les dades. Si obres Instagram, hi seran aplicables les condicions de privacitat d’aquell servei.',
+            es: 'Este formulario de demostración no envía ni guarda los datos. Si abres Instagram se aplicarán sus condiciones de privacidad.',
+            en: 'This demo form does not send or store your information. Instagram’s privacy terms apply if you visit Instagram.',
         },
     },
     {

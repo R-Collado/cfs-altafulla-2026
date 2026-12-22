@@ -48,10 +48,6 @@ const translations = {
         top: 'Torna a dalt',
         legal: 'Informació legal',
         draft: 'Esborrany pendent de validació',
-        support: 'Vols donar suport al futbol sala d’Altafulla? Escriu-nos a',
-        supportDetails:
-            'amb el nom de la teva empresa i explica’ns com t’agradaria col·laborar.',
-        contactInfo: 'Pots contactar amb el club a Instagram, a',
         pending: 'Tercera Catalana · Dades pendents de confirmar',
     },
     es: {
@@ -93,10 +89,6 @@ const translations = {
         top: 'Volver arriba',
         legal: 'Información legal',
         draft: 'Borrador pendiente de validación',
-        support: '¿Quieres apoyar al fútbol sala de Altafulla? Escríbenos a',
-        supportDetails:
-            'con el nombre de tu empresa y cuéntanos cómo te gustaría colaborar.',
-        contactInfo: 'Puedes contactar con el club en Instagram en',
         pending: 'Tercera Catalana · Datos pendientes de confirmar',
     },
     en: {
@@ -138,10 +130,6 @@ const translations = {
         top: 'Back to top',
         legal: 'Legal information',
         draft: 'Draft pending review',
-        support: 'Want to support futsal in Altafulla? Message us at',
-        supportDetails:
-            'with your company name and tell us how you’d like to help.',
-        contactInfo: 'Contact the club on Instagram at',
         pending: 'Tercera Catalana · Details to be confirmed',
     },
 };
