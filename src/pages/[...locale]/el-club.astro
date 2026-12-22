@@ -1,0 +1,314 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Club from '../../components/Club.astro';
+import ClubGallery from '../../components/ClubGallery.astro';
+import RollingButton from '../../components/RollingButton.astro';
+import DiagonalArrow from '../../components/DiagonalArrow.astro';
+import friends from '../../assets/images/celebration.webp';
+import pavilion from '../../assets/images/pavilion.webp';
+import { localeCode, messages } from '../../i18n';
+import { club } from '../../i18n/club';
+import { localeParams, linksFor } from '../../i18n/paths';
+
+export function getStaticPaths() {
+    return localeParams.map((params) => ({ params }));
+}
+const locale = localeCode(Astro.currentLocale);
+const t = messages(locale);
+const copy = club[locale];
+const urls = linksFor(locale, Astro.url.pathname);
+---
+
+<Layout title={t.club}>
+    <Club hero />
+    <div class="club-page">
+        <section class="history" id="qui-som">
+            <div class="intro">
+                <h2>
+                    {copy.history[0]} <br />
+                    {copy.history[1]}
+                </h2>
+                <Image class="friends" src={friends} alt="" loading="lazy" />
+            </div>
+            <div class="timeline">
+                {copy.milestones.map(([year, text]) => (
+                    <div class="event">
+                        <h3>{year}</h3>
+                        <p>{text}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+        <section id="valors" class="values" aria-label={t.values}>
+            {copy.values.map(([value, text], index) => (
+                <div class="value">
+                    <strong aria-hidden="true">0{index + 1}</strong>
+                    <div>
+                        <h3>{value}</h3>
+                        <p>{text}</p>
+                    </div>
+                </div>
+            ))}
+        </section>
+        <ClubGallery />
+        <section id="installacions">
+            <Image class="court" src={pavilion} alt="" loading="lazy" />
+            <div class="row">
+                <h2>{t.venue}</h2>
+                <RollingButton
+                    class="action"
+                    label={copy.directions}
+                    href="https://www.google.com/maps/search/?api=1&query=Pavell%C3%B3+Municipal+Altafulla"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <DiagonalArrow />
+                </RollingButton>
+            </div>
+            <div class="row">
+                <h2>{copy.collaborate}</h2>
+                <RollingButton
+                    class="action yellow"
+                    label={copy.contact}
+                    href={urls.homeSection('contacte')}
+                >
+                    <DiagonalArrow />
+                </RollingButton>
+            </div>
+        </section>
+    </div>
+</Layout>
+
+<style>
+    .club-page {
+        --yellow: #ffed00;
+        --paper: #f8f6ed;
+        --ink: #101010;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+            400 clamp(16px, 1.42vw, 25px)/1.48 'Manrope Variable',
+            sans-serif;
+    }
+    section {
+        scroll-margin-top: clamp(90px, 10vw, 190px);
+    }
+    h2,
+    h3,
+    strong,
+    .action {
+        font:
+            700 1em/1 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+    }
+    .history,
+    .values {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 6vw 5vw;
+    }
+    h2 {
+        font-size: clamp(62px, 7vw, 150px);
+        letter-spacing: -0.027em;
+        line-height: 0.95;
+    }
+    .intro {
+        padding-right: 5vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 3vw;
+    }
+    img {
+        width: 100%;
+        object-fit: cover;
+    }
+    .friends {
+        aspect-ratio: 1.42;
+        filter: grayscale(1);
+    }
+    .timeline {
+        border-left: 1px solid #777;
+        display: grid;
+        align-content: space-between;
+        gap: 4vw;
+    }
+    .event {
+        padding-left: 6vw;
+        position: relative;
+    }
+    .event + .event::before {
+        content: '';
+        position: absolute;
+        width: 12px;
+        left: -6px;
+        top: 2.8vw;
+        border-top: 1px solid;
+    }
+    .event h3 {
+        display: inline-block;
+        font-size: clamp(52px, 6.6vw, 130px);
+        letter-spacing: -0.025em;
+        position: relative;
+        margin-bottom: 0.46em;
+    }
+    .event h3::after {
+        content: '';
+        position: absolute;
+        background: var(--yellow);
+        width: 84%;
+        height: 0.13em;
+        left: 0;
+        bottom: -0.13em;
+        transform: skew(-20deg) rotate(-4deg);
+        transform-origin: left;
+    }
+    .timeline p {
+        font-size: clamp(19px, 2.1vw, 39px);
+        line-height: 1.28;
+        max-width: 23ch;
+        letter-spacing: -0.03em;
+    }
+    .values {
+        background: var(--ink);
+        color: var(--paper);
+        padding-block: 5vw;
+    }
+    .value {
+        display: flex;
+        gap: 1.6vw;
+        padding: 2.7vw 0;
+    }
+    .value:nth-child(odd) {
+        border-right: 1px solid #666;
+        padding-right: 4vw;
+    }
+    .value:nth-child(even) {
+        padding-left: 5vw;
+    }
+    .value:nth-child(-n + 2) {
+        border-bottom: 1px solid #666;
+        padding-top: 0;
+    }
+    .value:nth-child(n + 3) {
+        padding-bottom: 0;
+    }
+    strong {
+        font-size: clamp(23px, 3vw, 60px);
+        color: var(--yellow);
+    }
+    .value h3 {
+        font-size: clamp(33px, 4vw, 85px);
+        letter-spacing: -0.025em;
+    }
+    .value p {
+        margin-top: 0.65em;
+        max-width: 27ch;
+    }
+    #installacions {
+        border-top: 1px solid #ccc;
+        padding: 4vw 5vw 0;
+    }
+    .court {
+        aspect-ratio: 3.65;
+        object-position: center 65%;
+    }
+    .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 2.5vw 0;
+    }
+    .row h2 {
+        font-size: clamp(32px, 3.8vw, 80px);
+    }
+    .row + .row {
+        border-top: 1px solid #999;
+        padding-block: 4vw;
+    }
+    .action {
+        --arrow-size: 1em;
+        display: inline-flex;
+        align-items: center;
+        gap: 1em;
+        padding: 0 1.5em;
+        height: 3em;
+        font-size: clamp(16px, 1.35vw, 25px);
+        background: var(--ink);
+        color: var(--yellow);
+    }
+    .yellow,
+    .action:hover {
+        background: var(--yellow);
+        color: var(--ink);
+    }
+    .yellow:hover {
+        background: var(--ink);
+        color: var(--yellow);
+    }
+    @media (max-width: 700px) {
+        .history,
+        .values {
+            grid-template-columns: 1fr;
+            padding-block: 42px;
+        }
+        .intro {
+            padding: 0;
+            gap: 26px;
+        }
+        .friends {
+            aspect-ratio: 1.7;
+        }
+        .timeline {
+            margin-top: 32px;
+            gap: 32px;
+        }
+        .event + .event::before {
+            top: 26px;
+        }
+        .history h2 br {
+            display: none;
+        }
+        .history h2 {
+            font-size: 11vw;
+        }
+        .value:nth-child(n) {
+            border: 0;
+            border-bottom: 1px solid #555;
+            padding: 21px 0;
+            gap: 20px;
+        }
+        .value:first-child {
+            padding-top: 0;
+        }
+        .value:last-child {
+            padding-bottom: 0;
+            border: 0;
+        }
+        .value p {
+            margin-top: 7px;
+        }
+        .court {
+            aspect-ratio: 2;
+        }
+        #installacions {
+            padding-top: 26px;
+        }
+        .row,
+        .row + .row {
+            align-items: start;
+            flex-direction: column;
+            padding: 26px 0;
+        }
+        .row h2 {
+            font-size: 9vw;
+        }
+        .action {
+            height: 44px;
+            padding: 0 16px;
+        }
+    }
+</style>

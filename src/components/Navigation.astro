@@ -27,14 +27,6 @@ const groups = [
             [t.standings, urls.standings],
         ],
     },
-    {
-        title: 'club',
-        links: [
-            [t.about, '#qui-som'],
-            [t.facilities, '#installacions'],
-            [t.values, '#qui-som'],
-        ],
-    },
 ] as const;
 const items = [
     'home',
@@ -47,6 +39,7 @@ const items = [
 const targets: Record<string, string> = {
     home: urls.homeSection('inici'),
     news: urls.news(),
+    club: urls.club,
     sponsors: urls.homeSection('patrocinadors'),
 };
 ---

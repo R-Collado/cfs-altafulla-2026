@@ -5,6 +5,7 @@ export const localeParams = Object.keys(languages).map((code) => ({
     locale: code === 'ca' ? undefined : code,
 }));
 
+export const clubPage = 'el-club/';
 export const calendarPage = 'calendari/';
 
 export function newsPage(id?: string) {
@@ -20,6 +21,7 @@ export function linksFor(locale: string | undefined, pathname: string) {
     const home = getRelativeLocaleUrl(code);
     return {
         homeSection: (id: string) => `${pathname === home ? '' : home}#${id}`,
+        club: getRelativeLocaleUrl(code, clubPage),
         calendar: getRelativeLocaleUrl(code, calendarPage),
         results: 'https://www.fcf.cat/ca/clubs/futsal-altafulla/categories/futsal-altafulla-a-as1',
         standings: 'https://www.fcf.cat/ca/competicio/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/classificacio',

@@ -1,14 +1,22 @@
 ---
+import { linksFor } from '../i18n/paths';
 import { messages } from '../i18n';
 import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
 import group from '../assets/images/teams/group.webp';
 
+interface Props {
+    hero?: boolean;
+}
+const { hero = false } = Astro.props;
+const Heading = hero ? 'h1' : 'h2';
+const urls = linksFor(Astro.currentLocale, Astro.url.pathname);
 const t = messages(Astro.currentLocale);
 ---
 
 <section
     id="club"
+    class:list={{ hero }}
     aria-labelledby="club-title"
     class="relative isolate overflow-hidden bg-neutral-900"
 >
@@ -17,23 +25,20 @@ const t = messages(Astro.currentLocale);
         alt=""
         widths={[480, 800, 1200, 1600]}
         sizes="max(100vw, 420px)"
-        loading="lazy"
+        loading={hero ? 'eager' : 'lazy'}
         class="absolute inset-0 -z-10 size-full object-cover object-[center_40%]"
     />
     <p class="label flex items-center font-mono">{t.club.toUpperCase()}</p>
-    <h2 id="club-title" class="uppercase">
+    <Heading id="club-title" class="uppercase">
         {t.town}
         <br />
         <span class="text-[#ffed00]">{t.oneClub}</span>
-    </h2>
-    <RollingButton
-        label={t.meet}
-        class="section-action"
-        aria-haspopup="dialog"
-        aria-controls="qui-som"
-    >
-        <span aria-hidden="true">→</span>
-    </RollingButton>
+    </Heading>
+    {!hero && (
+        <RollingButton label={t.meet} class="section-action" href={urls.club}>
+            <span aria-hidden="true">→</span>
+        </RollingButton>
+    )}
 </section>
 
 <style>
@@ -71,7 +76,7 @@ const t = messages(Astro.currentLocale);
         background: #ffed00;
     }
 
-    h2 {
+    #club-title {
         margin: 2vw 0 2.4vw;
         font:
             700 7vw/0.91 'Barlow Condensed',
@@ -96,7 +101,7 @@ const t = messages(Astro.currentLocale);
             padding-block: 7vw;
         }
 
-        h2 {
+        #club-title {
             margin: 4vw 0 6vw;
             font-size: 12vw;
         }
@@ -104,6 +109,30 @@ const t = messages(Astro.currentLocale);
         .section-action {
             padding: 13px;
             font-size: 12px;
+        }
+    }
+    .hero {
+        padding: max(115px, 13vw) 5vw 6vw;
+    }
+    .hero .label {
+        letter-spacing: 0.25em;
+    }
+    .hero #club-title {
+        margin: 1.6vw 0 0;
+        font-size: 9.6vw;
+    }
+    @media (max-width: 700px) {
+        .hero {
+            padding-block: 42vw 12vw;
+        }
+        .hero #club-title {
+            font-size: 15vw;
+            margin-top: 3vw;
+        }
+        .hero .label::before {
+            width: 26px;
+            height: 4px;
+            margin-right: 6px;
         }
     }
 </style>

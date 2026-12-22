@@ -2,7 +2,6 @@
 import { linksFor } from '../i18n/paths';
 import { messages, localeCode } from '../i18n';
 import RollingButton from './RollingButton.astro';
-import celebration from '../assets/images/celebration.webp';
 import crest from '../assets/crest.svg?url';
 import { notices } from '../data/notices';
 import { teams } from '../data/teams';
@@ -39,13 +38,9 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
         </nav>
         <nav aria-label={t.club}>
             <h2>{t.club}</h2>
-            <button aria-haspopup="dialog" aria-controls="qui-som">
-                {t.about}
-            </button>
+            <a href={urls.club}>{t.about}</a>
             <a href={urls.news()}>{t.news}</a>
-            <button aria-haspopup="dialog" aria-controls="installacions">
-                {t.facilities}
-            </button>
+            <a href={urls.club + '#installacions'}>{t.facilities}</a>
         </nav>
         <nav aria-label={t.connect}>
             <h2>{t.connect}</h2>
@@ -86,17 +81,6 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
     </div>
 </footer>
 
-<PreviewDialog
-    id="qui-som"
-    title={`${t.town} ${t.oneClub}`}
-    photo={celebration}
->
-    <p>{t.intro}</p>
-</PreviewDialog>
-
-<PreviewDialog id="installacions" title={t.facilities}>
-    <p>{t.venue}.</p>
-</PreviewDialog>
 {notices.map(({ id, title, text }) => (
     <PreviewDialog id={id} title={title[locale]}>
         <strong>{t.draft}</strong>

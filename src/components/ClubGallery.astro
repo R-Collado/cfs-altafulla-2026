@@ -1,0 +1,263 @@
+---
+import { Image } from 'astro:assets';
+import { localeCode, messages } from '../i18n';
+import { club } from '../i18n/club';
+import huddle from '../assets/images/hero-huddle.webp';
+import friends from '../assets/images/celebration.webp';
+import kit from '../assets/images/kit.webp';
+import training from '../assets/images/training.webp';
+import youth from '../assets/images/teams/juvenil.webp';
+
+const locale = localeCode(Astro.currentLocale);
+const copy = club[locale];
+const photos = [huddle, friends, kit, training, youth];
+---
+
+<section id="galeria" aria-labelledby="gallery-title">
+    <div class="row">
+        <h2 id="gallery-title">{copy.gallery}</h2>
+        <div class="controls">
+            <span data-counter aria-live="polite">
+                01 / {String(photos.length).padStart(2, '0')}
+            </span>
+            <button aria-label={copy.previous} data-step="-1">
+                ←
+            </button>
+            <button aria-label={copy.next} data-step="1">
+                →
+            </button>
+        </div>
+    </div>
+    <div class="shots">
+        {photos.map((photo, i) => (
+            <button
+                class="frame"
+                data-slot={i}
+                hidden={i >= 3}
+                aria-haspopup="dialog"
+                aria-label={copy.enlarge + ' · ' + copy.captions[i]}
+            >
+                <Image
+                    src={photo}
+                    alt={copy.captions[i]}
+                    loading="lazy"
+                    widths={[360, 640, 960, 1280, 1600]}
+                    sizes="(max-width:700px) 81vw, 57vw"
+                    class:list={{ monochrome: photo === friends }}
+                />
+            </button>
+        ))}
+    </div>
+    <p data-caption>{copy.captions[0]}</p>
+    <dialog aria-labelledby="photo-title" data-lenis-prevent>
+        <form method="dialog">
+            <button class="close">{messages(locale).close} ×</button>
+        </form>
+        <div class="preview"></div>
+        <div class="controls">
+            <button aria-label={copy.previous} data-step="-1">
+                ←
+            </button>
+            <span id="photo-title" aria-live="polite"></span>
+            <button aria-label={copy.next} data-step="1">
+                →
+            </button>
+        </div>
+    </dialog>
+</section>
+<script src="../scripts/club-gallery.ts"></script>
+
+<style>
+    section {
+        padding: 3vw 5vw 4vw;
+        scroll-margin-top: clamp(90px, 10vw, 190px);
+    }
+    .row,
+    .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .row {
+        gap: 20px;
+        padding: 2.5vw 0;
+    }
+    h2 {
+        font:
+            700 clamp(34px, 5vw, 120px)/0.95 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: -0.027em;
+    }
+    button {
+        cursor: pointer;
+    }
+    button:focus-visible {
+        outline: 3px solid #e66c12;
+        outline-offset: 3px;
+    }
+    [data-step] {
+        width: clamp(38px, 3.8vw, 72px);
+        aspect-ratio: 1;
+        font: 24px Arial;
+        background: var(--ink);
+        color: var(--yellow);
+    }
+    [data-step]:hover,
+    .close {
+        background: var(--yellow);
+        color: var(--ink);
+    }
+    span,
+    p {
+        font:
+            14px ui-monospace,
+            monospace;
+        text-transform: uppercase;
+    }
+    [data-counter] {
+        margin-right: 16px;
+    }
+    p {
+        margin-top: -7vw;
+        padding-bottom: 7vw;
+        width: 48%;
+    }
+    .shots {
+        position: relative;
+        height: 48vw;
+    }
+    .frame {
+        position: absolute;
+        box-shadow: 0 0 0 0.65vw var(--paper);
+        background: var(--ink);
+    }
+    .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .monochrome {
+        filter: grayscale(1);
+    }
+    [data-slot='0'] {
+        width: 63%;
+        height: 72%;
+        left: 0;
+        top: 7%;
+    }
+    [data-slot='0']::after {
+        content: '↗';
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        padding: 14px;
+        font: 24px Arial;
+        background: var(--yellow);
+    }
+    [data-slot='1'] {
+        width: 29%;
+        height: 66%;
+        right: 0;
+        top: 0;
+        z-index: 1;
+    }
+    [data-slot='2'] {
+        width: 32%;
+        height: 45%;
+        right: 14%;
+        bottom: 0;
+        z-index: 2;
+    }
+    .frame:is(:hover, :focus-visible) {
+        z-index: 3;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .frame {
+            transition: transform 0.35s;
+        }
+        .frame:is(:hover, :focus-visible) {
+            transform: translateY(-4px);
+        }
+    }
+    dialog {
+        margin: auto;
+        background: var(--ink);
+        color: white;
+        width: 100%;
+        max-width: none;
+        max-height: 100dvh;
+        padding: 20px;
+    }
+    dialog::backdrop {
+        background: #000c;
+    }
+    dialog .controls,
+    .preview {
+        width: min(90vw, 105vh);
+        margin: 12px auto;
+    }
+    .preview :global(img) {
+        width: 100%;
+        height: 68dvh;
+        object-fit: contain;
+    }
+    .close {
+        display: block;
+        margin-left: auto;
+        padding: 10px 18px;
+        font-weight: 650;
+    }
+    @media (max-width: 700px) {
+        section {
+            padding-block: 30px;
+        }
+        .row {
+            padding: 0 0 26px;
+            gap: 5px;
+        }
+        h2 {
+            font-size: 8vw;
+        }
+        [data-counter] {
+            font-size: 10px;
+            margin-right: 6px;
+            white-space: nowrap;
+        }
+        .shots {
+            height: 92vw;
+        }
+        .frame {
+            box-shadow: 0 0 0 1.2vw var(--paper);
+        }
+        [data-slot='0'] {
+            width: 90%;
+            height: 51%;
+            top: 0;
+        }
+        [data-slot='1'] {
+            width: 40%;
+            height: 50%;
+            top: 39%;
+        }
+        [data-slot='2'] {
+            width: 51%;
+            height: 36%;
+            right: 46%;
+        }
+        [data-slot='0']::after {
+            left: 0;
+            right: auto;
+            padding: 9px;
+            font-size: 16px;
+        }
+        p {
+            margin-top: 14px;
+            padding: 0;
+            width: 100%;
+        }
+        dialog {
+            padding: 12px;
+        }
+    }
+</style>
