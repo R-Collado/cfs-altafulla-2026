@@ -2,7 +2,7 @@
 import { messages } from '../i18n';
 import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
-import dusk from '../assets/images/altafulla-dusk.webp';
+import group from '../assets/images/teams/group.webp';
 
 const t = messages(Astro.currentLocale);
 ---
@@ -13,12 +13,12 @@ const t = messages(Astro.currentLocale);
     class="relative isolate overflow-hidden bg-neutral-900"
 >
     <Image
-        src={dusk}
+        src={group}
         alt=""
-        widths={[960, 1280, 1774]}
-        sizes="(max-width: 850px) 300vw, 128vw"
+        widths={[480, 800, 1200, 1600]}
+        sizes="max(100vw, 420px)"
         loading="lazy"
-        class="town absolute -z-10 max-w-none object-cover"
+        class="absolute inset-0 -z-10 size-full object-cover object-[center_40%]"
     />
     <p class="label flex items-center font-mono">{t.club.toUpperCase()}</p>
     <h2 id="club-title" class="uppercase">
@@ -44,13 +44,6 @@ const t = messages(Astro.currentLocale);
         scroll-margin-top: clamp(100px, 11vw, 200px);
     }
 
-    .town {
-        inset: 0 auto auto -15%;
-        width: 128%;
-        height: 100%;
-        object-position: center 70%;
-    }
-
     section::after {
         content: '';
         position: absolute;
@@ -58,9 +51,9 @@ const t = messages(Astro.currentLocale);
         z-index: -1;
         background: linear-gradient(
             90deg,
-            #090909ee,
-            #09090966 34%,
-            transparent 68%
+            #090909f2,
+            #09090999 34%,
+            #09090940 68%
         );
     }
 
@@ -101,12 +94,6 @@ const t = messages(Astro.currentLocale);
         section {
             min-height: max(68vw, 280px);
             padding-block: 7vw;
-        }
-
-        .town {
-            left: -124%;
-            width: 300%;
-            object-position: center 62%;
         }
 
         h2 {

@@ -1,7 +1,17 @@
 ---
 import WitchIntro from './WitchIntro.astro';
 import { messages } from '../i18n';
-import huddle from '../assets/images/hero-huddle.webp';
+import { getImage } from 'astro:assets';
+import banner from '../assets/images/teams/banner.webp';
+
+// Use the same 2:1 crop for the letter reveal and the parallax layer.
+const photo = await getImage({
+    src: banner,
+    width: 1600,
+    height: 800,
+    fit: 'cover',
+    quality: 90,
+});
 
 const t = messages(Astro.currentLocale);
 const a = 'M0 217 26 57H72L94 217H62L59 186H38L33 217ZM40 157H57L49 95Z';
@@ -26,10 +36,10 @@ const letters = [
             <defs>
                 <image
                     id="hero-photo"
-                    href={huddle.src}
+                    href={photo.src}
                     width="684"
                     height="342"
-                    y="-3"
+                    y="-60"
                 />
                 {letters.map(({ d, x }, index) => (
                     <clipPath id={`letter-${index}`}>
@@ -53,7 +63,7 @@ const letters = [
             ))}
         </svg>
         <span class="hero-layer absolute inset-0" aria-hidden="true">
-            <img src={huddle.src} alt="" width={huddle.width} height={huddle.height} />
+            <img src={photo.src} alt="" width="1600" height="800" />
         </span>
     </h1>
     <a
@@ -70,7 +80,7 @@ const letters = [
 </section>
 
 <style>
-    /* Match the SVG photo's -3 offset in the 228-unit viewBox. */
+    /* Match the SVG photo's -60-unit offset in the 228-unit viewBox. */
     .hero-layer {
         visibility: hidden;
         clip-path: url(#hero-letters);
@@ -78,7 +88,7 @@ const letters = [
     .hero-layer img {
         position: absolute;
         width: 100%;
-        top: calc(-3 / 228 * 100%);
+        top: calc(-60 / 228 * 100%);
     }
     .parallax-ready .hero-layer {
         visibility: visible;

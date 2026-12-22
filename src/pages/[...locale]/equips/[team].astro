@@ -5,7 +5,9 @@ import { teams } from '../../../data/teams';
 import { localeCode, messages } from '../../../i18n';
 import { linksFor, localeParams } from '../../../i18n/paths';
 import { squads } from '../../../i18n/squads';
-import SquadLayout from '../../../layouts/SquadLayout.astro';
+import Layout from '../../../layouts/Layout.astro';
+import TeamMatches from '../../../components/TeamMatches.astro';
+import { calendarGames } from '../../../data/calendar';
 
 export function getStaticPaths() {
     return localeParams.flatMap((params) =>
@@ -25,67 +27,95 @@ const t = squads[locale];
 const links = linksFor(locale, Astro.url.pathname);
 const roster = await getEntry('rosters', team.id);
 if (!roster) throw new Error(`Missing roster for ${team.id}`);
-const positions = ['goalkeepers', 'defenders', 'wingers', 'pivots'] as const;
+const players = roster.data.players.toSorted((a, b) => a.number - b.number);
+const competition = calendarGames.find(
+    (game) => game.team.id === team.id
+)?.competition;
+const labels = messages(locale);
 ---
 
-<SquadLayout title={team.name[locale]} teamId={team.id}>
-    <nav
-        slot="navigation"
-        aria-label={messages(locale).teams}
-        class="flex w-full flex-wrap items-center justify-between gap-3"
-    >
-        <a href={links.team()} class="back">
-            ‹ {messages(locale).teams}
-        </a>
-        <div class="tabs flex">
-            {teams.map(({ id, name }) => (
-                <a
-                    href={links.team(id)}
-                    aria-current={team.id === id ? 'page' : undefined}
-                >
-                    {name[locale]}
-                </a>
-            ))}
+<Layout title={team.name[locale]}>
+    <article class="team-detail">
+        <header>
+            <nav aria-label={labels.teams}>
+                <a href={links.team()}>‹ {labels.teams}</a>
+                <div class="tabs">
+                    {teams.map(({ id, name }) => (
+                        <a
+                            href={links.team(id)}
+                            aria-current={team.id === id ? 'page' : undefined}
+                        >
+                            {name[locale]}
+                        </a>
+                    ))}
+                </div>
+            </nav>
+        </header>
+        <div class="cover">
+            <Image
+                class="absolute inset-0 size-full object-cover"
+                src={team.photo}
+                widths={[640, 960, 1280, 1600, 2048, 2560]}
+                sizes="max(465px, 100vw)"
+                style={{ objectPosition: `center ${team.focusY}%` }}
+                alt=""
+                loading="eager"
+            />
+            <small class="tag">{competition || t.season} · 26 / 27</small>
+            <h1>{team.name[locale]}</h1>
         </div>
-    </nav>
-    <Image
-        class="banner w-full object-cover"
-        src={team.photo}
-        style={{ objectPosition: `center ${team.focusY}%` }}
-        alt=""
-        loading="eager"
-    />
-    <div slot="roster" class="roster grid">
-        {positions.map((position) => (
-            <section>
-                <h2>{t[position]}</h2>
-                <ul>
-                    {roster.data.players
-                        .filter((player) => player.position === position)
-                        .map((player) => (
-                            <li class="flex items-center">
-                                <span class="number">{player.number}</span>
-                                {player.name}
-                                {player.captain && (
-                                    <span class="captain ml-auto">
-                                        <span aria-hidden="true">C</span>
-                                        <span class="sr-only">{t.captain}</span>
-                                    </span>
-                                )}
-                            </li>
-                        ))}
-                </ul>
-            </section>
-        ))}
-    </div>
-</SquadLayout>
+        <nav class="sections" aria-label={team.name[locale]}>
+            <a href="#players" aria-current="location">
+                {t.roster}
+            </a>
+            <a href="#matches">{labels.matches}</a>
+        </nav>
+        <section id="players" aria-labelledby="players-title">
+            <div class="head">
+                <h2 id="players-title">{t.roster}</h2>
+                <small>
+                    {players.length} {t.players} · {t.season} 26 / 27
+                </small>
+            </div>
+            <ul role="list">
+                {players.map((player) => (
+                    <li>
+                        <span>{player.number}</span>
+                        {player.name}
+                    </li>
+                ))}
+            </ul>
+        </section>
+        <TeamMatches teamId={team.id} />
+    </article>
+</Layout>
+<script src="../../../scripts/team-detail.ts"></script>
 
 <style>
-    nav {
+    article {
+        --yellow: #ffed00;
+        --bar: 66px;
+        background: #fafaf8;
+        color: #101010;
         font:
             600 16px 'Manrope Variable',
             sans-serif;
-        text-transform: none;
+    }
+    header {
+        background: #101010;
+        color: white;
+        padding: clamp(100px, 9vw, 180px) 5vw 0;
+    }
+    nav,
+    .tabs {
+        display: flex;
+        align-items: center;
+    }
+    nav {
+        justify-content: space-between;
+    }
+    header nav {
+        min-height: 82px;
     }
     .tabs {
         gap: 22px;
@@ -93,85 +123,190 @@ const positions = ['goalkeepers', 'defenders', 'wingers', 'pivots'] as const;
     .tabs a {
         padding-block: 8px;
     }
-    [aria-current] {
-        box-shadow: 0 4px #ffed00;
+    .tabs [aria-current] {
+        box-shadow: 0 4px var(--yellow);
     }
-    a:is(:hover, :focus-visible) {
-        background: #ffed00;
+    header a:hover {
+        color: var(--yellow);
     }
-    .banner {
-        height: 16vw;
+    a:focus-visible {
+        outline: 3px solid #e47100;
     }
-    .roster {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 42px 5vw;
-        margin-block: 42px;
-    }
-    h2 {
-        font:
-            700 36px 'Barlow Condensed',
-            sans-serif;
-        text-transform: uppercase;
-        border-bottom: 2px solid;
-        padding-bottom: 12px;
-    }
-    li {
-        border-bottom: 1px solid #ccc;
-        padding-block: 13px;
-        gap: 22px;
-        font-size: clamp(19px, 1.8vw, 36px);
-        letter-spacing: -0.035em;
-    }
-    .number {
+    .cover {
         position: relative;
-        isolation: isolate;
-        width: 66px;
-        text-align: center;
-        font:
-            italic 700 42px/1 'Barlow Condensed',
-            sans-serif;
-    }
-    .number::before {
-        content: '';
-        position: absolute;
-        inset: 20% -4% -4%;
-        z-index: -1;
-        background: #ffed00;
-        clip-path: polygon(0 76%, 61% 8%, 54% 40%, 100% 20%, 36% 100%, 45% 60%);
-    }
-    .captain {
         background: #111;
         color: white;
+        isolation: isolate;
+        height: clamp(320px, 32vw, 650px);
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        padding: 0 5vw 3.4vw;
+    }
+    .cover img {
+        z-index: -2;
+    }
+    .cover::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(10deg, #000d, transparent 77%),
+            linear-gradient(90deg, #0005, transparent 75%);
+        z-index: -1;
+    }
+    article :global(small) {
         font:
             14px ui-monospace,
             monospace;
-        padding: 3px 7px;
+        text-transform: uppercase;
+    }
+    .tag::before {
+        content: '';
+        display: inline-block;
+        width: 38px;
+        height: 5px;
+        background: var(--yellow);
+        vertical-align: middle;
+        margin-right: 12px;
+    }
+    h1 {
+        font:
+            700 clamp(75px, 11vw, 230px)/0.96 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: -0.035em;
+        margin-top: 10px;
+    }
+    .sections {
+        background: var(--yellow);
+        justify-content: center;
+        padding-inline: 5vw;
+        gap: 3vw;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        height: var(--bar);
+    }
+    .sections a {
+        display: grid;
+        align-items: center;
+        height: 100%;
+        border-bottom: 4px solid transparent;
+    }
+    .sections a:is([aria-current], :hover) {
+        border-color: #101010;
+    }
+    article :global(section) {
+        padding: 5vw;
+        scroll-margin-top: var(--bar);
+    }
+    article :global(h2) {
+        font:
+            700 clamp(52px, 6.2vw, 142px)/0.95 'Barlow Condensed',
+            sans-serif;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+    }
+    article :global(.head) {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 3vw;
+    }
+    article :global(.head small) {
+        padding-bottom: 4px;
+        text-align: right;
+    }
+    #players .head {
+        padding-bottom: 22px;
+        border-bottom: 2px solid;
+        margin-bottom: 0;
+    }
+    ul {
+        columns: 2;
+        column-gap: 6vw;
+    }
+    li {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #ccc;
+        gap: 22px;
+        font-size: clamp(19px, 1.8vw, 36px);
+        letter-spacing: -0.035em;
+        break-inside: avoid;
+        padding: clamp(14px, 1.3vw, 26px) 0;
+    }
+    li span {
+        font:
+            italic 700 clamp(40px, 4vw, 86px)/1 'Barlow Condensed',
+            sans-serif;
+        letter-spacing: -0.04em;
+        flex: none;
+        width: 1.55em;
+        text-align: center;
+        position: relative;
+        isolation: isolate;
+    }
+    li span::before {
+        content: '';
+        position: absolute;
+        inset: 61% 4% 9%;
+        background: var(--yellow);
+        transform: skew(-14deg) rotate(-3deg);
+        z-index: -1;
     }
     @media (max-width: 760px) {
+        article {
+            --bar: 50px;
+        }
+        header {
+            padding-top: 78px;
+            font-size: clamp(11px, 3.3vw, 14px);
+        }
+        header nav {
+            min-height: 66px;
+        }
         .tabs {
             gap: 12px;
-            font-size: 13px;
         }
-        .back {
+        .cover {
+            height: 310px;
+            padding-bottom: 28px;
+        }
+        h1 {
+            font-size: 16vw;
+        }
+        .sections.pinned::before {
+            content: '';
+            position: absolute;
+            inset: -80px 0 100%;
+            background: #101010;
+        }
+        .sections {
+            top: 80px;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        article :global(section) {
+            padding-block: 42px;
+            scroll-margin-top: calc(var(--bar) + 80px);
+        }
+        article :global(small) {
             font-size: 11px;
         }
-        .banner {
-            height: 38vw;
+        article :global(.head) {
+            margin-bottom: 26px;
         }
-        .roster {
-            grid-template-columns: 1fr;
-            gap: 30px;
-            margin-top: 28px;
+        article :global(.head small) {
+            max-width: 110px;
         }
-        h2 {
-            font-size: 29px;
+        ul {
+            columns: 1;
         }
         li {
-            padding-block: 10px;
-        }
-        .number {
-            width: 50px;
-            font-size: 34px;
+            gap: 14px;
         }
     }
 </style>

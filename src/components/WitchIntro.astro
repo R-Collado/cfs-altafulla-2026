@@ -14,7 +14,8 @@ import witch from '../assets/witch.png';
     #witch-intro { display: none; }
 
     @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-        :global(html:not(:has(:target))) #witch-intro {
+        :global(html:not(:has(:target))) #witch-intro,
+        #witch-intro.replay {
             display: block;
             position: fixed;
             inset: 0;

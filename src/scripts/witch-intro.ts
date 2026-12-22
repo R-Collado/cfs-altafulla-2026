@@ -54,10 +54,12 @@ function play(witch: HTMLImageElement) {
     const revealEnd = 2.3;
     const x = (t: number) => t * (width + size * 2) - size;
     // Keep the arc centred on the lettering even on tall phone screens.
-    const heroHeight = document.querySelector<HTMLElement>('.hero')!.offsetHeight;
+    const heroHeight =
+        document.querySelector<HTMLElement>('.hero')!.offsetHeight;
     const rise = Math.min(heroHeight, width * 0.7);
     const y = (t: number) =>
-        heroHeight / 2 + rise * (0.37 - 0.65 * t - 0.112 * Math.sin(Math.PI * t));
+        heroHeight / 2 +
+        rise * (0.37 - 0.65 * t - 0.112 * Math.sin(Math.PI * t));
     const radiusScale = Math.hypot(width, height) * 0.43;
     // Start at the left edge so offscreen travel doesn't extend the pause.
     const clock = { time: (duration * size * 0.5) / (width + size * 2) };
@@ -121,13 +123,22 @@ function play(witch: HTMLImageElement) {
     });
 }
 
-if (reduced.matches || location.hash || window.scrollY) {
+const [navigation] = performance.getEntriesByType(
+    'navigation'
+) as PerformanceNavigationTiming[];
+const reload = navigation?.type === 'reload';
+
+if (reduced.matches || (!reload && (location.hash || window.scrollY))) {
     finish();
 } else {
+    // Scroll restoration on reload can fire after the animation starts.
+    if (reload) intro.classList.add('replay');
+    else window.addEventListener('scroll', finish, { passive: true, signal });
+
     intro.addEventListener('click', finish, { signal });
     intro.addEventListener('animationend', finish, { signal });
     reduced.addEventListener('change', finish, { signal });
-    for (const event of ['scroll', 'wheel', 'touchmove', 'pagehide']) {
+    for (const event of ['wheel', 'touchmove', 'pagehide']) {
         window.addEventListener(event, finish, { passive: true, signal });
     }
     window.addEventListener(

@@ -1,24 +1,24 @@
-import celebration from '../assets/images/celebration.webp';
-import kit from '../assets/images/kit.webp';
-import training from '../assets/images/training.webp';
+import firstTeam from '../assets/images/teams/team-a.webp';
+import seniorB from '../assets/images/teams/team-b.webp';
+import juvenil from '../assets/images/teams/juvenil.webp';
 
 export const teams = [
     {
         id: 'primer-equip',
         name: { ca: 'Primer equip', es: 'Primer equipo', en: 'First team' },
-        photo: celebration,
-        focusY: 12,
+        photo: firstTeam,
+        focusY: 13,
     },
     {
         id: 'senior-b',
         name: { ca: 'Sènior B', es: 'Sénior B', en: 'Senior B' },
-        photo: kit,
-        focusY: 59,
+        photo: seniorB,
+        focusY: 26,
     },
     {
         id: 'juvenil',
         name: { ca: 'Juvenil', es: 'Juvenil', en: 'U19' },
-        photo: training,
-        focusY: 10,
+        photo: juvenil,
+        focusY: 20,
     },
 ];

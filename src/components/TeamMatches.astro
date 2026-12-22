@@ -1,0 +1,130 @@
+---
+import { calendarGames } from '../data/calendar';
+import { localeCode, messages } from '../i18n';
+import { calendar } from '../i18n/calendar';
+import { squads } from '../i18n/squads';
+import { matchDate } from '../lib/matches.mjs';
+import { teamMatches } from '../lib/team-matches';
+
+interface Props {
+    teamId: string;
+}
+const { teamId } = Astro.props;
+const locale = localeCode(Astro.currentLocale);
+const games = calendarGames.filter((game) => game.team.id === teamId);
+const today = matchDate();
+const schedule = games.map(({ team, competition, ...game }) => game);
+const rows = teamMatches(games, locale, today);
+---
+
+<section id="matches" aria-labelledby="matches-title">
+    <div class="head">
+        <h2 id="matches-title">{messages(locale).matches}</h2>
+        <small>{games[0]?.competition}</small>
+    </div>
+    {rows.length ? (
+        <div
+            data-team-matches
+            data-today={today}
+            data-games={JSON.stringify(schedule)}
+        >
+            {rows.map((game) => (
+                <div class="game" data-upcoming={game.upcoming || undefined}>
+                    <div>
+                        <small data-label>{game.label}</small>
+                        <time datetime={game.date}>{game.displayDate}</time>
+                    </div>
+                    <div class="score">
+                        <span>{game.home}</span>
+                        <strong>{game.value}</strong>
+                        <span>{game.away}</span>
+                    </div>
+                    <div>
+                        <small>
+                            {squads[locale].round}{' '}
+                            <span data-round>{game.matchday}</span>
+                        </small>
+                        <p>{game.venue}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    ) : (
+        <p>{calendar[locale].unavailable}</p>
+    )}
+</section>
+
+<style>
+    section {
+        background: #121212;
+        color: white;
+    }
+    .head small {
+        color: var(--yellow);
+    }
+    .game {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: center;
+        border-top: 1px solid #555;
+        padding: 2vw 0;
+        gap: 20px;
+    }
+    .score {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 2vw;
+        font:
+            700 clamp(19px, 2vw, 42px)/1.1 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+    }
+    .score span {
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+    }
+    .score span:first-child {
+        text-align: right;
+    }
+    strong {
+        font-size: clamp(34px, 4vw, 90px);
+        line-height: 1;
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+    }
+    .game > div:last-child {
+        text-align: right;
+    }
+    .game :is(p, time) {
+        display: block;
+        font-size: clamp(14px, 1.15vw, 24px);
+        margin-top: 5px;
+    }
+    .game small {
+        color: #bcbcbc;
+        font-size: 12px;
+    }
+    .game:first-child[data-upcoming] :is(strong, small) {
+        color: var(--yellow);
+    }
+    @media (max-width: 760px) {
+        .game {
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding: 24px 0;
+        }
+        .score {
+            grid-column: 1/-1;
+            grid-row: 1;
+            gap: 14px;
+            font-size: 20px;
+        }
+        .game small {
+            font-size: 10px;
+        }
+        .game :is(p, time) {
+            font-size: 12px;
+        }
+    }
+</style>

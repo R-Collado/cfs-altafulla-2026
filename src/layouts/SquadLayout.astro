@@ -5,9 +5,8 @@ import { squads } from '../i18n/squads';
 
 interface Props {
     title: string;
-    teamId?: string;
 }
-const { title, teamId } = Astro.props;
+const { title } = Astro.props;
 const t = squads[localeCode(Astro.currentLocale)];
 const season = `${t.season} 26 / 27`;
 ---
@@ -15,22 +14,15 @@ const season = `${t.season} 26 / 27`;
 <Layout title={title}>
     <article>
         <header class="flex flex-wrap items-center justify-between gap-3">
-            <slot name="navigation">
-                <span class="tag">CFS Altafulla</span>
-                <span>{season}</span>
-            </slot>
+            <span class="tag">CFS Altafulla</span>
+            <span>{season}</span>
         </header>
         <h1>{title}</h1>
         <slot />
         <div class="caption flex items-center justify-between gap-3">
-            {teamId ? (
-                <span class="tag">{t.roster}</span>
-            ) : (
-                <span>{t.select}</span>
-            )}
-            <span>{teamId ? season : t.motto}</span>
+            <span>{t.select}</span>
+            <span>{t.motto}</span>
         </div>
-        <slot name="roster" />
     </article>
 </Layout>
 

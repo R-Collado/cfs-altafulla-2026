@@ -20,6 +20,8 @@ const links = linksFor(locale, Astro.url.pathname);
         {teams.map(({ photo, focusY }, index) => (
             <Image
                 src={photo}
+                widths={[640, 960, 1280, 1600, 2048, 2560]}
+                sizes="(max-width: 760px) max(675px, 98svh), max(615px, 90vw)"
                 style={{ objectPosition: `center ${focusY}%` }}
                 alt=""
                 class="absolute inset-0 size-full object-cover"
