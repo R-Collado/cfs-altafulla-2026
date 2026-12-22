@@ -1,4 +1,4 @@
-import { matches, kickoff, selectAtKickoff } from './matches.mjs'
+import { squadMatches, matches, kickoff, selectAtKickoff } from './matches.mjs'
 
 export function preview(args, games = matches) {
   if (args.length !== 3 || !args.every(value => /^\d{1,3}$/.test(value)))
@@ -18,7 +18,9 @@ export function preview(args, games = matches) {
 
 if (import.meta.main) {
   try {
-    const { last, next } = preview(process.argv.slice(2))
+    const args = process.argv.slice(2)
+    const games = await squadMatches(args.length === 4 ? args.shift() : undefined)
+    const { last, next } = preview(args, games)
     console.log('PREVIEW ONLY — no files changed')
     console.log(`Result (round ${last.matchday}): ${last.home} ${last.homeScore}–${last.awayScore} ${last.away}`)
     console.log(next ? `Next (round ${next.matchday}): ${next.home} vs ${next.away} · ${next.date} ${next.time}` : 'No later fixture scheduled')

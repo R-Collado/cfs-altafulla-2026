@@ -22,7 +22,7 @@ const groups = [
     {
         title: 'competition',
         links: [
-            [t.calendar, urls.homeSection('calendari')],
+            [t.calendar, urls.calendar],
             [t.results, urls.homeSection('resultats')],
             [t.standings, '#classificacio'],
         ],
@@ -63,7 +63,7 @@ const targets: Record<string, string> = {
         </a>
         <div class="controls flex pointer-events-auto">
             <RollingButton
-                href={urls.homeSection('calendari')}
+                href={urls.calendar}
                 label={t.calendar}
             />
             <button aria-expanded="false" aria-controls="drawer">
