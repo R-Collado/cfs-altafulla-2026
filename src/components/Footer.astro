@@ -34,10 +34,8 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
         <nav aria-label={t.competition}>
             <h2>{t.competition}</h2>
             <a href={urls.calendar}>{t.calendar}</a>
-            <a href={urls.homeSection('resultats')}>{t.results}</a>
-            <button aria-haspopup="dialog" aria-controls="classificacio">
-                {t.standings}
-            </button>
+            <a href={urls.results}>{t.results}</a>
+            <a href={urls.standings}>{t.standings}</a>
         </nav>
         <nav aria-label={t.club}>
             <h2>{t.club}</h2>
@@ -98,9 +96,6 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
 
 <PreviewDialog id="installacions" title={t.facilities}>
     <p>{t.venue}.</p>
-</PreviewDialog>
-<PreviewDialog id="classificacio" title={t.standings}>
-    <p>{t.pending}</p>
 </PreviewDialog>
 {notices.map(({ id, title, text }) => (
     <PreviewDialog id={id} title={title[locale]}>

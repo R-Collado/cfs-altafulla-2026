@@ -23,8 +23,8 @@ const groups = [
         title: 'competition',
         links: [
             [t.calendar, urls.calendar],
-            [t.results, urls.homeSection('resultats')],
-            [t.standings, '#classificacio'],
+            [t.results, urls.results],
+            [t.standings, urls.standings],
         ],
     },
     {
@@ -108,8 +108,8 @@ const targets: Record<string, string> = {
         </nav>
         <LanguageSelector />
         <footer class="flex justify-between">
-            <a href={urls.homeSection('resultats')}>{t.results}</a>
-            <a href="#classificacio">{t.standings}</a>
+            <a href={urls.results}>{t.results}</a>
+            <a href={urls.standings}>{t.standings}</a>
             <a href={urls.homeSection('contacte')}>{t.contact}</a>
         </footer>
     </div>
