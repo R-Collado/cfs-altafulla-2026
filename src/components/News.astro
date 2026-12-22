@@ -2,22 +2,23 @@
 import { messages, localeCode } from '../i18n';
 import DiagonalArrow from './DiagonalArrow.astro';
 import RollingButton from './RollingButton.astro';
-import PreviewDialog from './PreviewDialog.astro';
+import { linksFor } from '../i18n/paths';
 import { stories } from '../data/news';
 
 const t = messages(Astro.currentLocale);
 const locale = localeCode(Astro.currentLocale);
 
+const urls = linksFor(locale, Astro.url.pathname);
 const monthFormat = new Intl.DateTimeFormat(locale, {
     month: 'short',
     timeZone: 'UTC',
 });
-const news = stories.map((story) => ({
+const news = stories.slice(0, 4).map((story) => ({
     ...story,
     title: story.title[locale],
     category: story.category[locale],
-    day: story.date.slice(3),
-    month: monthFormat.format(new Date(`2000-${story.date}`)),
+    day: story.date.slice(-2),
+    month: monthFormat.format(new Date(story.date)),
 }));
 ---
 
@@ -29,8 +30,7 @@ const news = stories.map((story) => ({
         <RollingButton
             label={t.allNews}
             class="section-action"
-            aria-haspopup="dialog"
-            aria-controls="news-archive"
+            href={urls.news()}
         >
             <span aria-hidden="true">→</span>
         </RollingButton>
@@ -39,10 +39,9 @@ const news = stories.map((story) => ({
         {news.map(({ id, title, category, date, day, month }, index) => (
             <li>
                 <span class="separator" aria-hidden="true"></span>
-                <button
+                <a
                     class="story flex w-full items-center text-left"
-                    aria-haspopup="dialog"
-                    aria-controls={id}
+                    href={urls.news(id)}
                 >
                     <time
                         datetime={date}
@@ -58,7 +57,7 @@ const news = stories.map((story) => ({
                         <span class="headline block">{title}</span>
                     </span>
                     <DiagonalArrow strokeWidth={1.6} />
-                </button>
+                </a>
                 {index === news.length - 1 && (
                     <span class="separator" aria-hidden="true"></span>
                 )}
@@ -66,26 +65,6 @@ const news = stories.map((story) => ({
         ))}
     </ul>
 </section>
-
-<PreviewDialog id="news-archive" title={t.news}>
-    {news.map(({ id, title }) => (
-        <button
-            class="w-full cursor-pointer border-t py-4 text-left text-xl font-bold hover:underline"
-            aria-haspopup="dialog"
-            aria-controls={id}
-        >
-            {title}
-        </button>
-    ))}
-</PreviewDialog>
-
-{news.map(({ id, title, photo, category, day, month }) => (
-    <PreviewDialog id={id} title={title} photo={photo}>
-        <p>
-            {category} · {day} {month}
-        </p>
-    </PreviewDialog>
-))}
 
 <style>
     section {

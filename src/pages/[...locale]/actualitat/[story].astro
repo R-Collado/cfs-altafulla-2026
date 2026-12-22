@@ -1,0 +1,303 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import { stories } from '../../../data/news';
+import { localeCode, messages } from '../../../i18n';
+import { linksFor, localeParams } from '../../../i18n/paths';
+
+export function getStaticPaths() {
+    return localeParams.flatMap((params) =>
+        stories.map((story) => ({
+            params: { ...params, story: story.id },
+            props: { story },
+        }))
+    );
+}
+
+interface Props {
+    story: (typeof stories)[number];
+}
+const { story } = Astro.props;
+const { result, photo } = story;
+const locale = localeCode(Astro.currentLocale);
+const t = messages(locale);
+const urls = linksFor(locale, Astro.url.pathname);
+const labels = {
+    ca: {
+        round: 'Jornada',
+        report: 'Crònica',
+        caption:
+            'El primer equip celebra la victòria al Pavelló Municipal d’Altafulla.',
+    },
+    es: {
+        round: 'Jornada',
+        report: 'Crónica',
+        caption:
+            'El primer equipo celebra la victoria en el Pabellón Municipal de Altafulla.',
+    },
+    en: {
+        round: 'Matchday',
+        report: 'Match report',
+        caption:
+            'The first team celebrate their win at Altafulla’s municipal pavilion.',
+    },
+}[locale];
+const date = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+}).format(new Date(story.date));
+---
+
+<Layout title={story.title[locale]}>
+    <article>
+        <header>
+            <nav>
+                <a href={urls.news()}>CFS Altafulla · {t.news}</a>
+            </nav>
+            <div class="copy">
+                <div class="meta">
+                    {result && <mark>{story.category[locale]}</mark>}
+                    <time datetime={story.date}>{date}</time>
+                    {result && <span>/ {labels.report}</span>}
+                </div>
+                <h1>
+                    {story.title[locale]}
+                    </h1>
+            </div>
+            {photo && (
+                <figure>
+                    <Image
+                        src={photo}
+                        style={{ objectPosition: `center ${story.focusY ?? 53}%` }}
+                        alt=""
+                        widths={[400, 640, photo.width]}
+                        sizes="(max-width:780px) 90vw, 68vw"
+                        loading="eager"
+                    />
+                    {result && <figcaption>{labels.caption}</figcaption>}
+                </figure>
+            )}
+        </header>
+        <div class="body">
+            {result && (
+                <aside>
+                    <small>
+                        {labels.round} {result.round}
+                    </small>
+                    <span>{result.home}</span>
+                    <b>{result.score[0]}</b>
+                    <b>{result.score[1]}</b>
+                    <span>{result.away}</span>
+                </aside>
+            )}
+            <p class="lead">{story.lead[locale]}</p>
+            <p>{story.body[locale]}</p>
+            <h2>{story.heading[locale]}</h2>
+            <p>{story.closing[locale]}</p>
+            <a class="back" href={urls.news()}>
+                ← {t.allNews}
+            </a>
+        </div>
+    </article>
+</Layout>
+
+<style>
+    article {
+        --yellow: #ffed00;
+        background: #fafaf8;
+        color: #101010;
+        font-family: 'Manrope Variable', sans-serif;
+    }
+    header {
+        background: #101010;
+        color: #fafaf8;
+        padding: clamp(116px, 11vw, 205px) 5vw 0;
+        text-align: center;
+    }
+    header:has(figure) {
+        background: linear-gradient(#101010 75%, #fafaf8 75%);
+    }
+    nav,
+    .meta,
+    small {
+        font:
+            13px ui-monospace,
+            monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    nav {
+        padding-bottom: 22px;
+        border-bottom: 1px solid #444;
+    }
+    nav a::before,
+    h2::before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 36px;
+        height: 5px;
+        margin-right: 12px;
+        background: var(--yellow);
+    }
+    nav a:hover {
+        color: var(--yellow);
+    }
+    .copy {
+        padding: 4vw 0;
+    }
+    .meta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+    mark {
+        background: var(--yellow);
+        padding: 5px 9px;
+    }
+    h1,
+    h2 {
+        font:
+            700 clamp(54px, 6.8vw, 150px)/0.97 'Barlow Condensed',
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+    }
+    h1 {
+        max-width: 14em;
+        margin: 2vw auto 0;
+    }
+    h1::after {
+        content: '.';
+        color: var(--yellow);
+    }
+    figure {
+        width: 76%;
+        margin: auto;
+    }
+    img {
+        width: 100%;
+        height: 28vw;
+        object-fit: cover;
+    }
+    figcaption {
+        color: #444;
+        text-align: left;
+        font:
+            12px ui-monospace,
+            monospace;
+        padding: 14px 0;
+    }
+    .body {
+        max-width: 760px;
+        margin: auto;
+        padding: 3vw 20px 6vw;
+        font-size: clamp(17px, 1.35vw, 22px);
+        line-height: 1.75;
+    }
+    aside {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #101010;
+        color: white;
+        padding: 18px 22px;
+        margin-bottom: 32px;
+        font-size: 20px;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+    }
+    aside small {
+        margin-right: auto;
+    }
+    aside span:first-of-type {
+        text-align: right;
+    }
+    aside b {
+        background: var(--yellow);
+        color: #101010;
+        padding: 3px 9px;
+        font:
+            700 36px/1 'Barlow Condensed',
+            sans-serif;
+    }
+    p {
+        margin-bottom: 1.25em;
+    }
+    .lead {
+        font-size: clamp(23px, 2.1vw, 34px);
+        line-height: 1.37;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+        margin-bottom: 1.2em;
+    }
+    h2 {
+        font-size: clamp(34px, 3vw, 56px);
+        margin: 1.25em 0 0.5em;
+    }
+    h2::before {
+        display: block;
+        margin-bottom: 14px;
+        width: 40px;
+    }
+    .back {
+        display: inline-block;
+        font-size: 15px;
+        font-weight: 700;
+        margin-top: 1em;
+    }
+    .back:hover {
+        text-decoration: underline;
+    }
+    @media (max-width: 780px) {
+        header {
+            padding-top: 110px;
+        }
+        header:has(figure) {
+            background: linear-gradient(#101010 70%, #fafaf8 70%);
+        }
+        nav,
+        .meta,
+        small {
+            font-size: 11px;
+        }
+        nav {
+            padding-bottom: 14px;
+        }
+        nav a::before {
+            display: none;
+        }
+        .copy {
+            padding: 36px 0 30px;
+        }
+        .meta {
+            gap: 8px;
+        }
+        h1 {
+            font-size: 10.4vw;
+            margin-top: 18px;
+        }
+        figure {
+            width: 100%;
+        }
+        img {
+            height: 54vw;
+        }
+        .body {
+            padding-block: 24px 54px;
+        }
+        aside {
+            padding: 16px 6px;
+            gap: 8px;
+            font-size: 14px;
+        }
+        aside b {
+            font-size: 26px;
+        }
+    }
+</style>

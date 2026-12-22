@@ -1,12 +1,14 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { calendarPage, teamPage } from '../i18n/paths';
+import { calendarPage, newsPage, teamPage } from '../i18n/paths';
 import { languages, messages } from '../i18n';
 
 const locale = Astro.currentLocale;
 const path = Astro.url.pathname.includes('/equips/')
     ? teamPage(Astro.params.team)
-    : Astro.url.pathname.endsWith('/' + calendarPage)
+    : Astro.url.pathname.includes('/actualitat/')
+      ? newsPage(Astro.params.story)
+      : Astro.url.pathname.endsWith('/' + calendarPage)
       ? calendarPage
       : '';
 const { language } = messages(locale);

@@ -45,9 +45,9 @@ const items = [
     'sponsors',
 ] as const;
 const targets: Record<string, string> = {
-    home: 'inici',
-    news: 'actualitat',
-    sponsors: 'patrocinadors',
+    home: urls.homeSection('inici'),
+    news: urls.news(),
+    sponsors: urls.homeSection('patrocinadors'),
 };
 ---
 
@@ -88,7 +88,7 @@ const targets: Record<string, string> = {
                             <DiagonalArrow />
                         </button>
                     ) : (
-                        <a href={urls.homeSection(targets[title])}>
+                        <a href={targets[title]}>
                             {t[title]}
                         </a>
                     )
