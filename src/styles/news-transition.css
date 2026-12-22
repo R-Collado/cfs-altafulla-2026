@@ -1,0 +1,43 @@
+/* Only the archive and article pages opt into cross-document transitions. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(root) {
+        animation: none;
+    }
+
+    /* Uncover black beneath the old page, then reveal the new page from below. */
+    ::view-transition-image-pair(root) {
+        background: #101010;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation-timing-function: cubic-bezier(0.68, 0, 0.19, 1);
+        animation-fill-mode: both;
+    }
+
+    ::view-transition-old(root) {
+        animation-name: news-cover;
+        animation-duration: 395ms;
+    }
+
+    ::view-transition-new(root) {
+        animation-name: news-uncover;
+        animation-delay: 395ms;
+        animation-duration: 460ms;
+    }
+
+    @keyframes news-cover {
+        from { clip-path: inset(0); }
+        to { clip-path: inset(0 0 100%); }
+    }
+
+    @keyframes news-uncover {
+        from { clip-path: inset(100% 0 0); }
+        to { clip-path: inset(0); }
+    }
+}

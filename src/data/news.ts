@@ -1,17 +1,10 @@
 import type { ImageMetadata } from 'astro';
-import celebration from '../assets/images/celebration.webp';
-import kit from '../assets/images/kit.webp';
-import training from '../assets/images/training.webp';
-import huddle from '../assets/images/hero-huddle.webp';
+import group from '../assets/images/teams/group.webp';
+import firstTeam from '../assets/images/teams/team-a.webp';
 import type { languages } from '../i18n';
 import { teams } from './teams';
 
 type Localized = Record<keyof typeof languages, string>;
-
-export const categories = [
-    ...teams.map(({ id, name }) => ({ id, name })),
-    { id: 'club', name: { ca: 'Club', es: 'Club', en: 'Club' } },
-];
 
 interface Story {
     id: string;
@@ -21,183 +14,153 @@ interface Story {
     photo?: ImageMetadata;
     focusY?: number;
     result?: {
-        round: number;
+        round?: number;
         home: string;
         away: string;
         score: [number, number];
     };
     lead: Localized;
-    body: Localized;
-    heading: Localized;
-    closing: Localized;
+    paragraphs: {
+        text: Localized;
+        source?: { name: string; url: string };
+    }[];
+    closing?: Localized;
 }
 
 const articles: Story[] = [
     {
-        id: 'golejada-a-casa',
+        id: 'el-club-creix-amb-dos-nous-equips',
         title: {
-            ca: 'Golejada a casa per seguir líders (5–0)',
-            es: 'Goleada en casa para seguir líderes (5–0)',
-            en: 'A 5–0 home win keeps us top',
+            ca: 'El club creix amb dos nous equips',
+            es: 'El club crece con dos nuevos equipos',
+            en: 'The club grows with two new teams',
+        },
+        categoryId: 'club',
+        date: '2026-09-30',
+        photo: group,
+        focusY: 40,
+        lead: {
+            ca: 'El Club Futsal Altafulla enceta la temporada 2026/27 amb la incorporació del Sènior B i el Juvenil.',
+            es: 'El Club Futsal Altafulla arranca la temporada 2026/27 con la incorporación del Sénior B y el Juvenil.',
+            en: 'Club Futsal Altafulla kicks off the 2026/27 season with two new sides, Senior B and the U19s.',
+        },
+        paragraphs: [
+            {
+                text: {
+                    ca: 'Quan vam començar aquesta aventura l’any 2024, teníem molt clar que volíem fer créixer el futbol sala al nostre poble. Dos anys després, fem un pas més en aquesta direcció.',
+                    es: 'Cuando empezamos esta aventura en 2024, teníamos muy claro que queríamos hacer crecer el fútbol sala en nuestro pueblo. Dos años después, damos un paso más en esa dirección.',
+                    en: 'When we started out in 2024, we knew we wanted to help futsal grow in our town. Two years on, we’re taking another step towards that goal.',
+                },
+            },
+            {
+                text: {
+                    ca: 'Aquesta temporada, el club passa d’un a tres equips amb la creació del Sènior B i el Juvenil, que acompanyaran el primer equip en el seu debut a Primera Catalana.',
+                    es: 'Esta temporada, el club pasa de uno a tres equipos con la creación del Sénior B y el Juvenil, que acompañarán al primer equipo en su debut en Primera Catalana.',
+                    en: 'This season, we’re growing from one team to three. Senior B and the U19s join the club as the first team makes its debut in Primera Catalana.',
+                },
+                source: {
+                    name: 'altafullaradio.cat',
+                    url: 'https://altafullaradio.cat/esport/el-juvenil-del-cfs-altafulla-ja-coneix-el-calendari-de-segona-divisio_n11920',
+                },
+            },
+            {
+                text: {
+                    ca: 'Amb la incorporació del filial, volem donar continuïtat a més jugadors dins del club. Amb el Juvenil, posem la primera pedra del nostre futbol sala formatiu i obrim les portes a una nova generació de jugadors.',
+                    es: 'Con la incorporación del filial, queremos dar continuidad a más jugadores dentro del club. Con el Juvenil, ponemos la primera piedra de nuestro fútbol sala formativo y abrimos las puertas a una nueva generación de jugadores.',
+                    en: 'Our new reserve side will give more players the chance to keep playing for the club. The U19s mark the start of our youth programme, opening the door to a new generation of players.',
+                },
+            },
+            {
+                text: {
+                    ca: 'Ens espera una temporada plena de reptes, aprenentatges i, sobretot, molta il·lusió.',
+                    es: 'Nos espera una temporada llena de retos, aprendizajes y, sobre todo, mucha ilusión.',
+                    en: 'We’ve got a season of challenges ahead, plenty to learn and, above all, so much to look forward to.',
+                },
+            },
+        ],
+        closing: {
+            ca: 'Tres equips. Un mateix escut. Un poble. Un club.',
+            es: 'Tres equipos. Un mismo escudo. Un pueblo. Un club.',
+            en: 'Three teams. One crest. One town. One club.',
+        },
+    },
+    {
+        id: 'campions-de-lliga',
+        title: {
+            ca: 'Campions de lliga!',
+            es: '¡Campeones de liga!',
+            en: 'League champions!',
         },
         categoryId: 'primer-equip',
-        date: '2026-09-08',
-        photo: celebration,
-        focusY: 12,
+        date: '2026-05-11',
+        photo: firstTeam,
+        focusY: 13,
         result: {
-            round: 3,
             home: 'CFS Altafulla',
-            away: 'CFS Valls',
-            score: [5, 0],
+            away: 'Torredembarra Futsal CE',
+            score: [12, 1],
         },
         lead: {
-            ca: 'Dos gols abans del descans i tres a la represa van fer vibrar el Pavelló Municipal d’Altafulla.',
-            es: 'Dos goles antes del descanso y tres en la segunda parte hicieron vibrar el Pabellón Municipal de Altafulla.',
-            en: 'Two goals before the break and three more in the second half brought the home crowd to its feet.',
+            ca: 'El Club Futsal Altafulla es proclama campió de lliga i aconsegueix l’ascens a Primera Catalana en la seva segona temporada d’història.',
+            es: 'El Club Futsal Altafulla se proclama campeón de liga y consigue el ascenso a Primera Catalana en la segunda temporada de su historia.',
+            en: 'In only its second season, Club Futsal Altafulla has won the league and earned promotion to Primera Catalana.',
         },
-        body: {
-            ca: 'El primer gol va arribar en una jugada assajada. Una passada curta a la sortida d’un córner va obrir un passadís fins al segon pal, on ja esperava el nostre pivot.',
-            es: 'El primer gol llegó en una jugada ensayada. Un pase corto en un córner abrió un pasillo al segundo palo, donde ya esperaba nuestro pívot.',
-            en: 'The opener came straight from the training court. A short corner opened a passing lane to the far post, where our pivot was waiting.',
-        },
-        heading: {
-            ca: 'La porteria a zero',
-            es: 'La portería a cero',
-            en: 'Keeping a clean sheet',
-        },
+        paragraphs: [
+            {
+                text: {
+                    ca: 'El que fa dos anys era el somni d’uns nois del poble, avui és una realitat. Després de mesos de treball, esforç i compromís, ens hem proclamat campions del Grup 11 de Segona Catalana.',
+                    es: 'Lo que hace dos años era el sueño de unos chicos del pueblo hoy es una realidad. Después de meses de trabajo, esfuerzo y compromiso, nos hemos proclamado campeones del Grupo 11 de Segunda Catalana.',
+                    en: 'Two years ago, this was a dream shared by a few local lads. Today it’s a reality. After months of hard work and dedication, we’ve won Group 11 of Segona Catalana.',
+                },
+            },
+            {
+                text: {
+                    ca: 'I quina millor manera de fer-ho que a casa, davant la nostra afició i amb una victòria contundent per 12-1 en el derbi contra el Torredembarra Futsal CE.',
+                    es: 'Y qué mejor manera de hacerlo que en casa, ante nuestra afición y con una victoria contundente por 12-1 en el derbi contra el Torredembarra Futsal CE.',
+                    en: 'What better way to win it than at home, in front of our fans, with a resounding 12–1 derby victory over Torredembarra Futsal CE?',
+                },
+                source: {
+                    name: 'altafullaradio.cat',
+                    url: 'https://altafullaradio.cat/esport/el-cfs-altafulla-goleja-al-torredembarra-futsal-i-es-proclama-campio-de-lliga-12-1_n11538',
+                },
+            },
+            {
+                text: {
+                    ca: 'Aquest títol és de tots. Dels jugadors, del cos tècnic, dels patrocinadors i, sobretot, de totes les persones que ens heu acompanyat des del primer dia.',
+                    es: 'Este título es de todos. De los jugadores, del cuerpo técnico, de los patrocinadores y, sobre todo, de todas las personas que nos habéis acompañado desde el primer día.',
+                    en: 'This title belongs to everyone. To the players, the coaching staff, the sponsors and, above all, everyone who’s been with us from day one.',
+                },
+            },
+            {
+                text: {
+                    ca: 'Gràcies per creure en aquest projecte quan tot just començava.',
+                    es: 'Gracias por creer en este proyecto cuando apenas empezaba.',
+                    en: 'Thank you for believing in this club when we were just getting started.',
+                },
+            },
+        ],
         closing: {
-            ca: 'Amb el 4–0, el Valls va apostar pel porter jugador. Dues aturades seguides van evitar el gol visitant i, a la contra, vam sentenciar el partit amb el cinquè.',
-            es: 'Con el 4–0, el Valls apostó por el portero jugador. Dos paradas seguidas evitaron el gol visitante y a la contra sentenciamos el partido con el quinto.',
-            en: 'Four down, Valls brought on a flying goalkeeper. Two quick saves kept the visitors out before we broke away to score our fifth.',
-        },
-    },
-    {
-        id: 'nova-equipacio',
-        title: {
-            ca: 'La nova equipació del club',
-            es: 'La nueva equipación del club',
-            en: 'The club’s new kit',
-        },
-        categoryId: 'club',
-        date: '2026-09-02',
-        photo: kit,
-        lead: {
-            ca: 'El groc torna a ser protagonista de la samarreta que vestiran els tres equips aquesta temporada.',
-            es: 'El amarillo vuelve a ser protagonista de la camiseta que vestirán los tres equipos esta temporada.',
-            en: 'Yellow takes centre stage on the new shirts all three squads will wear this season.',
-        },
-        body: {
-            ca: 'Al vestidor, cada jugador ha trobat la seva samarreta penjada al lloc de sempre. El primer que hem fet ha estat girar-les per veure els dorsals.',
-            es: 'En el vestuario, cada jugador encontró su camiseta en su sitio habitual. Lo primero fue darles la vuelta para ver los dorsales.',
-            en: 'Each player found a shirt hanging in their usual spot in the dressing room. The first thing everyone did was turn them around to check the numbers.',
-        },
-        heading: {
-            ca: 'L’estrena a casa',
-            es: 'El estreno en casa',
-            en: 'A home debut',
-        },
-        closing: {
-            ca: 'Els tres equips es faran la primera foto amb la nova equipació al pavelló. Si teniu una samarreta groga, porteu-la i afegiu-vos a la foto de família!',
-            es: 'Los tres equipos se harán la primera foto con la nueva equipación en el pabellón. Si tenéis una camiseta amarilla, ¡traedla para la foto de familia!',
-            en: 'All three squads will gather at the pavilion for their first photo in the new kit. Bring a yellow shirt and join us for the club photo!',
-        },
-    },
-    {
-        id: 'repte-juvenil',
-        title: {
-            ca: 'El Juvenil afronta un nou repte a la lliga',
-            es: 'El Juvenil afronta un nuevo reto en la liga',
-            en: 'U19s face a new league challenge',
-        },
-        categoryId: 'juvenil',
-        date: '2026-08-29',
-        photo: training,
-        lead: {
-            ca: 'El Juvenil prepara el debut a la lliga amb dues sessions dedicades a sortir de la pressió.',
-            es: 'El Juvenil prepara el debut en la liga con dos sesiones dedicadas a salir de la presión.',
-            en: 'The U19s are preparing for their league opener with two sessions on beating the press.',
-        },
-        body: {
-            ca: 'La pista s’ha dividit en tres zones. Per avançar, calia trobar un company lliure abans que arribés el segon defensor.',
-            es: 'La pista se dividió en tres zonas. Para avanzar había que encontrar a un compañero libre antes de que llegara el segundo defensor.',
-            en: 'The coaches split the court into three zones. To advance, players had to pick out a free teammate before a second defender arrived.',
-        },
-        heading: {
-            ca: 'Un últim assaig',
-            es: 'Un último ensayo',
-            en: 'One last rehearsal',
-        },
-        closing: {
-            ca: 'Dissabte posarem a prova les sortides de pilota en un amistós a casa. La graderia estarà oberta a les famílies.',
-            es: 'El sábado pondremos a prueba la salida de balón en un amistoso en casa. La grada estará abierta a las familias.',
-            en: 'Saturday’s home friendly will give the squad a chance to put those passing patterns to the test. Families are welcome in the stands.',
-        },
-    },
-    {
-        id: 'temporada-senior-b',
-        title: {
-            ca: 'El Sènior B prepara la nova temporada',
-            es: 'El Sénior B prepara la nueva temporada',
-            en: 'Senior B prepare for the new season',
-        },
-        categoryId: 'senior-b',
-        date: '2026-08-25',
-        photo: huddle,
-        lead: {
-            ca: 'El Sènior B torna a la pista amb quatre cares noves i dos amistosos al calendari.',
-            es: 'El Sénior B vuelve a la pista con cuatro caras nuevas y dos amistosos en el calendario.',
-            en: 'Senior B return to the court with four new faces and two friendlies on the calendar.',
-        },
-        body: {
-            ca: 'Després de les presentacions, la primera sessió ha començat amb partits curts de tres contra tres. Cada cinc minuts canviàvem de companys.',
-            es: 'Tras las presentaciones, la primera sesión empezó con partidos cortos de tres contra tres. Cada cinco minutos cambiábamos de compañeros.',
-            en: 'After introductions, the first session began with short three-a-side games. Every five minutes the players switched teammates.',
-        },
-        heading: {
-            ca: 'Els primers minuts',
-            es: 'Los primeros minutos',
-            en: 'First minutes together',
-        },
-        closing: {
-            ca: 'El primer amistós serà a Altafulla. El segon ens portarà a jugar fora abans de començar la lliga.',
-            es: 'El primer amistoso será en Altafulla. El segundo nos llevará fuera de casa antes del inicio de la liga.',
-            en: 'The first friendly will be in Altafulla. The squad will then head away for a final game before the league starts.',
-        },
-    },
-    {
-        id: 'tarda-de-club',
-        categoryId: 'club',
-        date: '2026-08-20',
-        title: {
-            ca: 'Una tarda per fer club',
-            es: 'Una tarde para hacer club',
-            en: 'An afternoon together',
-        },
-        lead: {
-            ca: 'Aquest dissabte, els tres equips del CFS Altafulla compartiran pista amb les famílies i l’afició.',
-            es: 'Este sábado, los tres equipos del CFS Altafulla compartirán pista con las familias y la afición.',
-            en: 'This Saturday, all three CFS Altafulla teams will share the court with families and supporters.',
-        },
-        body: {
-            ca: 'Quan el Juvenil acaba d’entrenar, els sèniors tot just arriben al pavelló. Sovint només hi ha temps per saludar-se a la porta. Dissabte volem que tothom es pugui quedar una estona més.',
-            es: 'Cuando el Juvenil termina de entrenar, los séniors acaban de llegar al pabellón. A menudo solo hay tiempo para saludarse en la puerta. El sábado queremos quedarnos un rato más.',
-            en: 'As the U19s finish training, the senior players are just arriving. Most days there’s only time to say hello at the door. On Saturday we can stay a little longer.',
-        },
-        heading: {
-            ca: 'Ens trobem al pavelló',
-            es: 'Nos vemos en el pabellón',
-            en: 'Meet us at the pavilion',
-        },
-        closing: {
-            ca: 'Obrirem les portes a les 17 h. El Juvenil serà el primer a sortir a la pista. Després serà el torn del Sènior B i del primer equip.',
-            es: 'Abriremos las puertas a las 17 h. El Juvenil será el primero en salir a la pista. Después será el turno del Sénior B y del primer equipo.',
-            en: 'Doors open at 5 pm. The U19s will take the court first, followed by Senior B and the first team.',
+            ca: 'Som campions. Som de Primera. Som l’Altafulla.',
+            es: 'Somos campeones. Somos de Primera. Somos el Altafulla.',
+            en: 'We’re champions. We’re in Primera. We’re Altafulla.',
         },
     },
 ];
 
-export const stories = articles.map((article) => ({
-    ...article,
-    category: categories.find((category) => category.id === article.categoryId)!
-        .name,
-}));
+const allCategories = [
+    ...teams.map(({ id, name }) => ({ id, name })),
+    { id: 'club', name: { ca: 'Club', es: 'Club', en: 'Club' } },
+];
+
+export const categories = allCategories.filter((category) =>
+    articles.some((article) => article.categoryId === category.id)
+);
+
+export const stories = articles
+    .toSorted((a, b) => b.date.localeCompare(a.date))
+    .map((article) => ({
+        ...article,
+        category: categories.find(
+            (category) => category.id === article.categoryId
+        )!.name,
+    }));
