@@ -5,8 +5,7 @@ import Club from '../../components/Club.astro';
 import ClubGallery from '../../components/ClubGallery.astro';
 import RollingButton from '../../components/RollingButton.astro';
 import DiagonalArrow from '../../components/DiagonalArrow.astro';
-import friends from '../../assets/images/celebration.webp';
-import pavilion from '../../assets/images/pavilion.webp';
+import shirt from '../../assets/images/shirt-photo.webp';
 import { localeCode, messages } from '../../i18n';
 import { club } from '../../i18n/club';
 import { localeParams, linksFor } from '../../i18n/paths';
@@ -29,7 +28,14 @@ const urls = linksFor(locale, Astro.url.pathname);
                     {copy.history[0]} <br />
                     {copy.history[1]}
                 </h2>
-                <Image class="friends" src={friends} alt="" loading="lazy" />
+                <Image
+                    class="history-photo"
+                    src={shirt}
+                    alt=""
+                    loading="lazy"
+                    widths={[360, 640, 960, 1280]}
+                    sizes="auto, (max-width: 700px) 90vw, 32vw"
+                />
             </div>
             <div class="timeline">
                 {copy.milestones.map(([year, text]) => (
@@ -53,7 +59,6 @@ const urls = linksFor(locale, Astro.url.pathname);
         </section>
         <ClubGallery />
         <section id="installacions">
-            <Image class="court" src={pavilion} alt="" loading="lazy" />
             <div class="row">
                 <h2>{t.venue}</h2>
                 <RollingButton
@@ -125,9 +130,9 @@ const urls = linksFor(locale, Astro.url.pathname);
         width: 100%;
         object-fit: cover;
     }
-    .friends {
-        aspect-ratio: 1.42;
-        filter: grayscale(1);
+    .history-photo {
+        width: 80%;
+        aspect-ratio: 4 / 5;
     }
     .timeline {
         border-left: 1px solid #777;
@@ -209,11 +214,7 @@ const urls = linksFor(locale, Astro.url.pathname);
     }
     #installacions {
         border-top: 1px solid #ccc;
-        padding: 4vw 5vw 0;
-    }
-    .court {
-        aspect-ratio: 3.65;
-        object-position: center 65%;
+        padding-inline: 5vw;
     }
     .row {
         display: flex;
@@ -259,8 +260,8 @@ const urls = linksFor(locale, Astro.url.pathname);
             padding: 0;
             gap: 26px;
         }
-        .friends {
-            aspect-ratio: 1.7;
+        .history-photo {
+            width: 100%;
         }
         .timeline {
             margin-top: 32px;
@@ -291,13 +292,7 @@ const urls = linksFor(locale, Astro.url.pathname);
         .value p {
             margin-top: 7px;
         }
-        .court {
-            aspect-ratio: 2;
-        }
-        #installacions {
-            padding-top: 26px;
-        }
-        .row,
+            .row,
         .row + .row {
             align-items: start;
             flex-direction: column;

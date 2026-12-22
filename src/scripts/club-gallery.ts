@@ -1,57 +1,64 @@
-const gallery = document.querySelector<HTMLElement>('#galeria')!;
-const frames = Array.from(
-    gallery.querySelectorAll<HTMLButtonElement>('.frame')
-);
-const dialog = gallery.querySelector('dialog')!;
-const preview = dialog.querySelector<HTMLElement>('.preview')!;
-const title = dialog.querySelector('#photo-title')!;
-const counter = gallery.querySelector('[data-counter]')!;
-const caption = gallery.querySelector('[data-caption]')!;
-let current = 0;
+const gallery = document.querySelector<HTMLElement>('#galeria');
+if (gallery) initGallery(gallery);
 
-function show(index: number) {
-    current = (index + frames.length) % frames.length;
-    frames.forEach((frame, i) => {
-        const slot = (i - current + frames.length) % frames.length;
-        frame.hidden = slot >= 3;
-        frame.dataset.slot = String(slot);
-    });
-    const image = frames[current].querySelector('img')!;
-    counter.textContent = [current + 1, frames.length]
-        .map((n) => String(n).padStart(2, '0'))
-        .join(' / ');
-    caption.textContent = image.alt;
-    if (dialog.open) {
+function initGallery(gallery: HTMLElement) {
+    const frames = Array.from(
+        gallery.querySelectorAll<HTMLButtonElement>('.frame')
+    );
+    const dialog = gallery.querySelector('dialog')!;
+    const preview = dialog.querySelector<HTMLElement>('.preview')!;
+    const pages = Array.from(gallery.querySelectorAll<HTMLElement>('.shots'));
+    const number = gallery.querySelector('[data-page]');
+    let page = 0;
+    let current = 0;
+
+    function selectPage(index: number) {
+        pages[page].hidden = true;
+        page = (index + pages.length) % pages.length;
+        pages[page].hidden = false;
+        if (number) number.textContent = String(page + 1);
+    }
+
+    gallery
+        .querySelectorAll<HTMLButtonElement>('.pager [data-step]')
+        .forEach((button) => {
+            button.onclick = () =>
+                selectPage(page + Number(button.dataset.step));
+        });
+
+    function show(index: number) {
+        current = (index + frames.length) % frames.length;
+        const image = frames[current].querySelector('img')!;
         const enlarged = image.cloneNode() as HTMLImageElement;
-        enlarged.sizes = '90vw';
+        enlarged.removeAttribute('style');
+        const ratio = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+        enlarged.sizes = `min(90vw, ${68 * ratio}vh)`;
         enlarged.loading = 'eager';
         preview.replaceChildren(enlarged);
-        title.textContent = image.alt;
     }
-}
 
-frames.forEach((frame, i) => {
-    frame.onclick = () => {
-        dialog.showModal();
-        show(i);
+    frames.forEach((frame, i) => {
+        frame.onclick = () => {
+            show(i);
+            dialog.showModal();
+        };
+    });
+    dialog
+        .querySelectorAll<HTMLButtonElement>('[data-step]')
+        .forEach((button) => {
+            button.onclick = () => show(current + Number(button.dataset.step));
+        });
+    dialog.onkeydown = (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
     };
-});
-gallery.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
-    button.onclick = () => show(current + Number(button.dataset.step));
-});
-gallery.onkeydown = (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    show(current + (event.key === 'ArrowRight' ? 1 : -1));
-    if (
-        !dialog.open &&
-        event.target instanceof Element &&
-        event.target.closest('.frame')
-    ) {
+    dialog.onclose = () => {
+        preview.replaceChildren();
+        const target = pages.findIndex((group) =>
+            group.contains(frames[current])
+        );
+        if (target !== page) selectPage(target);
         frames[current].focus({ preventScroll: true });
-    }
-};
-dialog.onclose = () => {
-    preview.replaceChildren();
-    frames[current].focus({ preventScroll: true });
-};
+    };
+}

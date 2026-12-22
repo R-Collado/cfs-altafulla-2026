@@ -2,69 +2,87 @@
 import { Image } from 'astro:assets';
 import { localeCode, messages } from '../i18n';
 import { club } from '../i18n/club';
-import huddle from '../assets/images/hero-huddle.webp';
-import friends from '../assets/images/celebration.webp';
-import kit from '../assets/images/kit.webp';
-import training from '../assets/images/training.webp';
-import youth from '../assets/images/teams/juvenil.webp';
+import type { ImageMetadata } from 'astro';
 
 const locale = localeCode(Astro.currentLocale);
 const copy = club[locale];
-const photos = [huddle, friends, kit, training, youth];
+const images = import.meta.glob<ImageMetadata>(
+    '../assets/images/gallery/*.{jpg,jpeg,webp,png,avif,JPG,JPEG,WEBP,PNG,AVIF}',
+    { eager: true, import: 'default' }
+);
+const order = new Intl.Collator('en', { numeric: true });
+const descriptions: Record<string, string> = copy.descriptions;
+// Vertical focal points for portraits cropped into shorter frames.
+const focus: Record<string, string> = {
+    '04': '75%',
+    '07': '22%',
+    '08': '22%',
+    '09': '65%',
+};
+const photos = Object.entries(images)
+    .sort(([a], [b]) => order.compare(a, b))
+    .map(([path, photo], index) => {
+        const name = path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'));
+        const alt = descriptions[name] ?? `${copy.photo} ${index + 1}`;
+        return { photo, alt, position: focus[name] };
+    });
+const pageSize = 3;
+const pages = Array.from({ length: Math.ceil(photos.length / pageSize) }, (_, i) =>
+    photos.slice(i * pageSize, (i + 1) * pageSize)
+);
 ---
 
-<section id="galeria" aria-labelledby="gallery-title">
-    <div class="row">
-        <h2 id="gallery-title">{copy.gallery}</h2>
+{photos.length > 0 && (
+    <section id="galeria" aria-labelledby="gallery-title">
         <div class="controls">
-            <span data-counter aria-live="polite">
-                01 / {String(photos.length).padStart(2, '0')}
-            </span>
-            <button aria-label={copy.previous} data-step="-1">
-                ←
-            </button>
-            <button aria-label={copy.next} data-step="1">
-                →
-            </button>
+            <h2 id="gallery-title">{copy.gallery}</h2>
+            {pages.length > 1 && (
+                <div class="pager">
+                    <span aria-live="polite" aria-atomic="true">
+                        <span data-page>1</span> / {pages.length}
+                    </span>
+                    <button aria-label={copy.previousPage} data-step="-1">←</button>
+                    <button aria-label={copy.nextPage} data-step="1">→</button>
+                </div>
+            )}
         </div>
-    </div>
-    <div class="shots">
-        {photos.map((photo, i) => (
-            <button
-                class="frame"
-                data-slot={i}
-                hidden={i >= 3}
-                aria-haspopup="dialog"
-                aria-label={copy.enlarge + ' · ' + copy.captions[i]}
-            >
-                <Image
-                    src={photo}
-                    alt={copy.captions[i]}
-                    loading="lazy"
-                    widths={[360, 640, 960, 1280, 1600]}
-                    sizes="(max-width:700px) 81vw, 57vw"
-                    class:list={{ monochrome: photo === friends }}
-                />
-            </button>
+        {pages.map((page, index) => (
+            <div class="shots" hidden={index !== 0}>
+                {page.map(({ photo, alt, position }, i) => (
+                    <button
+                        class="frame"
+                        aria-haspopup="dialog"
+                        aria-label={`${copy.enlarge} ${index * pageSize + i + 1} · ${alt}`}
+                    >
+                        <Image
+                            src={photo}
+                            style={position && `object-position: center ${position}`}
+                            alt={alt}
+                            loading="lazy"
+                            widths={[360, 640, 960, 1280, 1600]}
+                            sizes="auto, (max-width: 700px) 50vw, 36vw"
+                            class:list={{ landscape: photo.width > photo.height }}
+                        />
+                    </button>
+                ))}
+            </div>
         ))}
-    </div>
-    <p data-caption>{copy.captions[0]}</p>
-    <dialog aria-labelledby="photo-title" data-lenis-prevent>
-        <form method="dialog">
-            <button class="close">{messages(locale).close} ×</button>
-        </form>
-        <div class="preview"></div>
-        <div class="controls">
-            <button aria-label={copy.previous} data-step="-1">
-                ←
-            </button>
-            <span id="photo-title" aria-live="polite"></span>
-            <button aria-label={copy.next} data-step="1">
-                →
-            </button>
-        </div>
-    </dialog>
-</section>
+        <dialog aria-labelledby="gallery-title" data-lenis-prevent>
+            <form method="dialog">
+                <button class="close">{messages(locale).close} ×</button>
+            </form>
+            <div class="preview" aria-live="polite"></div>
+            <div class="controls">
+                <button aria-label={copy.previous} data-step="-1">
+                    ←
+                </button>
+                <button aria-label={copy.next} data-step="1">
+                    →
+                </button>
+            </div>
+        </dialog>
+    </section>
+)}
 <script src="../scripts/club-gallery.ts"></script>
 
 <style>
@@ -72,17 +90,13 @@ const photos = [huddle, friends, kit, training, youth];
         padding: 3vw 5vw 4vw;
         scroll-margin-top: clamp(90px, 10vw, 190px);
     }
-    .row,
     .controls {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
-    .row {
-        gap: 20px;
-        padding: 2.5vw 0;
-    }
     h2 {
+        padding: 2.5vw 0;
         font:
             700 clamp(34px, 5vw, 120px)/0.95 'Barlow Condensed',
             sans-serif;
@@ -108,69 +122,44 @@ const photos = [huddle, friends, kit, training, youth];
         background: var(--yellow);
         color: var(--ink);
     }
-    span,
-    p {
-        font:
-            14px ui-monospace,
-            monospace;
-        text-transform: uppercase;
+    .pager {
+        display: flex;
+        align-items: center;
+        font: 14px monospace;
+        white-space: nowrap;
     }
-    [data-counter] {
-        margin-right: 16px;
+    .pager > span {
+        margin-right: 1em;
     }
-    p {
-        margin-top: -7vw;
-        padding-bottom: 7vw;
-        width: 48%;
-    }
-    .shots {
-        position: relative;
-        height: 48vw;
+    .shots:not([hidden]) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2vw;
+        height: 39vw;
     }
     .frame {
-        position: absolute;
-        box-shadow: 0 0 0 0.65vw var(--paper);
-        background: var(--ink);
+        width: 35vw;
+        aspect-ratio: 1;
+    }
+    .frame:nth-child(2) {
+        width: 26vw;
+        aspect-ratio: 2 / 3;
+    }
+    .frame:nth-child(3) {
+        width: 25vw;
+        aspect-ratio: 4 / 5;
     }
     .frame img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center 35%;
     }
-    .monochrome {
-        filter: grayscale(1);
-    }
-    [data-slot='0'] {
-        width: 63%;
-        height: 72%;
-        left: 0;
-        top: 7%;
-    }
-    [data-slot='0']::after {
-        content: '↗';
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        padding: 14px;
-        font: 24px Arial;
-        background: var(--yellow);
-    }
-    [data-slot='1'] {
-        width: 29%;
-        height: 66%;
-        right: 0;
-        top: 0;
-        z-index: 1;
-    }
-    [data-slot='2'] {
-        width: 32%;
-        height: 45%;
-        right: 14%;
-        bottom: 0;
-        z-index: 2;
-    }
-    .frame:is(:hover, :focus-visible) {
-        z-index: 3;
+    .frame img.landscape {
+        object-fit: contain;
+        object-position: center;
     }
     @media (prefers-reduced-motion: no-preference) {
         .frame {
@@ -212,49 +201,37 @@ const photos = [huddle, friends, kit, training, youth];
         section {
             padding-block: 30px;
         }
-        .row {
-            padding: 0 0 26px;
-            gap: 5px;
-        }
         h2 {
-            font-size: 8vw;
-        }
-        [data-counter] {
-            font-size: 10px;
-            margin-right: 6px;
-            white-space: nowrap;
-        }
-        .shots {
-            height: 92vw;
-        }
-        .frame {
-            box-shadow: 0 0 0 1.2vw var(--paper);
-        }
-        [data-slot='0'] {
-            width: 90%;
-            height: 51%;
-            top: 0;
-        }
-        [data-slot='1'] {
-            width: 40%;
-            height: 50%;
-            top: 39%;
-        }
-        [data-slot='2'] {
-            width: 51%;
-            height: 36%;
-            right: 46%;
-        }
-        [data-slot='0']::after {
-            left: 0;
-            right: auto;
-            padding: 9px;
-            font-size: 16px;
-        }
-        p {
-            margin-top: 14px;
             padding: 0;
+            font-size: 7vw;
+        }
+        .pager {
+            font-size: 11px;
+        }
+        .shots:not([hidden]) {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 52vw 36vw;
+            grid-template-rows: 1fr 1fr;
+            height: 78vw;
+        }
+        .shots .frame {
             width: 100%;
+            height: 100%;
+            min-height: 0;
+            aspect-ratio: auto;
+        }
+        .frame:first-child {
+            grid-row: span 2;
+        }
+        .frame:only-child {
+            grid-column: span 2;
+            width: 52vw;
+            justify-self: center;
+        }
+        .frame:nth-child(2):last-child {
+            grid-row: span 2;
+            height: 54vw;
         }
         dialog {
             padding: 12px;
