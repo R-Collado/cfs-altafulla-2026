@@ -7,3 +7,4 @@ import './news';
 import './sponsors';
 import './contact';
 import './team-picker';
+import './fixtures';

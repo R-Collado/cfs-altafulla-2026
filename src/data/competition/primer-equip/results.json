@@ -1,0 +1,110 @@
+[
+  {
+    "matchday": 1,
+    "date": "2026-09-26",
+    "time": "19:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "CFS REUS A",
+    "homeScore": 8,
+    "awayScore": 3,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-1/futsal-altafulla-a-as1-vs-cfs-reus-a-as1"
+  },
+  {
+    "matchday": 2,
+    "date": "2026-10-31",
+    "time": "19:00",
+    "home": "FS MONTBRIO CA A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 6,
+    "awayScore": 6,
+    "venue": "PAVELLÓ MPAL. MONTBRIÓ",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-2/fs-montbrio-ca-a-as1-vs-futsal-altafulla-a-as1"
+  },
+  {
+    "matchday": 3,
+    "date": "2026-10-10",
+    "time": "20:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "FUTSALPAX TARRAGONA CE A",
+    "homeScore": 9,
+    "awayScore": 1,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-3/futsal-altafulla-a-as1-vs-futsalpax-tarragona-ce-a-as1"
+  },
+  {
+    "matchday": 4,
+    "date": "2026-10-17",
+    "time": "18:45",
+    "home": "PRETENSADOS ARNAL BATEA CFS A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 4,
+    "awayScore": 5,
+    "venue": "PAVELLÓ MPAL. DE BATEA",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-4/pretensados-arnal-batea-cfs-a-as1-vs-futsal-altafulla-a-as1"
+  },
+  {
+    "matchday": 5,
+    "date": "2026-10-24",
+    "time": "19:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "CFS VANDELLÒS A",
+    "homeScore": 10,
+    "awayScore": 0,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-5/futsal-altafulla-a-as1-vs-cfs-vandellos-a-as1"
+  },
+  {
+    "matchday": 6,
+    "date": "2026-11-07",
+    "time": "19:30",
+    "home": "FUTBOL SALA FLIX A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 2,
+    "awayScore": 6,
+    "venue": "PAVELLÓ MPAL. DE FLIX",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-6/futbol-sala-flix-a-as1-vs-futsal-altafulla-a-as1"
+  },
+  {
+    "matchday": 7,
+    "date": "2026-11-15",
+    "time": "19:00",
+    "home": "LA POBLA MAFUMET FUNDACIÓ PEF A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 5,
+    "awayScore": 5,
+    "venue": "PAVELLÓ MPAL. DE LA POBLA DE MAFUMET",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-7/la-pobla-mafumet-fundacio-pef-a-as1-vs-futsal-altafulla-a-as1"
+  },
+  {
+    "matchday": 8,
+    "date": "2026-11-21",
+    "time": "19:00",
+    "home": "FUTSAL ALTAFULLA A",
+    "away": "PUERTAS MORENO CFS VENDRELL A",
+    "homeScore": 6,
+    "awayScore": 3,
+    "venue": "PAVELLÓ MPAL. D´ALTAFULLA",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-8/futsal-altafulla-a-as1-vs-puertas-moreno-cfs-vendrell-a-as1"
+  },
+  {
+    "matchday": 9,
+    "date": "2026-12-12",
+    "time": "18:00",
+    "home": "CFS LA PRESENTACIÓ REUS A",
+    "away": "FUTSAL ALTAFULLA A",
+    "homeScore": 4,
+    "awayScore": 8,
+    "venue": "PAVELLÓ CE JOAN SIROLLA",
+    "status": "finished",
+    "url": "https://www.fcf.cat/partit/2026-2027/lliga-primera-divisio-catalana-futbol-sala/tgn-gr-9/jornada-9/cfs-la-presentacio-reus-a-as1-vs-futsal-altafulla-a-as1"
+  }
+]
