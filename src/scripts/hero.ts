@@ -20,10 +20,14 @@ if (photo) {
             }
         );
 
+        let active = true;
         photo.decode().then(
-            () => reveal.play(),
-            () => reveal.progress(1)
+            () => active && reveal.play(),
+            () => active && reveal.progress(1)
         );
+        return () => {
+            active = false;
+        };
     });
 
     if (import.meta.hot) {

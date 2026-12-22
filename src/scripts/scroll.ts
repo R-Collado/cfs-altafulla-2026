@@ -1,12 +1,11 @@
+import { gsap } from 'gsap';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { gsap } from 'gsap';
 
-const lenis = new Lenis();
-const tick = (seconds: number) => lenis.raf(seconds * 1000);
+gsap.config({ autoSleep: 15 });
 
-gsap.ticker.add(tick);
-gsap.ticker.lagSmoothing(0);
+// Lenis schedules frames only while smoothing. GSAP can sleep between tweens.
+const lenis = new Lenis({ autoRaf: true });
 
 // Stop any ongoing momentum when the menu or a modal takes over scrolling.
 function syncScrollLock() {
@@ -60,7 +59,6 @@ if (import.meta.hot) {
     import.meta.hot.dispose(() => {
         document.removeEventListener('click', scrollToAnchor);
         overlays.disconnect();
-        gsap.ticker.remove(tick);
         lenis.destroy();
     });
 }

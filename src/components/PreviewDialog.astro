@@ -22,7 +22,16 @@ const { id, title, photo } = Astro.props;
     aria-labelledby={id + '-title'}
     class="m-auto p-6 backdrop:bg-black/65"
 >
-    {photo && <Image src={photo} alt="" class="w-full" loading="lazy" />}
+    {photo && (
+        <Image
+            src={photo}
+            widths={[320, 448, 640, 896, 1344, photo.width]}
+            sizes="min(calc(90vw - 3rem), calc(490px - 3rem))"
+            alt=""
+            class="w-full"
+            loading="lazy"
+        />
+    )}
     <h3 id={id + '-title'} class="my-5">
         {title}
     </h3>

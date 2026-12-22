@@ -8,32 +8,34 @@ const footer = document.querySelector('body > footer')!;
 
 const nav = drawer.querySelector('nav')!;
 const marker = nav.querySelector<HTMLElement>('.menu-marker')!;
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let markedItem: HTMLElement | null = null;
+
+function positionMarker() {
+    if (!markedItem) return;
+    const row = markedItem.getBoundingClientRect();
+    const center =
+        row.top -
+        nav.getBoundingClientRect().top +
+        nav.scrollTop +
+        row.height / 2;
+    marker.style.transform = `translateY(${center}px)`;
+}
 
 function moveMarker(item: HTMLElement | null) {
-    if (!item) {
-        marker.hidden = true;
-        return;
+    if (item === markedItem) return;
+    markedItem = item;
+    if (item) {
+        // Keep one marker in the scrolling nav. CSS retargets in-flight motion.
+        positionMarker();
+        marker.classList.toggle('is-back', item.classList.contains('back'));
     }
-    if (!marker.hidden && marker.parentElement === item) return;
+    marker.hidden = !item;
+}
 
-    // Measure mid-flight so rapid changes continue from the current position.
-    const previous = marker.hidden ? null : marker.getBoundingClientRect();
-    marker.getAnimations().forEach((animation) => animation.cancel());
-    item.append(marker);
-    marker.hidden = false;
-
-    if (!previous || reducedMotion.matches) return;
-    const current = marker.getBoundingClientRect();
-    const x = previous.left - current.left;
-    const y = previous.top - current.top;
-    marker.animate(
-        [
-            { transform: `translate3d(${x}px, ${y}px, 0)` },
-            { transform: 'none' },
-        ],
-        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-    );
+const resize = new ResizeObserver(positionMarker);
+resize.observe(nav);
+if (import.meta.hot) {
+    import.meta.hot.dispose(() => resize.disconnect());
 }
 
 nav.querySelectorAll<HTMLElement>('a, button').forEach((item) => {

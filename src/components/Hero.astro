@@ -67,16 +67,11 @@ const t = messages(Astro.currentLocale);
         class="absolute bottom-[4%] grid justify-items-center gap-1.5 text-sm"
     >
         {t.scroll}
-        <svg
-            aria-hidden="true"
-            class="scroll-arrow size-6 overflow-hidden text-[#ffed00]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-        >
-            <path d="M12 2V22M4 13L12 22L20 13" />
-        </svg>
+        <span class="scroll-arrow size-6 overflow-hidden text-[#ffed00]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2V22M4 13L12 22L20 13" />
+            </svg>
+        </span>
     </a>
 </section>
 
@@ -88,8 +83,11 @@ const t = messages(Astro.currentLocale);
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .scroll-arrow path {
-            animation: scroll-cue 2.5s -0.25s infinite;
+        .scroll-arrow svg {
+            animation: scroll-cue 2.5s -0.25s infinite paused;
+        }
+        .scroll-arrow.in-view svg {
+            animation-play-state: running;
         }
     }
 

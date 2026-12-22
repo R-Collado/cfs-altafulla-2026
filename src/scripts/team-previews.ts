@@ -8,6 +8,9 @@ motion.add(
         const controller = new AbortController();
         const options = { signal: controller.signal };
 
+        let revision = 0;
+        window.addEventListener('resize', () => revision++, options);
+
         const tilts = Array.from({ length: 101 }, (_, i) => (i - 50) / 10);
         let lastTilt: number | undefined;
 
@@ -34,10 +37,23 @@ motion.add(
                 lastTilt = tilt;
             }
 
+            let bounds: DOMRect | undefined;
+            let rowTop = 0;
+            let measuredAt = -1;
+
             function track(event: PointerEvent) {
                 if (event.pointerType === 'touch') return;
 
-                const bounds = row.getBoundingClientRect();
+                const entering = event.type === 'pointerenter';
+                if (entering || !bounds || measuredAt !== revision) {
+                    bounds = row.getBoundingClientRect();
+                    rowTop = bounds.top + window.scrollY;
+                    measuredAt = revision;
+                }
+                // Read before changing classes. pageY accounts for scrolling.
+                const hidden =
+                    entering && getComputedStyle(image).opacity === '0';
+                if (entering) enter();
                 // Map the full row to 53–73% travel around the 65% resting point.
                 const pointerX = (event.clientX - bounds.left) / bounds.width;
                 // Blend in a smoothstep that peaks in sensitivity near the photo.
@@ -46,11 +62,8 @@ motion.add(
                 const progress = pointerX * 0.6 + smooth * 0.4;
                 const x = (progress * 0.2 - 0.12) * bounds.width;
                 const distanceFromCenter =
-                    event.clientY - bounds.top - bounds.height / 2;
+                    event.pageY - rowTop - bounds.height / 2;
                 const y = gsap.utils.clamp(-18, 18, distanceFromCenter * 0.24);
-                const hidden =
-                    event.type === 'pointerenter' &&
-                    getComputedStyle(image).opacity === '0';
                 moveX(x, hidden ? x : undefined);
                 moveY(y, hidden ? y : undefined);
             }
@@ -60,14 +73,7 @@ motion.add(
                 preview.classList.add('is-leaving');
             }
 
-            row.addEventListener(
-                'pointerenter',
-                (event) => {
-                    enter();
-                    track(event);
-                },
-                options
-            );
+            row.addEventListener('pointerenter', track, options);
             row.addEventListener('pointermove', track, options);
             row.addEventListener('pointerleave', leave, options);
             row.addEventListener(
