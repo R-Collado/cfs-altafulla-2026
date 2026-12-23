@@ -1,0 +1,138 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { notices } from '../../../data/notices';
+import { localeCode, messages } from '../../../i18n';
+import { linksFor, localeParams } from '../../../i18n/paths';
+
+export function getStaticPaths() {
+    return localeParams.flatMap((params) =>
+        notices.map((notice) => ({
+            params: { ...params, notice: notice.id },
+            props: { notice },
+        }))
+    );
+}
+
+interface Props {
+    notice: (typeof notices)[number];
+}
+const { notice } = Astro.props;
+const locale = localeCode(Astro.currentLocale);
+const t = messages(locale);
+const urls = linksFor(locale, Astro.url.pathname);
+const email = 'cfsaltafulla@gmail.com';
+const agency = {
+    ca: 'Agència Espanyola de Protecció de Dades',
+    es: 'Agencia Española de Protección de Datos',
+    en: 'Spanish Data Protection Agency',
+}[locale];
+const links = new Map([
+    [email, 'mailto:' + email],
+    [agency, 'https://www.aepd.es/'],
+]);
+const linkPattern = new RegExp(`(${email.replaceAll('.', '\\.')}|${agency})`, 'g');
+
+---
+
+<Layout title={notice.title[locale]}>
+    <div class="legal">
+        <article>
+            <header>
+                <span>{t.draft}</span>
+                <h1>{notice.title[locale]}</h1>
+            </header>
+            {notice.text && <p>{notice.text[locale]}</p>}
+            {notice.sections?.map(({ heading, paragraphs }) => (
+                <section>
+                    <h2>{heading[locale]}</h2>
+                    {paragraphs.map((paragraph) => (
+                        <p>
+                            {paragraph[locale].split(linkPattern).map((part) =>
+                                links.has(part) ? (
+                                    <a href={links.get(part)}>{part}</a>
+                                ) : part
+                            )}
+                        </p>
+                    ))}
+                </section>
+            ))}
+        </article>
+        <nav aria-label={t.legal}>
+            {notices.map(({ id, title }) => (
+                <a href={urls.notice(id)} aria-current={id === notice.id ? 'page' : undefined}>
+                    {title[locale]}
+                </a>
+            ))}
+        </nav>
+    </div>
+</Layout>
+
+<style>
+    .legal {
+        display: grid;
+        grid-template-columns: minmax(0, 68ch) minmax(210px, 16em);
+        gap: 6vw;
+        justify-content: center;
+        align-items: start;
+        min-height: 75vh;
+        padding: clamp(120px, 12vw, 240px) 6vw 8vw;
+        background: #f8f6ed;
+        color: #101010;
+        font: 450 clamp(17px, 1.3vw, 20px)/1.75 'Manrope Variable', sans-serif;
+        overflow-wrap: anywhere;
+    }
+    header {
+        border-bottom: 1px solid;
+        padding-bottom: 1.5em;
+    }
+    header span {
+        background: #ffed00;
+        padding: 5px 10px;
+        font-size: 0.8em;
+        font-weight: 700;
+    }
+    h1, h2 {
+        font: 700 clamp(32px, 3vw, 46px)/1.05 'Barlow Condensed', sans-serif;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+    h1 {
+        font-size: clamp(44px, 6vw, 96px);
+        text-transform: uppercase;
+        margin-top: 0.3em;
+    }
+    section {
+        margin-top: 2em;
+    }
+    p {
+        margin-top: 0.85em;
+    }
+    p a, nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+    nav {
+        position: sticky;
+        top: clamp(112px, 11vw, 220px);
+        display: grid;
+        font-size: 16px;
+        font-weight: 650;
+    }
+    nav a {
+        border-top: 1px solid #bbb;
+        padding: 0.8em;
+    }
+    nav a[aria-current] {
+        background: #101010;
+        color: #ffed00;
+    }
+    @media (max-width: 850px) {
+        .legal {
+            grid-template-columns: minmax(0, 68ch);
+            gap: 48px;
+        }
+        nav {
+            position: static;
+        }
+    }
+</style>

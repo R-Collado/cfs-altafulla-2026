@@ -182,22 +182,9 @@ export const notices = [
             en: 'Cookie policy',
         },
         text: {
-            ca: 'Aquesta maqueta no utilitza galetes de seguiment. Els serveis externs enllaçats tenen polítiques pròpies.',
-            es: 'Esta maqueta no utiliza cookies de seguimiento. Los servicios externos enlazados tienen sus propias políticas.',
-            en: 'This prototype uses no tracking cookies. Linked services have their own policies.',
-        },
-    },
-    {
-        id: 'configura-galetes',
-        title: {
-            ca: 'Configura les galetes',
-            es: 'Configurar cookies',
-            en: 'Cookie settings',
-        },
-        text: {
-            ca: 'No hi ha galetes opcionals actives ni serveis de seguiment en aquesta maqueta. No cal desar cap preferència.',
-            es: 'No hay cookies opcionales ni servicios de seguimiento activos en esta maqueta. No es necesario guardar preferencias.',
-            en: 'This prototype has no optional cookies or tracking services. There are no preferences to save.',
+            ca: 'Aquesta pàgina no utilitza galetes de seguiment. Els serveis externs enllaçats tenen polítiques pròpies.',
+            es: 'Esta página no utiliza cookies de seguimiento. Los servicios externos enlazados tienen sus propias políticas.',
+            en: 'This page uses no tracking cookies. Linked services have their own policies.',
         },
     },
     {

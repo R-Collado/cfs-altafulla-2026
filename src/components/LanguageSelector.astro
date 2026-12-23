@@ -1,17 +1,18 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { calendarPage, clubPage, newsPage, teamPage } from '../i18n/paths';
+import { calendarPage, clubPage, newsPage, noticePage, teamPage } from '../i18n/paths';
 import { languages, messages } from '../i18n';
 
 const locale = Astro.currentLocale;
 const { pathname } = Astro.url;
-const path = pathname.includes('/equips/')
-    ? teamPage(Astro.params.team)
-    : pathname.includes('/actualitat/')
-      ? newsPage(Astro.params.story)
-      : ([calendarPage, clubPage].find((page) =>
-            pathname.endsWith('/' + page)
-        ) ?? '');
+function currentPage() {
+    const { notice, story, team } = Astro.params;
+    if (notice) return noticePage(notice);
+    if (pathname.includes('/equips/')) return teamPage(team);
+    if (pathname.includes('/actualitat/')) return newsPage(story);
+    return [calendarPage, clubPage].find((page) => pathname.endsWith('/' + page)) ?? '';
+}
+const path = currentPage();
 const { language } = messages(locale);
 ---
 
