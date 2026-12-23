@@ -4,10 +4,24 @@ import RollingButton from './RollingButton.astro';
 
 const t = messages(Astro.currentLocale);
 
-const rows = [
-    ['Riera', 'Costa Daurada', 'Altafulla', 'Quadrat'],
-    ['El Bruixot', 'Longplay', 'ALTAFÍSIC', 'Givova'],
-];
+const logos = import.meta.glob<string>('../assets/logos/sponsors/*.svg', {
+    eager: true,
+    query: '?url&no-inline',
+    import: 'default',
+});
+const order = new Intl.Collator('en', { numeric: true });
+const sponsors = Object.entries(logos)
+    .sort(([a], [b]) => order.compare(a, b))
+    .map(([path, src]) => ({
+        src,
+        name: path.slice(path.lastIndexOf('/') + 1, -4)
+            .replace(/^\d+-/, '')
+            .split('-')
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' '),
+    }));
+const midpoint = Math.ceil(sponsors.length / 2);
+const rows = [sponsors.slice(0, midpoint), sponsors.slice(midpoint)];
 ---
 
 <section id="patrocinadors" aria-labelledby="sponsors-title">
@@ -56,11 +70,13 @@ const rows = [
     </header>
     <div id="sponsor-rows" class="overflow-hidden">
         {rows.map((row) => (
-            <div class="track">
+            <div class="track" style={`--count: ${row.length}`}>
                 {[false, true].map((duplicate) => (
                     <ul aria-hidden={duplicate ? 'true' : undefined}>
-                        {row.map((name) => (
-                            <li>{name}</li>
+                        {row.map(({ src, name }) => (
+                            <li>
+                                <img src={src} alt={name} decoding="async" />
+                            </li>
                         ))}
                     </ul>
                 ))}
@@ -143,17 +159,17 @@ const rows = [
         .track {
             display: flex;
             width: max-content;
-            animation: marquee 32s linear infinite;
+            animation: marquee calc(var(--count) * 8s) linear infinite;
         }
 
         .track:nth-child(even) {
             animation-direction: reverse;
-            animation-duration: 39s;
+            animation-duration: calc(var(--count) * 9.75s);
         }
 
         .track ul {
             display: grid;
-            grid-template-columns: repeat(4, max(25vw, 190px));
+            grid-template-columns: repeat(var(--count), max(25vw, 190px));
         }
 
         #sponsor-rows:not(.in-view) .track,
@@ -171,22 +187,14 @@ const rows = [
     li {
         display: grid;
         place-items: center;
-        padding: max(18px, 2.5vw) 0;
-        font-size: clamp(18px, 2.4vw, 48px);
-        font-weight: 600;
-        letter-spacing: -0.05em;
+        padding: clamp(18px, 2vw, 48px) 0;
     }
 
-    li:nth-child(even) {
-        font:
-            italic 700 clamp(18px, 2.7vw, 50px)/1 'Barlow Condensed',
-            sans-serif;
-        text-transform: uppercase;
-    }
-
-    li:nth-child(3n) {
-        font-family: Georgia, serif;
-        font-weight: 400;
+    li img {
+        width: 68%;
+        height: clamp(64px, 7vw, 150px);
+        object-fit: contain;
+        filter: invert(1);
     }
 
     @media (max-width: 360px) {
