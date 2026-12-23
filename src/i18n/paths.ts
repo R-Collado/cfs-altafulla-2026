@@ -5,6 +5,7 @@ export const localeParams = Object.keys(languages).map((code) => ({
     locale: code === 'ca' ? undefined : code,
 }));
 
+export const sponsorsPage = 'patrocinadors/';
 export const clubPage = 'el-club/';
 export const calendarPage = 'calendari/';
 
@@ -25,6 +26,7 @@ export function linksFor(locale: string | undefined, pathname: string) {
     const home = getRelativeLocaleUrl(code);
     return {
         homeSection: (id: string) => `${pathname === home ? '' : home}#${id}`,
+        sponsors: getRelativeLocaleUrl(code, sponsorsPage),
         club: getRelativeLocaleUrl(code, clubPage),
         calendar: getRelativeLocaleUrl(code, calendarPage),
         results: 'https://www.fcf.cat/ca/clubs/futsal-altafulla/categories/futsal-altafulla-a-as1',

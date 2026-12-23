@@ -1,25 +1,12 @@
 ---
+import { sponsors } from '../data/sponsors';
+import { linksFor } from '../i18n/paths';
 import { messages } from '../i18n';
 import RollingButton from './RollingButton.astro';
 
 const t = messages(Astro.currentLocale);
 
-const logos = import.meta.glob<string>('../assets/logos/sponsors/*.svg', {
-    eager: true,
-    query: '?url&no-inline',
-    import: 'default',
-});
-const order = new Intl.Collator('en', { numeric: true });
-const sponsors = Object.entries(logos)
-    .sort(([a], [b]) => order.compare(a, b))
-    .map(([path, src]) => ({
-        src,
-        name: path.slice(path.lastIndexOf('/') + 1, -4)
-            .replace(/^\d+-/, '')
-            .split('-')
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' '),
-    }));
+const urls = linksFor(Astro.currentLocale, Astro.url.pathname);
 const midpoint = Math.ceil(sponsors.length / 2);
 const rows = [sponsors.slice(0, midpoint), sponsors.slice(midpoint)];
 ---
@@ -27,7 +14,7 @@ const rows = [sponsors.slice(0, midpoint), sponsors.slice(midpoint)];
 <section id="patrocinadors" aria-labelledby="sponsors-title">
     <header class="flex flex-wrap items-center justify-between gap-4">
         <h2 id="sponsors-title" class="uppercase">
-            {t.sponsors}
+            <a href={urls.sponsors}>{t.sponsors}</a>
         </h2>
         <div class="flex items-center gap-3">
             <button
