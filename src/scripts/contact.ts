@@ -5,8 +5,13 @@ if (form) {
     const company = form.querySelector<HTMLElement>('#company')!;
     const message = form.querySelector('textarea')!;
     const count = form.querySelector('.count')!;
-    const preview =
-        document.querySelector<HTMLDialogElement>('#contact-preview')!;
+    const submit = form.querySelector<HTMLButtonElement>(
+        'button[type="submit"]'
+    )!;
+    const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    const fields = form.querySelectorAll<
+        HTMLInputElement | HTMLTextAreaElement
+    >('input, textarea');
 
     function updateReason() {
         company.hidden = reasons.value !== 'patrocini';
@@ -24,9 +29,52 @@ if (form) {
 
     form.addEventListener('change', updateReason);
     message.addEventListener('input', updateCount);
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        preview.showModal();
+        if (submit.disabled) return;
+
+        const data = new FormData(form);
+        const sponsorship = reasons.value === 'patrocini';
+        if (!sponsorship) data.delete('company');
+        data.set(
+            'subject',
+            sponsorship
+                ? 'CFS Altafulla — Proposta de patrocini'
+                : 'CFS Altafulla — Consulta general'
+        );
+
+        submit.disabled = true;
+        fields.forEach((field) => (field.disabled = true));
+        status.textContent = status.dataset.sending!;
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: data,
+                signal: AbortSignal.timeout(20000),
+            });
+            if (!response.ok) {
+                status.textContent =
+                    response.status === 429
+                        ? status.dataset.limited!
+                        : status.dataset.error!;
+                return;
+            }
+
+            form.reset();
+            reasons.value = sponsorship ? 'patrocini' : 'general';
+            updateReason();
+            updateCount();
+            status.textContent = status.dataset.success!;
+        } catch {
+            status.textContent = status.dataset.error!;
+        } finally {
+            fields.forEach((field) => (field.disabled = false));
+            submit.disabled = false;
+        }
+    });
+    form.addEventListener('input', () => {
+        status.textContent = '';
     });
 
     // Lenis updates history without firing hashchange.

@@ -13,12 +13,15 @@ export const contact = {
         companyHint: 'Nom de l’empresa',
         message: 'Missatge',
         messageHint: 'Explica’ns com et podem ajudar...',
-        consent: 'He llegit la',
-        privacy: 'política de privacitat',
+        consent:
+            'Consento que el Club Futsal Altafulla tracti les meves dades per respondre a la meva consulta.',
+        privacy: 'Consulta la política de privacitat',
         send: 'Envia el missatge',
-        preview: 'Vista prèvia',
-        confirmation:
-            'El formulari és vàlid. Aquesta maqueta no envia cap missatge ni desa les dades.',
+        sending: 'Enviant…',
+        success: 'Missatge enviat. Gràcies per contactar amb el club!',
+        error: 'No hem pogut enviar el missatge. Torna-ho a provar o escriu-nos a cfsaltafulla@gmail.com.',
+        limited:
+            'Massa intents. Torna-ho a provar més tard o escriu-nos a cfsaltafulla@gmail.com.',
     },
     es: {
         heading: '¿Hablamos?',
@@ -34,12 +37,15 @@ export const contact = {
         companyHint: 'Nombre de la empresa',
         message: 'Mensaje',
         messageHint: 'Cuéntanos cómo te podemos ayudar...',
-        consent: 'He leído la',
-        privacy: 'política de privacidad',
+        consent:
+            'Consiento que el Club Futsal Altafulla trate mis datos para responder a mi consulta.',
+        privacy: 'Consulta la política de privacidad',
         send: 'Enviar el mensaje',
-        preview: 'Vista previa',
-        confirmation:
-            'El formulario es válido. Esta maqueta no envía mensajes ni guarda los datos.',
+        sending: 'Enviando…',
+        success: 'Mensaje enviado. ¡Gracias por contactar con el club!',
+        error: 'No hemos podido enviar el mensaje. Vuelve a intentarlo o escríbenos a cfsaltafulla@gmail.com.',
+        limited:
+            'Demasiados intentos. Vuelve a intentarlo más tarde o escríbenos a cfsaltafulla@gmail.com.',
     },
     en: {
         heading: 'Let’s talk',
@@ -55,11 +61,14 @@ export const contact = {
         companyHint: 'Company name',
         message: 'Message',
         messageHint: 'Tell us how we can help...',
-        consent: 'I’ve read the',
-        privacy: 'privacy policy',
+        consent:
+            'I consent to Club Futsal Altafulla using my personal data to respond to my enquiry.',
+        privacy: 'Read the privacy policy',
         send: 'Send message',
-        preview: 'Preview',
-        confirmation:
-            'The form is valid. This preview does not send messages or save your information.',
+        sending: 'Sending…',
+        success: 'Message sent. Thanks for getting in touch!',
+        error: 'We couldn’t send your message. Please try again or email cfsaltafulla@gmail.com.',
+        limited:
+            'Too many requests. Try again later or email cfsaltafulla@gmail.com.',
     },
 };

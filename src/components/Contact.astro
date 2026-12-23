@@ -2,7 +2,6 @@
 import { localeCode, messages } from '../i18n';
 import { linksFor } from '../i18n/paths';
 import { contact } from '../i18n/contact';
-import PreviewDialog from './PreviewDialog.astro';
 import RollingButton from './RollingButton.astro';
 
 const t = contact[localeCode(Astro.currentLocale)];
@@ -31,7 +30,8 @@ const limit = 1000;
                 @cfsaltafulla
             </a>
         </header>
-        <form id="patrocini" method="dialog">
+        <form id="patrocini" method="post" action="https://formspree.io/f/xkgvbgvp">
+            <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" />
             <fieldset>
                 <legend>{t.reason}</legend>
                 <div class="options flex flex-wrap gap-[9px]">
@@ -96,6 +96,8 @@ const limit = 1000;
                 <div class="privacy flex items-center gap-2.5">
                     <input
                         id="consent"
+                        name="consent"
+                        value="yes"
                         type="checkbox"
                         required
                         aria-labelledby="consent-text"
@@ -108,7 +110,6 @@ const limit = 1000;
                             target="_blank"
                             rel="noopener"
                         >{t.privacy} ↗</a>
-                        .
                     </span>
                 </div>
                 <RollingButton
@@ -121,12 +122,17 @@ const limit = 1000;
                     </svg>
                 </RollingButton>
             </div>
+            <p
+                role="status"
+                data-sending={t.sending}
+                data-success={t.success}
+                data-error={t.error}
+                data-limited={t.limited}
+            ></p>
         </form>
     </div>
 </section>
-<PreviewDialog id="contact-preview" title={t.preview}>
-    <p>{t.confirmation}</p>
-</PreviewDialog>
+
 
 <style>
     section {
@@ -280,7 +286,16 @@ const limit = 1000;
     .send {
         margin-top: 32px;
     }
+    [role="status"]:not(:empty) {
+        margin-top: 16px;
+        overflow-wrap: anywhere;
+    }
+    .section-action:disabled {
+        cursor: wait;
+    }
     .privacy {
+        flex: 1 1 320px;
+        line-height: 1.5;
         font-size: 14px;
     }
     .privacy input {
