@@ -3,7 +3,7 @@ import seniorB from '../assets/images/teams/team-b.webp';
 import juvenil from '../assets/images/teams/juvenil.webp';
 
 // Keep the squad and related content private until publication is authorised.
-export const showJuvenil = false;
+export const showJuvenil = true;
 
 export const teams = [
     {
