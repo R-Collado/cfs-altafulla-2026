@@ -1,0 +1,140 @@
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    :root {
+        --team-ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* Capture the cropped frames so the photos retain their focal points. */
+    .team-picker .photo,
+    .team-detail .cover {
+        view-transition-name: teamshot;
+    }
+
+    ::view-transition-group(teamshot) {
+        animation-duration: 650ms;
+        animation-timing-function: var(--team-ease);
+    }
+
+    ::view-transition-old(teamshot),
+    ::view-transition-new(teamshot) {
+        height: 100%;
+        object-fit: cover;
+        animation-duration: 440ms;
+    }
+
+    ::view-transition-image-pair(root) {
+        background: #101010;
+    }
+
+    ::view-transition-old(root) {
+        animation: team-fade 240ms ease-in reverse both;
+    }
+
+    ::view-transition-new(root) {
+        animation: team-fade 400ms ease-out both;
+    }
+
+    .team-picker header {
+        animation: team-fade 300ms backwards;
+    }
+
+    .team-picker h1 {
+        animation: team-title 540ms 45ms var(--team-ease) backwards;
+    }
+
+    .team-picker .photo {
+        animation: team-reveal 690ms 140ms var(--team-ease) backwards;
+    }
+
+    .team-picker .photo > img:first-child {
+        animation: team-zoom 960ms 125ms var(--team-ease) backwards;
+    }
+
+    /* Back navigation already has a shared frame entering the picker. */
+    :root:active-view-transition .team-picker .photo,
+    :root:active-view-transition .team-picker .photo > img {
+        animation: none;
+    }
+
+    .team-picker .caption {
+        animation: team-fade 350ms 565ms backwards;
+    }
+
+    [data-team-picker] a {
+        animation: team-rise 435ms calc(365ms + var(--index) * 65ms) var(--team-ease) backwards;
+    }
+
+    [data-team-picker] .rail {
+        transition: transform 460ms var(--team-ease);
+    }
+
+    [data-team-picker] :is(.index, .arrow) {
+        transition: color 220ms;
+    }
+
+    .team-detail header nav {
+        --rise: -9px;
+        animation: team-rise 330ms 80ms var(--team-ease) backwards;
+    }
+
+    .team-detail .tag {
+        --rise: 9px;
+        animation: team-rise 330ms 390ms var(--team-ease) backwards;
+    }
+
+    .team-detail h1 {
+        animation: team-title 490ms 430ms var(--team-ease) backwards;
+    }
+
+    .team-detail .sections {
+        animation: team-sweep 420ms 420ms var(--team-ease) backwards;
+    }
+
+    .team-detail #players {
+        --rise: 15px;
+        animation: team-rise 400ms 500ms var(--team-ease) backwards;
+    }
+
+    :root[data-team-direction]::view-transition-old(teamshot) {
+        animation: none;
+    }
+
+    :root[data-team-direction]::view-transition-new(teamshot) {
+        animation: team-sweep 530ms var(--team-ease) backwards;
+        mix-blend-mode: normal;
+    }
+
+    :root[data-team-direction='prev']::view-transition-new(teamshot) {
+        --mask: inset(0 0 0 100%);
+    }
+
+    @keyframes team-fade {
+        from { opacity: 0; }
+    }
+
+    @keyframes team-title {
+        from { clip-path: inset(0 0 100%); transform: translateY(26px); }
+        to { clip-path: inset(0); }
+    }
+
+    @keyframes team-rise {
+        from { opacity: 0; transform: translateY(var(--rise, 18px)); }
+    }
+
+    @keyframes team-reveal {
+        from { clip-path: inset(0 0 100%); }
+        to { clip-path: inset(0); }
+    }
+
+    @keyframes team-zoom {
+        from { transform: scale(1.055); }
+    }
+
+    @keyframes team-sweep {
+        from { clip-path: var(--mask, inset(0 100% 0 0)); }
+        to { clip-path: inset(0); }
+    }
+}

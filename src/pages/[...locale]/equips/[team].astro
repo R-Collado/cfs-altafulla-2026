@@ -1,4 +1,5 @@
 ---
+import '../../../styles/team-motion.css';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { teams } from '../../../data/teams';
@@ -50,6 +51,7 @@ const labels = messages(locale);
         <div class="cover">
             <Image
                 class="absolute inset-0 size-full object-cover"
+                fetchpriority="high"
                 src={team.photo}
                 widths={[640, 960, 1280, 1600, 2048, 2560]}
                 sizes="max(465px, 100vw)"
@@ -86,6 +88,8 @@ const labels = messages(locale);
     </article>
 </Layout>
 <script src="../../../scripts/team-detail.ts"></script>
+
+<script src="../../../scripts/team-picker.ts"></script>
 
 <style>
     article {
@@ -129,6 +133,7 @@ const labels = messages(locale);
         outline: 3px solid #e47100;
     }
     .cover {
+        overflow: hidden;
         position: relative;
         background: #111;
         color: white;
@@ -268,6 +273,7 @@ const labels = messages(locale);
             gap: 12px;
         }
         .cover {
+        overflow: hidden;
             height: 310px;
             padding-bottom: 28px;
         }
