@@ -55,7 +55,8 @@ const Tag = attributes.href ? 'a' : 'button';
             inset: 0;
             display: flex;
             justify-content: center;
-            overflow: hidden;
+            /* Split letters can extend past the kerned label. Clip only the vertical roll. */
+            overflow: visible clip;
         }
 
         .character {

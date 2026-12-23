@@ -6,6 +6,7 @@ import RollingButton from './RollingButton.astro';
 
 const t = contact[localeCode(Astro.currentLocale)];
 const urls = linksFor(Astro.currentLocale, Astro.url.pathname);
+const email = 'cfsaltafulla@gmail.com';
 const limit = 1000;
 ---
 
@@ -17,17 +18,12 @@ const limit = 1000;
                 {t.heading}
             </h2>
             <p class="intro">{t.intro}</p>
-            <a
-                href="https://www.instagram.com/cfsaltafulla/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href={`mailto:${email}`}>
                 <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <rect x="2" y="2" width="20" height="20" rx="6" />
-                    <circle cx="12" cy="12" r="5" />
-                    <circle cx="18" cy="6" r=".5" />
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M3 6l9 7 9-7" />
                 </svg>
-                @cfsaltafulla
+                {email}
             </a>
         </header>
         <form id="patrocini" method="post" action="https://formspree.io/f/xkgvbgvp">

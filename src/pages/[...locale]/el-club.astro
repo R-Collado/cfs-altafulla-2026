@@ -60,7 +60,10 @@ const urls = linksFor(locale, Astro.url.pathname);
         <ClubGallery />
         <section id="installacions">
             <div class="row">
-                <h2>{t.venue}</h2>
+                <div>
+                    <h2>{t.venue}</h2>
+                    <p class="mt-2">Carrer Roquissar, 6, 43893 Altafulla, Tarragona</p>
+                </div>
                 <RollingButton
                     class="action"
                     label={copy.directions}
