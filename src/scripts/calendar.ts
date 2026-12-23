@@ -1,3 +1,4 @@
+import { calendarMotion } from './calendar-motion';
 import { matchDate } from '../lib/matches.mjs';
 
 const calendar = document.querySelector<HTMLElement>('#calendar')!;
@@ -18,6 +19,7 @@ const groups = Array.from(
     })
 );
 
+const motion = calendarMotion(calendar);
 const today = matchDate();
 for (const group of groups) {
     if (group.date < today) {
@@ -52,6 +54,7 @@ function changeMonth(delta: number) {
     date.setUTCMonth(date.getUTCMonth() + delta);
     month = date.toISOString().slice(0, 7);
     refresh();
+    motion.month(delta);
 }
 
 function showGames() {
@@ -139,46 +142,21 @@ tabs.forEach(
         (tab.onclick = () => {
             team = tab.value;
             refresh();
+            motion.team();
         })
 );
 previous.onclick = () => changeMonth(-1);
 next.onclick = () => changeMonth(1);
-locationFilter.onchange = refresh;
+locationFilter.onchange = () => {
+    refresh();
+    motion.filter();
+};
 days.onclick = ({ target }) => {
     if (!(target instanceof HTMLButtonElement)) return;
     selected = selected === target.value ? '' : target.value;
     showGames();
+    motion.day(target);
 };
 refresh();
 
-// Start a fresh animation before paint, including rapid close/reopen cycles.
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const detailsObserver = new MutationObserver((changes) => {
-    for (const { target } of changes) {
-        if (!(target instanceof HTMLDetailsElement)) continue;
-        const panel = target.querySelector<HTMLElement>('.panel')!;
-        panel.getAnimations().forEach((animation) => animation.cancel());
-        if (!target.open || reducedMotion.matches) continue;
-
-        panel.animate(
-            [
-                {
-                    gridTemplateRows: '0fr',
-                    opacity: 0,
-                    transform: 'translateY(-6px)',
-                },
-                {
-                    gridTemplateRows: '1fr',
-                    opacity: 1,
-                    transform: 'translateY(0)',
-                },
-            ],
-            { duration: 240, easing: 'cubic-bezier(0.22, 0.74, 0.18, 1)' }
-        );
-    }
-});
-detailsObserver.observe(calendar, { subtree: true, attributeFilter: ['open'] });
-
-if (import.meta.hot) {
-    import.meta.hot.dispose(() => detailsObserver.disconnect());
-}
+motion.enter();

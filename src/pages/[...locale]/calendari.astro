@@ -49,6 +49,7 @@ const season = games[0]?.date.slice(2, 4);
                         {team.name[locale]}
                     </button>
                 ))}
+                <span class="marker" aria-hidden="true" hidden></span>
             </nav>
         </header>
         <div class="schedule">
@@ -150,6 +151,37 @@ const season = games[0]?.date.slice(2, 4);
 </Layout>
 <script src="../../scripts/calendar.ts"></script>
 <style>
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        /* Cover the unfiltered fixtures from first paint, even on a slow connection. */
+        #calendar::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            background: #000;
+            /* Release the cover even if the calendar script fails. */
+            animation: calendar-fallback 0s 1.5s forwards;
+        }
+
+        #calendar[data-ready]::before {
+            animation: calendar-fade 260ms ease-out forwards;
+        }
+
+        @keyframes calendar-fallback {
+            to {
+                visibility: hidden;
+            }
+        }
+
+        @keyframes calendar-fade {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    }
+
     article {
         font:
             600 15px 'Manrope Variable',
@@ -218,7 +250,20 @@ const season = games[0]?.date.slice(2, 4);
         outline-offset: -3px;
     }
     nav {
+        position: relative;
+        isolation: isolate;
         display: flex;
+    }
+    .marker {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--yellow);
+        pointer-events: none;
+        transform-origin: left;
+        z-index: -1;
+    }
+    nav:has(.marker:not([hidden])) button[aria-pressed='true'] {
+        background: transparent;
     }
     nav button {
         padding: 18px 26px;
@@ -377,8 +422,26 @@ const season = games[0]?.date.slice(2, 4);
     details[open] i:after {
         content: '−';
     }
-    summary:hover i {
+    details[open] i,
+    summary:is(:hover, :focus-visible) i {
         background: var(--yellow);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        nav button {
+            transition: color 180ms;
+        }
+        #days :global(button) {
+            transition: color 170ms, background-color 170ms;
+        }
+        summary i {
+            transition: transform 280ms, background-color 200ms;
+        }
+        summary:is(:hover, :focus-visible) i {
+            transform: rotate(90deg);
+        }
+        details[open] summary i {
+            transform: rotate(180deg);
+        }
     }
     .panel {
         display: grid;
