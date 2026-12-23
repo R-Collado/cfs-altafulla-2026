@@ -37,37 +37,31 @@
         animation: team-fade 400ms ease-out both;
     }
 
-    .team-picker header {
+    .team-picker[data-enter] header {
         animation: team-fade 300ms backwards;
     }
 
-    .team-picker h1 {
+    .team-picker[data-enter] h1 {
         animation: team-title 540ms 45ms var(--team-ease) backwards;
     }
 
-    .team-picker .photo {
+    .team-picker[data-enter] .photo {
         animation: team-reveal 690ms 140ms var(--team-ease) backwards;
     }
 
-    .team-picker .photo > img:first-child {
+    .team-picker[data-enter] .photo > img:first-child {
         animation: team-zoom 960ms 125ms var(--team-ease) backwards;
     }
 
-    /* Back navigation already has a shared frame entering the picker. */
-    :root:active-view-transition .team-picker .photo,
-    :root:active-view-transition .team-picker .photo > img {
-        animation: none;
-    }
-
-    .team-picker .caption {
+    .team-picker[data-enter] .caption {
         animation: team-fade 350ms 565ms backwards;
     }
 
-    [data-team-picker] a {
+    .team-picker[data-enter] [data-team-picker] a {
         animation: team-rise 435ms calc(365ms + var(--index) * 65ms) var(--team-ease) backwards;
     }
 
-    [data-team-picker] .rail {
+    [data-team-picker][data-interactive] .rail {
         transition: transform 460ms var(--team-ease);
     }
 

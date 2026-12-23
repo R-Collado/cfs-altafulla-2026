@@ -16,12 +16,13 @@ function initPicker(picker: HTMLElement) {
         picker.style.setProperty('--offset', links[selected].offsetTop + 'px');
     }
 
-    function select(index: number) {
+    function select(index: number, instant = false) {
         if (index === selected) return;
         const previous = selected;
         const forward = index > previous;
         selected = index;
         wipe?.cancel();
+        if (!instant) picker.dataset.interactive = '';
         align();
         picker.style.setProperty('--selected', String(index));
         links.forEach((link, i) => {
@@ -30,7 +31,7 @@ function initPicker(picker: HTMLElement) {
             photos[i].style.zIndex = i === index ? '2' : '1';
         });
 
-        if (reduced.matches) {
+        if (instant || reduced.matches) {
             photos[previous].hidden = true;
             return;
         }
@@ -52,6 +53,18 @@ function initPicker(picker: HTMLElement) {
         wipe.onfinish = () => {
             if (previous !== selected) photos[previous].hidden = true;
         };
+    }
+
+    // A cross-document transition ends before the picker leaves the page.
+    // Decide once so its completion cannot restart the entrance.
+    const previous = Array.from(links).findIndex(
+        (link) => link.href === document.referrer
+    );
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (previous >= 0) {
+        select(previous, true);
+    } else if (navigation?.type !== 'back_forward') {
+        picker.closest<HTMLElement>('.team-picker')!.dataset.enter = '';
     }
 
     new ResizeObserver(align).observe(picker);
