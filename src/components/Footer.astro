@@ -11,6 +11,18 @@ const t = messages(Astro.currentLocale);
 const locale = localeCode(Astro.currentLocale);
 const urls = linksFor(locale, Astro.url.pathname);
 
+const email = 'cfsaltafulla@gmail.com';
+const agency = {
+    ca: 'Agència Espanyola de Protecció de Dades',
+    es: 'Agencia Española de Protección de Datos',
+    en: 'Spanish Data Protection Agency',
+}[locale];
+const links = new Map([
+    [email, 'mailto:' + email],
+    [agency, 'https://www.aepd.es/'],
+]);
+const linkPattern = new RegExp(`(${email.replaceAll('.', '\\.')}|${agency})`, 'g');
+
 const instagram = 'https://www.instagram.com/cfsaltafulla/';
 ---
 
@@ -81,10 +93,24 @@ const instagram = 'https://www.instagram.com/cfsaltafulla/';
     </div>
 </footer>
 
-{notices.map(({ id, title, text }) => (
+{notices.map(({ id, title, text, sections }) => (
     <PreviewDialog id={id} title={title[locale]}>
         <strong>{t.draft}</strong>
-        <p class="mt-3">{text[locale]}</p>
+        {text && <p class="mt-3">{text[locale]}</p>}
+        {sections?.map(({ heading, paragraphs }) => (
+            <section class="mt-6">
+                <h4 class="text-lg font-bold">{heading[locale]}</h4>
+                {paragraphs.map((paragraph) => (
+                    <p class="mt-2 wrap-anywhere">
+                        {paragraph[locale].split(linkPattern).map((part) =>
+                            links.has(part) ? (
+                                <a class="underline" href={links.get(part)}>{part}</a>
+                            ) : part
+                        )}
+                    </p>
+                ))}
+            </section>
+        ))}
     </PreviewDialog>
 ))}
 

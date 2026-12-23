@@ -12,7 +12,7 @@ export const club = {
             ],
             [
                 'Avui',
-                'Avui el primer equip, el Sènior B i el Juvenil compartim pista i colors.',
+                'Avui el primer equip i el Sènior B compartim pista i colors.',
             ],
         ],
         values: [
@@ -59,7 +59,7 @@ export const club = {
             ],
             [
                 'Hoy',
-                'El primer equipo, el Sénior B y el Juvenil compartimos pista y colores.',
+                'El primer equipo y el Sénior B compartimos pista y colores.',
             ],
         ],
         values: [
@@ -106,7 +106,7 @@ export const club = {
             ],
             [
                 'Today',
-                'Our first team, Senior B and the U19s share a court and wear the same colours.',
+                'Our first team and Senior B share a court and wear the same colours.',
             ],
         ],
         values: [

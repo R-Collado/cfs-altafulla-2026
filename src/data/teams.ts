@@ -2,6 +2,9 @@ import firstTeam from '../assets/images/teams/team-a.webp';
 import seniorB from '../assets/images/teams/team-b.webp';
 import juvenil from '../assets/images/teams/juvenil.webp';
 
+// Keep the squad and related content private until publication is authorised.
+export const showJuvenil = false;
+
 export const teams = [
     {
         id: 'primer-equip',
@@ -24,4 +27,4 @@ export const teams = [
         photo: juvenil,
         focusY: 20,
     },
-];
+].filter(({ id }) => id !== 'juvenil' || showJuvenil);

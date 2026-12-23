@@ -46,6 +46,9 @@ const { id, title, photo } = Astro.props;
 <style>
     dialog {
         width: min(90%, 490px);
+        max-height: 85dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         color: #101010;
         background: #f8f6ed;
         font-family: 'Manrope Variable', sans-serif;

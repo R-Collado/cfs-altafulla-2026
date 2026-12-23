@@ -3,6 +3,8 @@ import { linksFor } from '../i18n/paths';
 import { messages } from '../i18n';
 import RollingButton from './RollingButton.astro';
 import { Image } from 'astro:assets';
+import { showJuvenil } from '../data/teams';
+import firstTeam from '../assets/images/teams/team-a.webp';
 import group from '../assets/images/teams/group.webp';
 
 interface Props {
@@ -21,7 +23,7 @@ const t = messages(Astro.currentLocale);
     class="relative isolate overflow-hidden bg-neutral-900"
 >
     <Image
-        src={group}
+        src={showJuvenil ? group : firstTeam}
         alt=""
         widths={[480, 800, 1200, 1600]}
         sizes="max(100vw, 420px)"

@@ -2,12 +2,13 @@ import type { ImageMetadata } from 'astro';
 import group from '../assets/images/teams/group.webp';
 import firstTeam from '../assets/images/teams/team-a.webp';
 import type { languages } from '../i18n';
-import { teams } from './teams';
+import { showJuvenil, teams } from './teams';
 
 type Localized = Record<keyof typeof languages, string>;
 
 interface Story {
     id: string;
+    published?: boolean;
     title: Localized;
     categoryId: string;
     date: string;
@@ -29,6 +30,7 @@ interface Story {
 
 const articles: Story[] = [
     {
+        published: showJuvenil,
         id: 'el-club-creix-amb-dos-nous-equips',
         title: {
             ca: 'El club creix amb dos nous equips',
@@ -147,16 +149,18 @@ const articles: Story[] = [
     },
 ];
 
+const published = articles.filter((article) => article.published !== false);
+
 const allCategories = [
     ...teams.map(({ id, name }) => ({ id, name })),
     { id: 'club', name: { ca: 'Club', es: 'Club', en: 'Club' } },
 ];
 
 export const categories = allCategories.filter((category) =>
-    articles.some((article) => article.categoryId === category.id)
+    published.some((article) => article.categoryId === category.id)
 );
 
-export const stories = articles
+export const stories = published
     .toSorted((a, b) => b.date.localeCompare(a.date))
     .map((article) => ({
         ...article,
